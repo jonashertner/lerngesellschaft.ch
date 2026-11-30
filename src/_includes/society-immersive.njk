@@ -1,5 +1,5 @@
 {% include "society-site-header.njk" %}
-<main id="main" class="world-hero landing-stage" aria-labelledby="purpose-title">
+<main id="main" class="world-hero landing-stage" tabindex="-1" aria-labelledby="purpose-title">
   <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
   <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
   <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
@@ -14,7 +14,7 @@
       <nav class="landing-projects" aria-label="{{ s.home.projectsLabel }}">
         {% for project in s.home.projects %}
         <a class="landing-project" href="{{ project.url }}">
-          <span class="landing-project-name"><span>{{ project.name }}</span><span class="landing-project-arrow" aria-hidden="true">↗</span></span>
+          <span class="landing-project-name"><span>{{ project.name }}</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="landing-project-summary">{{ project.summary }}</span>
         </a>
         {% endfor %}
@@ -22,17 +22,17 @@
     </div>
   </div>
   <div class="sculpture-stage" aria-hidden="true"><canvas id="world-canvas"></canvas></div>
-  <footer class="hero-bottom">
-    <div class="hero-bottom-inner">
-      <div class="hero-bottom-links">
-        <a href="{{ s.home.imprintUrl }}">{{ s.home.imprintLabel }}</a>
-        <span aria-hidden="true">·</span>
-        <a href="mailto:{{ s.home.contactEmail }}">{{ s.home.contactLabel }}</a>
-      </div>
-      <button class="motion-btn" id="motion-toggle" type="button" data-pause="{{ s.home.pause }}" data-play="{{ s.home.play }}" aria-pressed="false" hidden><span class="motion-label">{{ s.home.pause }}</span></button>
-    </div>
-  </footer>
 </main>
+<footer class="hero-bottom">
+  <div class="hero-bottom-inner">
+    <div class="hero-bottom-links">
+      <a href="{{ s.home.imprintUrl }}">{{ s.home.imprintLabel }}</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:{{ s.home.contactEmail }}">{{ s.home.contactLabel }}</a>
+    </div>
+    <button class="motion-btn" id="motion-toggle" type="button" data-pause="{{ s.home.pause }}" data-play="{{ s.home.play }}" aria-pressed="false" hidden><span class="motion-label">{{ s.home.pause }}</span></button>
+  </div>
+</footer>
 <noscript><style>.sculpture-stage{display:none}.hero-editorial{width:100%}</style></noscript>
 <script src="/assets/society-earth-data.js?v={{ siteAssets.societyEarthData }}" defer></script>
 <script src="/assets/society-ascii-renderer.js?v={{ siteAssets.societyAsciiRenderer }}" defer></script>

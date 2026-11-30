@@ -14,7 +14,8 @@ export default () => Object.fromEntries(
     ['societyEarthData', 'society-earth-data.js'],
     ['societyAsciiRenderer', 'society-ascii-renderer.js'],
     ['societyAsciiWorld', 'society-ascii-world.js'],
-    ['societySocialCard', 'media/society-social-card.png']
+    ['societySocialCard', 'media/society-social-card.png'],
+    ['societySocialCardEn', 'media/society-social-card-en.png']
   ].map(([key, filename]) => [
     key,
     createHash('sha256')
