@@ -31,7 +31,7 @@
 <link rel="icon" href="/assets/society-favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/fonts/BradfordLLWeb-Book.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/society-site.css?v=a01db91fe860" />
+<link rel="stylesheet" href="/assets/society-site.css?v=839468a7e2ee" />
 <link rel="preload" href="/assets/society-earth-data.js?v=180349dcc0b1" as="script" />
 <link rel="preload" href="/assets/society-ascii-renderer.js?v=bfbf63dbb73d" as="script" />
 <link rel="preload" href="/assets/society-ascii-world.js?v=b84b68df9fc1" as="script" />
@@ -58,7 +58,7 @@
   </div>
 </header>
 
-<main id="main" class="world-hero landing-stage" aria-labelledby="purpose-title">
+<main id="main" class="world-hero landing-stage" tabindex="-1" aria-labelledby="purpose-title">
   <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
   <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
   <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
@@ -73,12 +73,12 @@
       <nav class="landing-projects" aria-label="Projekte">
         
         <a class="landing-project" href="https://lernbus.ch">
-          <span class="landing-project-name"><span>lernbus.ch</span><span class="landing-project-arrow" aria-hidden="true">↗</span></span>
+          <span class="landing-project-name"><span>lernbus.ch</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="landing-project-summary">Lernbegleitung für Kinder</span>
         </a>
         
         <a class="landing-project" href="https://citizenlab.ch/?lang=de">
-          <span class="landing-project-name"><span>citizenlab.ch</span><span class="landing-project-arrow" aria-hidden="true">↗</span></span>
+          <span class="landing-project-name"><span>citizenlab.ch</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="landing-project-summary">Schweizer Demokratielabor</span>
         </a>
         
@@ -86,17 +86,17 @@
     </div>
   </div>
   <div class="sculpture-stage" aria-hidden="true"><canvas id="world-canvas"></canvas></div>
-  <footer class="hero-bottom">
-    <div class="hero-bottom-inner">
-      <div class="hero-bottom-links">
-        <a href="/impressum/">Impressum</a>
-        <span aria-hidden="true">·</span>
-        <a href="mailto:team@jonashertner.com">Kontakt</a>
-      </div>
-      <button class="motion-btn" id="motion-toggle" type="button" data-pause="Bewegung pausieren" data-play="Bewegung starten" aria-pressed="false" hidden><span class="motion-label">Bewegung pausieren</span></button>
-    </div>
-  </footer>
 </main>
+<footer class="hero-bottom">
+  <div class="hero-bottom-inner">
+    <div class="hero-bottom-links">
+      <a href="/impressum/">Impressum</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:team@jonashertner.com">Kontakt</a>
+    </div>
+    <button class="motion-btn" id="motion-toggle" type="button" data-pause="Bewegung pausieren" data-play="Bewegung starten" aria-pressed="false" hidden><span class="motion-label">Bewegung pausieren</span></button>
+  </div>
+</footer>
 <noscript><style>.sculpture-stage{display:none}.hero-editorial{width:100%}</style></noscript>
 <script src="/assets/society-earth-data.js?v=180349dcc0b1" defer></script>
 <script src="/assets/society-ascii-renderer.js?v=bfbf63dbb73d" defer></script>
