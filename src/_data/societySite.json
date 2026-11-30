@@ -13,105 +13,61 @@
     "deLabel": "DE: Auf Deutsch",
     "enLabel": "EN: In English",
     "backHome": "Zur Startseite",
-    "socialImageAlt": "Lerngesellschaft / Learning Society, gemeinnütziger Verein in Basel. Eine Welt, die lernt.",
+    "socialImageAlt": "Lerngesellschaft / Learning Society. Eine Welt, die lernt.",
     "nav": [
       {
-        "id": "approach",
-        "label": "Ansatz",
-        "url": "/ansatz/"
+        "id": "lernbus",
+        "label": "lernbus.ch",
+        "url": "https://lernbus.ch"
       },
       {
-        "id": "programmes",
-        "label": "Angebote",
-        "url": "/#angebote",
-        "homeUrl": "#angebote"
-      },
-      {
-        "id": "association",
-        "label": "Verein",
-        "url": "/#verein",
-        "homeUrl": "#verein"
+        "id": "citizenlab",
+        "label": "citizenlab.ch",
+        "url": "https://citizenlab.ch/?lang=de"
       }
     ],
     "home": {
-      "title": "Lerngesellschaft / Learning Society · Basel",
-      "description": "Gemeinnütziger Verein in Basel: Wir stärken Neugier und Lernen von Kindern und Jugendlichen, beginnend mit dem Lernbus am Münsterplatz 17.",
-      "heroEyebrow": "Gemeinnütziger Verein · Basel",
+      "title": "Lerngesellschaft / Learning Society",
+      "description": "Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.",
+      "heroEyebrow": "Gemeinnütziger Verein",
       "heroTitle": "Eine Welt,<br>die lernt.",
-      "heroSubtitle": "Wir stärken die Neugier und das Lernen von Kindern und Jugendlichen in Basel. Damit aus echtem Verstehen ein Leben lang Freude am Fragen wächst.",
-      "heroPrimary": "Zum Lernbus",
-      "heroSecondary": "Unser Ansatz",
-      "heroFoot": "Gemeinnütziger Verein · Münsterplatz 17, Basel",
-      "pause": "Bewegung pausieren",
-      "play": "Bewegung starten",
-      "ideaKicker": "01 / Die Idee",
-      "ideaTitle": "Neugier braucht<br>ein Gegenüber.",
-      "ideaLead": "Kinder kommen mit Fragen zur Welt. Sie lernen nachhaltig, wenn sie spüren, dass sie vorankommen, und wenn ein Mensch an ihrer Seite bleibt, der sie kennt und ihnen etwas zutraut.",
-      "ideaBody": "In einer Zeit schneller Antworten und künstlicher Intelligenz wird eigenes Verstehen wichtiger denn je. Werkzeuge können unterstützen. Beziehung, Urteilskraft und pädagogische Verantwortung bleiben menschlich.",
-      "ideaAction": "Unseren Ansatz lesen",
-      "pillarsLabel": "Grundsätze der Lerngesellschaft",
-      "pillars": [
+      "heroSubtitle": "Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
+      "projectsLabel": "Projekte",
+      "projects": [
         {
-          "title": "Beziehung, die trägt",
-          "text": "Verlässliche Begleitung durch denselben Menschen über Monate und Semester."
+          "name": "lernbus.ch",
+          "summary": "Lernbegleitung für Kinder",
+          "url": "https://lernbus.ch"
         },
         {
-          "title": "Fortschritt, der Mut macht",
-          "text": "Aufgaben am richtigen Punkt, an dem eigene Anstrengung sichtbar wirkt."
-        },
-        {
-          "title": "Offen für alle",
-          "text": "Sozial abgestufte Beiträge und Förderplätze unabhängig von Herkunft und Einkommen."
+          "name": "citizenlab.ch",
+          "summary": "Schweizer Demokratielabor",
+          "url": "https://citizenlab.ch/?lang=de"
         }
       ],
-      "offersKicker": "02 / Angebote",
-      "offersTitle": "Mit dem Lernbus<br>fangen wir an.",
-      "offersIntro": "Unser erstes Angebot begleitet Kinder am Münsterplatz 17 in Basel langfristig, persönlich und offen für alle.",
-      "activeBadge": "Aktiv",
-      "lernbus": {
-        "number": "01",
-        "name": "Lernbus",
-        "audience": "Für Kinder ab drei Jahren bis zum Ende der dritten Primarklasse",
-        "description": "Langfristige, verlässliche Lernbegleitung und frühe Deutschförderung am Münsterplatz 17. Wöchentlich einzeln oder in einer Kleingruppe, in enger Verbindung von Familie, Kindergarten und Schule.",
-        "facts": "Münsterplatz 17, Basel · wöchentlich · sozial abgestufte Beiträge",
-        "url": "/lernbus/",
-        "action": "Zum Lernbus"
-      },
-      "peopleKicker": "03 / Verein",
-      "peopleTitle": "Getragen von Menschen<br>in Basel.",
-      "associationLead": "Die Lerngesellschaft ist ein gemeinnütziger, politisch unabhängiger und konfessionell neutraler Verein nach Art.&nbsp;60&nbsp;ff.&nbsp;ZGB mit Sitz in Basel.",
-      "associationBody": "Menschen aus Pädagogik, Naturwissenschaften und Recht tragen die Arbeit gemeinsam. Der Vorstand wirkt ehrenamtlich.",
-      "associationFacts": [
-        {
-          "label": "Rechtsform",
-          "value": "Gemeinnütziger Verein (Art.&nbsp;60&nbsp;ff.&nbsp;ZGB)"
-        },
-        {
-          "label": "Vorstand",
-          "value": "Ehrenamtlich getragen"
-        },
-        {
-          "label": "Sitz",
-          "value": "Münsterplatz 17, 4051 Basel"
-        }
-      ]
+      "imprintLabel": "Impressum",
+      "imprintUrl": "/impressum/",
+      "contactLabel": "Kontakt",
+      "contactEmail": "team@jonashertner.com",
+      "pause": "Bewegung pausieren",
+      "play": "Bewegung starten"
     },
     "footer": {
       "navLabel": "Navigation im Seitenfuss",
       "line": "Neugier stärken.<br>Verstehen ermöglichen.",
-      "status": "Gemeinnütziger Verein · Basel",
-      "exploreTitle": "Entdecken",
+      "status": "Gemeinnütziger Verein",
+      "exploreTitle": "Projekte",
       "legalTitle": "Verein & Recht",
-      "addressTitle": "In Basel zu Hause",
+      "addressTitle": "Sitz",
       "country": "Schweiz",
       "explore": [
         {
-          "label": "Unser Ansatz",
-          "url": "/ansatz/"
+          "label": "lernbus.ch",
+          "url": "https://lernbus.ch"
         },
         {
-          "label": "Lernbus",
-          "url": "/lernbus/"
+          "label": "citizenlab.ch",
+          "url": "https://citizenlab.ch/?lang=de"
         }
       ],
       "legal": [
@@ -146,105 +102,61 @@
     "deLabel": "DE: In German",
     "enLabel": "EN: In English",
     "backHome": "Back to homepage",
-    "socialImageAlt": "Lerngesellschaft / Learning Society, a non-profit association in Basel. A world that learns.",
+    "socialImageAlt": "Learning Society / Lerngesellschaft. A world that learns.",
     "nav": [
       {
-        "id": "approach",
-        "label": "Approach",
-        "url": "/en/approach/"
+        "id": "lernbus",
+        "label": "lernbus.ch",
+        "url": "/lernbus/en/"
       },
       {
-        "id": "programmes",
-        "label": "Programmes",
-        "url": "/en/#angebote",
-        "homeUrl": "#angebote"
-      },
-      {
-        "id": "association",
-        "label": "Association",
-        "url": "/en/#verein",
-        "homeUrl": "#verein"
+        "id": "citizenlab",
+        "label": "citizenlab.ch",
+        "url": "https://citizenlab.ch/"
       }
     ],
     "home": {
-      "title": "Learning Society / Lerngesellschaft · Basel",
-      "description": "A non-profit association in Basel strengthening the curiosity and learning of children and young people, starting with Lernbus at Münsterplatz 17.",
-      "heroEyebrow": "Non-profit association · Basel",
+      "title": "Learning Society / Lerngesellschaft",
+      "description": "Non-profit association: Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age. Projects: lernbus.ch and citizenlab.ch.",
+      "heroEyebrow": "Non-profit association",
       "heroTitle": "A world<br>that learns.",
-      "heroSubtitle": "We strengthen the curiosity and learning of children and young people in Basel, so that genuine understanding grows into a lifelong habit of asking.",
-      "heroPrimary": "Explore Lernbus",
-      "heroSecondary": "Our approach",
-      "heroFoot": "Non-profit association · Münsterplatz 17, Basel",
-      "pause": "Pause motion",
-      "play": "Start motion",
-      "ideaKicker": "01 / The idea",
-      "ideaTitle": "Curiosity grows<br>in relationship.",
-      "ideaLead": "Children arrive in the world full of questions. Lasting learning happens when they feel themselves moving forward, and when someone who knows them stays alongside them and trusts what they can do.",
-      "ideaBody": "In an age of instant answers and artificial intelligence, genuine understanding matters more than ever. Digital tools can support. Relationship, judgement and pedagogical responsibility remain human.",
-      "ideaAction": "Read our approach",
-      "pillarsLabel": "Core principles of Learning Society",
-      "pillars": [
+      "heroSubtitle": "Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age.",
+      "projectsLabel": "Projects",
+      "projects": [
         {
-          "title": "A relationship that lasts",
-          "text": "Consistent support from the same person across months and school semesters."
+          "name": "lernbus.ch",
+          "summary": "Early learning support",
+          "url": "/lernbus/en/"
         },
         {
-          "title": "Progress that builds courage",
-          "text": "Tasks calibrated to the point where a child’s own effort visibly pays off."
-        },
-        {
-          "title": "Open to every child",
-          "text": "Income-tiered fees and subsidised places regardless of background or means."
+          "name": "citizenlab.ch",
+          "summary": "Swiss Democracy Lab",
+          "url": "https://citizenlab.ch/"
         }
       ],
-      "offersKicker": "02 / Programmes",
-      "offersTitle": "We begin with<br>Lernbus.",
-      "offersIntro": "Our first programme supports children at Münsterplatz 17 in Basel personally, over the long term and open to all.",
-      "activeBadge": "Active",
-      "lernbus": {
-        "number": "01",
-        "name": "Lernbus",
-        "audience": "For children from age three to the end of primary year three",
-        "description": "Consistent, long-term learning support and early German language development at Münsterplatz 17. Weekly, individually or in a small group, connecting family, kindergarten and school.",
-        "facts": "Münsterplatz 17, Basel · weekly · income-tiered fees",
-        "url": "/lernbus/en/",
-        "action": "Explore Lernbus"
-      },
-      "peopleKicker": "03 / Association",
-      "peopleTitle": "Carried by people<br>in Basel.",
-      "associationLead": "Lerngesellschaft / Learning Society is a non-profit, politically independent and denominationally neutral Swiss association (Art.&nbsp;60&nbsp;ff. Swiss Civil Code) based in Basel.",
-      "associationBody": "It brings together people from education, natural sciences and law. The board serves voluntarily.",
-      "associationFacts": [
-        {
-          "label": "Legal form",
-          "value": "Non-profit association (Swiss Civil Code)"
-        },
-        {
-          "label": "Governance",
-          "value": "Voluntary board"
-        },
-        {
-          "label": "Address",
-          "value": "Münsterplatz 17, 4051 Basel"
-        }
-      ]
+      "imprintLabel": "Imprint",
+      "imprintUrl": "/imprint/",
+      "contactLabel": "Contact",
+      "contactEmail": "team@jonashertner.com",
+      "pause": "Pause motion",
+      "play": "Start motion"
     },
     "footer": {
       "navLabel": "Footer navigation",
       "line": "Strengthening curiosity.<br>Enabling understanding.",
-      "status": "Non-profit association · Basel",
-      "exploreTitle": "Explore",
+      "status": "Non-profit association",
+      "exploreTitle": "Projects",
       "legalTitle": "Association & legal",
-      "addressTitle": "At home in Basel",
+      "addressTitle": "Registered seat",
       "country": "Switzerland",
       "explore": [
         {
-          "label": "Our approach",
-          "url": "/en/approach/"
+          "label": "lernbus.ch",
+          "url": "/lernbus/en/"
         },
         {
-          "label": "Lernbus",
-          "url": "/lernbus/en/"
+          "label": "citizenlab.ch",
+          "url": "https://citizenlab.ch/"
         }
       ],
       "legal": [

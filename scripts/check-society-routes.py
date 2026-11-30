@@ -70,7 +70,8 @@ for de, en in pairs:
         else:
             assert 'noindex' in page.robots, (route, 'preserve draft/archive status')
 
-assert 'Basel' in pages['/en/'].html
+assert 'citizenlab.ch' in pages['/'].html and 'citizenlab.ch' in pages['/en/'].html
+assert 'lernbus.ch' in pages['/'].html and 'lernbus.ch' in pages['/en/'].html
 assert 'investieren' in pages['/en/'].ids
 assert 'A manifesto for relational learning' not in pages['/en/'].html
 checked = 0
