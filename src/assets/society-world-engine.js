@@ -1200,16 +1200,76 @@
     // Perpetual Butterfly Flight Director + Live Telemetry
     // =========================================================================
 
+    function slerpTangent(normalVec, fromHint, toHint, t) {
+      // Smooth constant-rate turn strictly inside the horizon tangent plane (never flips at 180 deg)
+      const up = norm3(normalVec);
+      let a = sub3(fromHint, scale3(up, dot3(fromHint, up)));
+      let b = sub3(toHint, scale3(up, dot3(toHint, up)));
+      if (len3(a) < 1e-4) return len3(b) > 1e-4 ? norm3(b) : fromHint;
+      if (len3(b) < 1e-4) return norm3(a);
+      a = norm3(a);
+      b = norm3(b);
+      const side = norm3(cross3(up, a));
+      const ang = Math.atan2(dot3(side, b), clamp(dot3(a, b), -1, 1));
+      const theta = ang * clamp(t);
+      return norm3(add3(scale3(a, Math.cos(theta)), scale3(side, Math.sin(theta))));
+    }
+
+    function makeSurfaceBasis(normalVec, forwardHint, bankRad = 0, pitchRad = 0) {
+      // Guarantees dorsal-up orientation (normalVec) with zero gimbal-flip or tumbling
+      const upBase = norm3(normalVec);
+      // Project forwardHint strictly onto the tangent plane perpendicular to upBase
+      let f = sub3(forwardHint, scale3(upBase, dot3(forwardHint, upBase)));
+      if (len3(f) < 1e-4) {
+        const fallback = Math.abs(upBase[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        f = sub3(fallback, scale3(upBase, dot3(fallback, upBase)));
+      }
+      f = norm3(f);
+      let r = norm3(cross3(f, upBase));
+      let u = norm3(cross3(r, f));
+
+      // Apply subtle graceful pitch (nose slightly up on flare) around right axis
+      if (Math.abs(pitchRad) > 1e-4) {
+        const cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
+        const fP = add3(scale3(f, cp), scale3(u, sp));
+        const uP = sub3(scale3(u, cp), scale3(f, sp));
+        f = norm3(fP);
+        u = norm3(uP);
+      }
+
+      // Apply subtle graceful bank around forward axis (capped to +/- 0.16 rad so it never rolls)
+      if (Math.abs(bankRad) > 1e-4) {
+        const cb = Math.cos(bankRad), sb = Math.sin(bankRad);
+        const rB = add3(scale3(r, cb), scale3(u, sb));
+        const uB = sub3(scale3(u, cb), scale3(r, sb));
+        r = norm3(rB);
+        u = norm3(uB);
+      }
+
+      return [r, f, u];
+    }
+
+    function defaultHeadingAt(unitPos) {
+      const north = [0, 1, 0];
+      let east = cross3(north, unitPos);
+      if (len3(east) < 1e-3) east = [1, 0, 0];
+      east = norm3(east);
+      const tNorth = norm3(cross3(unitPos, east));
+      // Graceful Northeast bearing matching the smooth monotonic arrival arc
+      return norm3(add3(scale3(tNorth, 0.78), scale3(east, 0.62)));
+    }
+
     let simTime = 0;
     let wingPhase = 0.6;
     let flightState = 'ARRIVAL';
     let stateTime = 0;
-    let stateDuration = 5.0;
+    let stateDuration = 5.4;
     let currentDestMeta = { de: DESTINATIONS[0].de, en: DESTINATIONS[0].en };
 
-    let fromLocal = latLonToUnit(56, -28);
+    let fromLocal = latLonToUnit(36, -26);
     let toLocal = DESTINATIONS[0].unit.slice();
-    const arrivalStartView = [-0.46, 0.72, 1.28];
+    let fromHeadingLocal = defaultHeadingAt(DESTINATIONS[0].unit);
+    let perchHeadingLocal = defaultHeadingAt(DESTINATIONS[0].unit);
     let flightCurveSide = 1;
 
     let telemetryAccum = 0;
@@ -1287,15 +1347,28 @@
       return best ? { de: best.de, en: best.en } : { de: null, en: null };
     }
 
+    function computeFlightHeadings(startUnit, endUnit) {
+      const chord = sub3(endUnit, startUnit);
+      const startTan = sub3(chord, scale3(startUnit, dot3(chord, startUnit)));
+      const endTan = sub3(chord, scale3(endUnit, dot3(chord, endUnit)));
+      const endH = len3(endTan) > 1e-4 ? norm3(endTan) : defaultHeadingAt(endUnit);
+      const startH = len3(startTan) > 1e-4 ? norm3(startTan) : defaultHeadingAt(startUnit);
+      return { startH, endH };
+    }
+
     function commandFlyTo(targetUnit, earthMat, currentPosView) {
       const currLocal = norm3(mulMat3TransposeVec(earthMat, norm3(currentPosView)));
+      // Capture current actual horizontal heading so takeoff has zero snap
+      fromHeadingLocal = perchHeadingLocal.slice();
       fromLocal = currLocal;
       toLocal = targetUnit.slice();
+      const { endH } = computeFlightHeadings(fromLocal, toLocal);
+      perchHeadingLocal = endH;
       currentDestMeta = findNearestPlaceName(targetUnit);
       flightState = 'FLYING';
       stateTime = 0;
       const arc = Math.acos(clamp(dot3(fromLocal, toLocal), -1, 1));
-      stateDuration = clamp(3.2 + arc * 2.1, 3.4, 6.0);
+      stateDuration = clamp(3.6 + arc * 2.3, 3.8, 6.4);
       flightCurveSide = Math.random() < 0.5 ? 1 : -1;
     }
 
@@ -1304,10 +1377,12 @@
       stateTime = 4.0;
       stateDuration = 14.0;
       toLocal = DESTINATIONS[0].unit.slice();
+      perchHeadingLocal = defaultHeadingAt(toLocal);
+      fromHeadingLocal = perchHeadingLocal.slice();
       currentDestMeta = { de: DESTINATIONS[0].de, en: DESTINATIONS[0].en };
       for (let i = 0; i < 14; i++) {
         const u = i / 13;
-        const p = norm3(mix3(latLonToUnit(52, -18), toLocal, u));
+        const p = norm3(mix3(latLonToUnit(38, -20), toLocal, u));
         pushWakePoint(p, 0.14 + u * 0.62);
       }
       triggerRipple(toLocal);
@@ -1315,24 +1390,13 @@
     }
 
     function evaluateButterflyPose(earthMat) {
-      const flySize = isMobile ? 0.38 : 0.33;
+      const flySize = isMobile ? 0.37 : 0.33;
       const surfaceHeight = 1.0 + flySize * 0.058;
 
       const targetViewDir = mulMat3Vec(earthMat, toLocal);
       const targetPos = scale3(targetViewDir, surfaceHeight);
-
-      const northLocal = [0, 1, 0];
-      let tangentEast = cross3(northLocal, toLocal);
-      if (len3(tangentEast) < 1e-3) tangentEast = [1, 0, 0];
-      tangentEast = norm3(tangentEast);
-      const tangentNorth = norm3(cross3(toLocal, tangentEast));
-      const perchFwdLocal = norm3(add3(scale3(tangentNorth, 0.86), scale3(tangentEast, 0.51)));
-      const perchRightLocal = norm3(cross3(perchFwdLocal, toLocal));
-      const perchedBasis = [
-        mulMat3Vec(earthMat, perchRightLocal),
-        mulMat3Vec(earthMat, perchFwdLocal),
-        targetViewDir,
-      ];
+      const perchFwdView = mulMat3Vec(earthMat, perchHeadingLocal);
+      const perchedBasis = makeSurfaceBasis(targetViewDir, perchFwdView, 0, 0);
 
       if (flightState === 'PERCHED') {
         return {
@@ -1348,14 +1412,23 @@
 
       if (flightState === 'ARRIVAL') {
         const u = clamp(stateTime / stateDuration);
-        const ease = u < 0.54
-          ? (u / 0.54) * 0.62
-          : 0.62 + 0.38 * smoothstep(0.54, 1.0, u);
-        const settle = smoothstep(0.60, 1.0, u);
+        // Smooth monotonic glide-to-rest easing (no speed spikes, no direction reversal)
+        const ease = 1 - Math.pow(1 - u, 2.35);
+        const settle = smoothstep(0.62, 1.0, u);
 
-        const p0 = isStacked ? [-0.46, 0.66, 1.22] : arrivalStartView;
-        const p1 = isStacked ? [0.42, 0.64, 1.38] : [0.38, 0.68, 1.42];
-        const p2 = add3(targetPos, scale3(targetViewDir, 0.36));
+        // Single serene monotonic arc sweeping Northeast across sunlit Atlantic directly onto Europe
+        const p0 = isStacked ? [-0.52, -0.02, 1.24] : [-0.58, 0.08, 1.30];
+        const mid = mix3(p0, targetPos, 0.5);
+        const p1 = [
+          mix(p0[0], targetPos[0], 0.34) - 0.04,
+          mix(p0[1], targetPos[1], 0.34) + 0.08,
+          Math.max(p0[2], targetPos[2]) + 0.14,
+        ];
+        const p2 = [
+          mix(mid[0], targetPos[0], 0.62),
+          mix(mid[1], targetPos[1], 0.62) + 0.04,
+          targetPos[2] + 0.22,
+        ];
         const p3 = targetPos;
 
         const evalBezier = (e) => {
@@ -1369,14 +1442,22 @@
 
         const pos = evalBezier(ease);
         const flutter = (1 - settle) * Math.sin(u * Math.PI);
-        pos[0] += Math.sin(simTime * 1.4) * 0.042 * flutter;
-        pos[1] += Math.cos(simTime * 1.15) * 0.038 * flutter;
+        pos[0] += Math.sin(simTime * 1.1) * 0.018 * flutter;
+        pos[1] += Math.cos(simTime * 0.95) * 0.016 * flutter;
 
-        const nextPos = evalBezier(Math.min(1, ease + 0.015));
-        const vel = sub3(nextPos, pos);
-        const upHint = norm3(add3(scale3(norm3(pos), 0.72), [0, 0.28, 0.65]));
-        const airborne = makeBasisFromForwardUp(len3(vel) > 1e-4 ? vel : perchedBasis[1], upHint);
-        const basis = slerpBasis(airborne, perchedBasis, settle);
+        // Dorsal-up surface-referenced tangent heading: strictly monotonic, NEVER reverses or tumbles
+        const nextPos = evalBezier(Math.min(1, ease + 0.025));
+        const rawFwd = sub3(nextPos, pos);
+        const dorsalUp = norm3(mix3(norm3(pos), targetViewDir, 0.45 + 0.55 * settle));
+        const glideFwd = slerpTangent(
+          dorsalUp,
+          len3(rawFwd) > 1e-4 ? norm3(rawFwd) : perchFwdView,
+          perchFwdView,
+          smoothstep(0.55, 1.0, u)
+        );
+        const gentleFlare = 0.12 * Math.sin(u * Math.PI) * (1 - settle);
+        const gentleBank = -0.09 * Math.sin(u * Math.PI) * (1 - settle);
+        const basis = makeSurfaceBasis(dorsalUp, glideFwd, gentleBank, gentleFlare);
 
         const distFromSurface = Math.max(0, len3(pos) - 1.0);
         const localSubPoint = norm3(mulMat3TransposeVec(earthMat, norm3(pos)));
@@ -1386,17 +1467,17 @@
           pos,
           basis,
           settle,
-          size: flySize * mix(1.06, 1.0, settle),
+          size: flySize * mix(1.05, 1.0, settle),
           localSubPoint,
           proximity,
-          bankSin: clamp(vel[0] * 8.0, -1, 1) * (1 - settle),
+          bankSin: clamp(gentleBank * 3.0, -0.5, 0.5),
         };
       }
 
-      // 'FLYING' state with analytic tangent (drag-proof & jitter-free)
+      // 'FLYING' state: pure horizon-tangent curved flight with dorsal back always serenely outward
       const u = clamp(stateTime / stateDuration);
-      const takeoff = smoothstep(0, 0.22, u);
-      const landing = smoothstep(0.72, 1.0, u);
+      const takeoff = smoothstep(0, 0.24, u);
+      const landing = smoothstep(0.74, 1.0, u);
       const settle = Math.max(1 - takeoff, landing);
 
       const dotFT = clamp(dot3(fromLocal, toLocal), -0.999, 0.999);
@@ -1414,42 +1495,46 @@
           const w1 = Math.sin(e * omega) / sinO;
           sub = norm3(add3(scale3(fromLocal, w0), scale3(toLocal, w1)));
         }
-        const weave = Math.sin(e * Math.PI) * Math.sin(e * Math.PI * 1.35) * 0.16 * flightCurveSide;
+        // Subtle single-bow arc (no sharp S-reversal!)
+        const bow = Math.sin(e * Math.PI) * 0.10 * flightCurveSide;
         if (len3(sideAxis) > 0.5) {
-          sub = norm3(add3(sub, scale3(sideAxis, weave)));
+          sub = norm3(add3(sub, scale3(sideAxis, bow)));
         }
-        const alt = Math.pow(Math.sin(e * Math.PI), 0.82) * (0.28 + Math.min(0.24, omega * 0.16));
+        const alt = Math.pow(Math.sin(e * Math.PI), 0.85) * (0.24 + Math.min(0.20, omega * 0.14));
         const vDir = mulMat3Vec(earthMat, sub);
-        return { pos: scale3(vDir, surfaceHeight + alt), sub, vDir, alt, weave };
+        return { pos: scale3(vDir, surfaceHeight + alt), sub, vDir, alt, bow };
       }
 
       const curr = evalArc(u);
-      const ahead = evalArc(Math.min(1, u + 0.015));
-      const pos = curr.pos;
-      const vel = sub3(ahead.pos, pos);
-      const airborne = makeBasisFromForwardUp(len3(vel) > 1e-5 ? vel : perchedBasis[1], curr.vDir);
+      const ahead = evalArc(Math.min(1, u + 0.02));
+      const behind = evalArc(Math.max(0, u - 0.02));
+      // Strictly horizontal surface tangent (completely independent of climb/descent altitude -> ZERO nose-dive or tumble!)
+      const surfaceTanLocal = sub3(ahead.sub, behind.sub);
+      const travelTanView = len3(surfaceTanLocal) > 1e-5
+        ? mulMat3Vec(earthMat, norm3(surfaceTanLocal))
+        : perchFwdView;
 
-      const startViewDir = mulMat3Vec(earthMat, fromLocal);
-      const startBasis = makeBasisFromForwardUp(
-        mulMat3Vec(earthMat, norm3(sub3(toLocal, fromLocal))),
-        startViewDir
-      );
-
-      let basis = airborne;
-      if (u < 0.24) {
-        basis = slerpBasis(startBasis, airborne, smoothstep(0, 0.24, u));
+      // Smoothly turn inside the horizon tangent plane: takeoff heading -> cruise tangent -> arrival heading
+      const fromFwdView = mulMat3Vec(earthMat, fromHeadingLocal);
+      let desiredFwd = travelTanView;
+      if (u < 0.30) {
+        desiredFwd = slerpTangent(curr.vDir, fromFwdView, travelTanView, smoothstep(0, 0.30, u));
       } else if (u > 0.70) {
-        basis = slerpBasis(airborne, perchedBasis, landing);
+        desiredFwd = slerpTangent(curr.vDir, travelTanView, perchFwdView, smoothstep(0.70, 1.0, u));
       }
 
+      const gentleFlare = 0.11 * Math.sin(u * Math.PI) * (1 - settle);
+      const gentleBank = clamp(flightCurveSide * 0.11 * Math.sin(u * Math.PI) * (1 - settle), -0.14, 0.14);
+      const basis = makeSurfaceBasis(curr.vDir, desiredFwd, gentleBank, gentleFlare);
+
       return {
-        pos,
+        pos: curr.pos,
         basis,
         settle: u > 0.5 ? landing : 1 - takeoff,
-        size: flySize * mix(1.06, 1.0, settle),
+        size: flySize * mix(1.05, 1.0, settle),
         localSubPoint: curr.sub,
         proximity: Math.exp(-curr.alt * 2.0),
-        bankSin: clamp(curr.weave * 4.0, -1, 1) * (1 - settle),
+        bankSin: clamp(gentleBank * 3.0, -0.5, 0.5),
       };
     }
 
@@ -1783,8 +1868,11 @@
         const perchedView = mulMat3Vec(earthMat, toLocal);
         if (stateTime >= stateDuration || (stateTime > 4.5 && perchedView[2] < 0.34)) {
           const nextTarget = pickNextSunlitDestination(earthMat, toLocal);
+          fromHeadingLocal = perchHeadingLocal.slice();
           fromLocal = toLocal.slice();
           toLocal = nextTarget;
+          const { endH } = computeFlightHeadings(fromLocal, toLocal);
+          perchHeadingLocal = endH;
           flightState = 'FLYING';
           stateTime = 0;
           const arc = Math.acos(clamp(dot3(fromLocal, toLocal), -1, 1));
