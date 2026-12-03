@@ -404,6 +404,7 @@
     uniform vec3 uSunDir;
     uniform float uTime;
     uniform vec2 uParallax;
+    uniform float uDay;
 
     float hash21(vec2 p) {
       p = fract(p * vec2(123.34, 456.21));
@@ -415,23 +416,30 @@
       vec2 px = vUv * uRes;
       float distToGlobe = length(px - uGlobeCenter) / max(uGlobeRadius, 1.0);
 
-      vec3 bgDeep = vec3(0.0196, 0.0314, 0.0667);  // #050811 obsidian midnight
-      vec3 bgAmbient = vec3(0.036, 0.064, 0.135);
-      vec3 col = mix(bgDeep, bgAmbient, exp(-distToGlobe * distToGlobe * 0.42) * 0.58);
+      vec3 bgDeepNight = vec3(0.0196, 0.0314, 0.0667);  // #050811 obsidian midnight
+      vec3 bgAmbientNight = vec3(0.036, 0.064, 0.135);
+      vec3 bgDeepDay = vec3(0.9569, 0.9451, 0.9176);    // #f4f1ea warm archival cotton paper
+      vec3 bgAmbientDay = vec3(0.918, 0.925, 0.936);
 
-      // Subtle far-field celestial pinpricks (restrained behind left typography)
-      vec2 starUv = (px - uRes * 0.5 + uParallax * 28.0) / 148.0;
-      vec2 cell = floor(starUv);
-      vec2 f = fract(starUv) - 0.5;
-      float rnd = hash21(cell);
-      if (rnd > 0.74) {
-        vec2 offset = vec2(hash21(cell + 17.1), hash21(cell + 89.3)) - 0.5;
-        float d = length(f - offset * 0.72) * 148.0;
-        float twinkle = 0.65 + 0.35 * sin(uTime * (0.4 + rnd * 0.85) + rnd * 47.0);
-        float leftQuiet = mix(0.32, 1.0, smoothstep(0.05, 0.58, vUv.x));
-        float star = exp(-d * d * 0.85) * (rnd - 0.74) * 1.25 * twinkle * leftQuiet;
-        vec3 starCol = mix(vec3(0.70, 0.82, 0.98), vec3(0.97, 0.88, 0.72), fract(rnd * 21.7));
-        col += starCol * star;
+      vec3 bgDeep = mix(bgDeepNight, bgDeepDay, uDay);
+      vec3 bgAmbient = mix(bgAmbientNight, bgAmbientDay, uDay);
+      vec3 col = mix(bgDeep, bgAmbient, exp(-distToGlobe * distToGlobe * 0.42) * mix(0.58, 0.54, uDay));
+
+      // Subtle far-field celestial pinpricks (restrained behind left typography, fade out by dawn)
+      if (uDay < 0.99) {
+        vec2 starUv = (px - uRes * 0.5 + uParallax * 28.0) / 148.0;
+        vec2 cell = floor(starUv);
+        vec2 f = fract(starUv) - 0.5;
+        float rnd = hash21(cell);
+        if (rnd > 0.74) {
+          vec2 offset = vec2(hash21(cell + 17.1), hash21(cell + 89.3)) - 0.5;
+          float d = length(f - offset * 0.72) * 148.0;
+          float twinkle = 0.65 + 0.35 * sin(uTime * (0.4 + rnd * 0.85) + rnd * 47.0);
+          float leftQuiet = mix(0.32, 1.0, smoothstep(0.05, 0.58, vUv.x));
+          float star = exp(-d * d * 0.85) * (rnd - 0.74) * 1.25 * twinkle * leftQuiet * (1.0 - uDay);
+          vec3 starCol = mix(vec3(0.70, 0.82, 0.98), vec3(0.97, 0.88, 0.72), fract(rnd * 21.7));
+          col += starCol * star;
+        }
       }
 
       // Exact analytic perspective ray-sphere Fresnel atmosphere
@@ -461,21 +469,27 @@
         float ndv = clamp(dot(n, v), 0.0, 1.0);
         float sunN = clamp(dot(n, sunNDir), 0.0, 1.0);
 
-        // Rich deep nocturnal planet interior with sunlit cerulean sheen
-        vec3 globeBody = mix(vec3(0.018, 0.031, 0.070), vec3(0.050, 0.094, 0.184), pow(sunN, 1.1) * 0.82);
-        // Inner Rayleigh atmospheric limb scatter
         float fresnel = pow(1.0 - ndv, 3.0);
-        vec3 innerRim = mix(twilightAtmo, sunlitAtmo, smoothstep(0.06, 0.86, sunLimb));
-        globeBody += innerRim * fresnel * (0.18 + 0.56 * smoothstep(0.06, 0.92, sunLimb));
-        // Razor-fine warm sunlit grazing horizon crescent
         float crescent = pow(1.0 - ndv, 7.5) * smoothstep(0.35, 0.96, sunLimb);
-        globeBody += mix(sunlitAtmo, champagneRim, 0.34) * crescent * 0.68;
 
-        float edgeAA = smoothstep(1.0, 0.991, r);
+        // Night: deep nocturnal planet interior with sunlit cerulean sheen
+        vec3 globeNight = mix(vec3(0.018, 0.031, 0.070), vec3(0.050, 0.094, 0.184), pow(sunN, 1.1) * 0.82);
+        vec3 innerRim = mix(twilightAtmo, sunlitAtmo, smoothstep(0.06, 0.86, sunLimb));
+        globeNight += innerRim * fresnel * (0.18 + 0.56 * smoothstep(0.06, 0.92, sunLimb));
+        globeNight += mix(sunlitAtmo, champagneRim, 0.34) * crescent * 0.68;
+
+        // Day: sunlit porcelain-alabaster celestial globe with slate atmospheric limb
+        vec3 globeDay = mix(vec3(0.842, 0.866, 0.898), vec3(0.974, 0.971, 0.962), pow(sunN, 0.88) * 0.92);
+        globeDay = mix(globeDay, vec3(0.70, 0.77, 0.86), fresnel * (0.46 - 0.24 * sunLimb));
+        globeDay = mix(globeDay, vec3(0.52, 0.63, 0.77), pow(1.0 - ndv, 5.5) * (0.24 - 0.10 * sunLimb));
+        globeDay = mix(globeDay, vec3(0.992, 0.986, 0.968), crescent * 0.78);
+
+        vec3 globeBody = mix(globeNight, globeDay, uDay);
+        float edgeAA = 1.0 - smoothstep(0.991, 1.0, r);
         col = mix(col, globeBody, edgeAA);
       }
 
-      // Exterior soft Rayleigh atmospheric corona
+      // Exterior soft Rayleigh atmospheric corona (additive at night, subtle cool studio aura by day)
       if (r >= 0.985) {
         float h = max(0.0, r - 0.995);
         float outerTight = exp(-h * 15.5);
@@ -483,8 +497,14 @@
         vec3 haloCol = mix(twilightAtmo, sunlitAtmo, smoothstep(0.14, 0.92, sunLimb));
         haloCol = mix(haloCol, champagneRim, smoothstep(0.75, 1.0, sunLimb) * outerTight * 0.25);
         float haloIntensity = outerTight * (0.17 + 0.38 * sunLimb) + outerWide * (0.04 + 0.12 * sunLimb);
-        haloIntensity *= smoothstep(0.982, 1.002, r);
-        col += haloCol * haloIntensity;
+        float edgeMask = smoothstep(0.982, 1.002, r);
+        haloIntensity *= edgeMask;
+
+        vec3 colNight = col + haloCol * haloIntensity;
+        vec3 dayCoronaTarget = mix(vec3(0.79, 0.84, 0.91), vec3(0.988, 0.978, 0.954), smoothstep(0.42, 0.95, sunLimb));
+        float dayCoronaMix = clamp((outerTight * 0.34 + outerWide * 0.13) * edgeMask, 0.0, 0.45);
+        vec3 colDay = mix(col, dayCoronaTarget, dayCoronaMix);
+        col = mix(colNight, colDay, uDay);
       }
 
       fragColor = vec4(col, 1.0);
@@ -508,6 +528,7 @@
     uniform float uSizeScale;
     uniform vec3 uSunDir;
     uniform float uTime;
+    uniform float uDay;
 
     uniform vec4 uFlyLocal;
     uniform vec4 uWake[24];
@@ -532,8 +553,12 @@
         gl_Position = vec4(ndc, 0.0, 1.0);
         float frontBoost = smoothstep(-0.8, 0.8, rp.z);
         float isMajor = step(0.5, aRand);
-        vec3 ringCol = mix(vec3(0.46, 0.62, 0.82), vec3(0.92, 0.80, 0.56), isMajor * 0.72);
-        float alpha = (0.065 + 0.095 * frontBoost + isMajor * 0.14) * behindMask;
+        vec3 ringNight = mix(vec3(0.46, 0.62, 0.82), vec3(0.92, 0.80, 0.56), isMajor * 0.72);
+        vec3 ringDay = mix(vec3(0.32, 0.42, 0.56), vec3(0.64, 0.43, 0.14), isMajor * 0.85);
+        vec3 ringCol = mix(ringNight, ringDay, uDay);
+        float alphaNight = (0.065 + 0.095 * frontBoost + isMajor * 0.14) * behindMask;
+        float alphaDay = (0.14 + 0.16 * frontBoost + isMajor * 0.24) * behindMask;
+        float alpha = mix(alphaNight, alphaDay, uDay);
         gl_PointSize = (isMajor > 0.5 ? 4.4 : 2.6) * uDpr;
         vGlyph = isMajor > 0.5 ? 3.0 : 15.0;
         vColor = vec4(ringCol, alpha);
@@ -609,44 +634,62 @@
 
       if (aClass > 2.5) {
         // Fine astronomical graticule
-        col = mix(vec3(0.24, 0.39, 0.60), vec3(0.96, 0.82, 0.55), clamp(awaken * 0.85 + hoverGlow * 0.4, 0.0, 1.0));
-        alpha = (0.075 + 0.095 * dayMask + awaken * 0.26 + hoverGlow * 0.16) * vis;
+        vec3 colNight = mix(vec3(0.24, 0.39, 0.60), vec3(0.96, 0.82, 0.55), clamp(awaken * 0.85 + hoverGlow * 0.4, 0.0, 1.0));
+        vec3 colDay = mix(vec3(0.44, 0.53, 0.66), vec3(0.68, 0.45, 0.13), clamp(awaken * 0.90 + hoverGlow * 0.45, 0.0, 1.0));
+        col = mix(colNight, colDay, uDay);
+        float aNight = (0.075 + 0.095 * dayMask + awaken * 0.26 + hoverGlow * 0.16) * vis;
+        float aDay = (0.11 + 0.11 * dayMask + awaken * 0.34 + hoverGlow * 0.20) * vis;
+        alpha = mix(aNight, aDay, uDay);
         sizePx = (3.2 + awaken * 1.8) * uDpr;
         glyphIdx = 15.0;
       } else if (aClass > 1.5) {
-        // Coastlines: sharp crystalline ivory-silver defining continents cleanly
-        vec3 baseCoast = mix(vec3(0.32, 0.49, 0.72), vec3(0.88, 0.94, 0.99), sun);
-        vec3 goldCoast = vec3(1.0, 0.89, 0.65);
-        col = mix(baseCoast, goldCoast, clamp(awaken * 0.92 + hoverGlow * 0.38, 0.0, 1.0));
-        alpha = (0.34 + 0.58 * sun + awaken * 0.68 + hoverGlow * 0.30) * vis;
+        // Coastlines: sharp crystalline silver at night, crisp Prussian copperplate ink by day
+        vec3 baseCoastNight = mix(vec3(0.32, 0.49, 0.72), vec3(0.88, 0.94, 0.99), sun);
+        vec3 colNight = mix(baseCoastNight, vec3(1.0, 0.89, 0.65), clamp(awaken * 0.92 + hoverGlow * 0.38, 0.0, 1.0));
+        vec3 baseCoastDay = mix(vec3(0.38, 0.47, 0.60), vec3(0.08, 0.16, 0.30), sun);
+        vec3 colDay = mix(baseCoastDay, vec3(0.72, 0.43, 0.07), clamp(awaken * 0.94 + hoverGlow * 0.42, 0.0, 1.0));
+        col = mix(colNight, colDay, uDay);
+        float aNight = (0.34 + 0.58 * sun + awaken * 0.68 + hoverGlow * 0.30) * vis;
+        float aDay = (0.36 + 0.52 * sun + awaken * 0.56 + hoverGlow * 0.26) * vis;
+        alpha = mix(aNight, aDay, uDay);
         sizePx = (5.4 + sun * 2.3 + awaken * 3.0 + hoverGlow * 1.0) * uDpr;
         float gLevel = sun * 2.35 + awaken * 2.4 + aRand * 0.6;
         glyphIdx = gLevel > 3.2 ? 4.0 : gLevel > 2.0 ? 3.0 : gLevel > 1.1 ? 2.0 : 0.0;
       } else if (aClass > 0.5) {
-        // Landmasses: sculpted slate-cerulean + warm breathing night sparks
+        // Landmasses: sculpted slate-cerulean + night sparks at night, engraved steel-blue by day
         vec3 landShadow = vec3(0.15, 0.25, 0.43);
         vec3 landLit = vec3(0.50, 0.72, 0.88);
-        col = mix(landShadow, landLit, sun);
+        vec3 colNight = mix(landShadow, landLit, sun);
 
-        float nightSpark = smoothstep(0.10, -0.34, sunRaw) * step(0.88, aRand);
+        float nightSpark = (1.0 - smoothstep(-0.34, 0.10, sunRaw)) * step(0.88, aRand) * (1.0 - uDay);
         float sparkPulse = 0.62 + 0.38 * sin(uTime * 1.05 + aRand * 53.0);
-        col = mix(col, vec3(0.97, 0.80, 0.48), nightSpark * 0.82);
+        colNight = mix(colNight, vec3(0.97, 0.80, 0.48), nightSpark * 0.82);
+        colNight = mix(colNight, vec3(0.99, 0.84, 0.55), clamp(awaken * 0.94 + hoverGlow * 0.35, 0.0, 1.0));
 
-        vec3 goldLand = vec3(0.99, 0.84, 0.55);
-        col = mix(col, goldLand, clamp(awaken * 0.94 + hoverGlow * 0.35, 0.0, 1.0));
+        vec3 baseLandDay = mix(vec3(0.56, 0.63, 0.73), vec3(0.25, 0.37, 0.52), sun);
+        vec3 colDay = mix(baseLandDay, vec3(0.76, 0.48, 0.11), clamp(awaken * 0.94 + hoverGlow * 0.40, 0.0, 1.0));
+        col = mix(colNight, colDay, uDay);
 
-        alpha = (0.18 + 0.44 * sun + nightSpark * 0.32 * sparkPulse + awaken * 0.60 + hoverGlow * 0.24) * vis;
+        float aNight = (0.18 + 0.44 * sun + nightSpark * 0.32 * sparkPulse + awaken * 0.60 + hoverGlow * 0.24) * vis;
+        float aDay = (0.20 + 0.38 * sun + awaken * 0.54 + hoverGlow * 0.22) * vis;
+        alpha = mix(aNight, aDay, uDay);
         sizePx = (4.8 + sun * 1.7 + nightSpark * 1.5 + awaken * 2.5) * uDpr;
         float gLevel = sun * 1.85 + awaken * 2.5 + aRand * 0.65;
         glyphIdx = gLevel > 3.1 ? 3.0 : gLevel > 1.7 ? 2.0 : gLevel > 0.9 ? 1.0 : 0.0;
       } else {
-        // Oceans: subtle nocturnal sapphire + solar specular gleam
+        // Oceans: nocturnal sapphire at night, pale azure cartographic stipple by day
         vec3 specDir = normalize(normalize(uSunDir) + vec3(0.0, 0.0, 1.0));
         float spec = pow(clamp(dot(vp, specDir), 0.0, 1.0), 10.0) * 0.34;
-        vec3 baseOcean = mix(vec3(0.11, 0.21, 0.37), vec3(0.30, 0.50, 0.72), clamp(sun + spec, 0.0, 1.0));
-        vec3 wakeOcean = vec3(0.62, 0.84, 0.90);
-        col = mix(baseOcean, wakeOcean, clamp(awaken * 0.85 + hoverGlow * 0.42, 0.0, 1.0));
-        alpha = (0.07 + 0.14 * sun + spec * 0.24 + awaken * 0.36 + hoverGlow * 0.16) * vis;
+        vec3 baseOceanNight = mix(vec3(0.11, 0.21, 0.37), vec3(0.30, 0.50, 0.72), clamp(sun + spec, 0.0, 1.0));
+        vec3 colNight = mix(baseOceanNight, vec3(0.62, 0.84, 0.90), clamp(awaken * 0.85 + hoverGlow * 0.42, 0.0, 1.0));
+
+        vec3 baseOceanDay = mix(vec3(0.66, 0.74, 0.83), vec3(0.45, 0.58, 0.72), clamp(sun + spec * 0.6, 0.0, 1.0));
+        vec3 colDay = mix(baseOceanDay, vec3(0.14, 0.49, 0.56), clamp(awaken * 0.88 + hoverGlow * 0.46, 0.0, 1.0));
+        col = mix(colNight, colDay, uDay);
+
+        float aNight = (0.07 + 0.14 * sun + spec * 0.24 + awaken * 0.36 + hoverGlow * 0.16) * vis;
+        float aDay = (0.09 + 0.13 * sun + spec * 0.14 + awaken * 0.34 + hoverGlow * 0.16) * vis;
+        alpha = mix(aNight, aDay, uDay);
         sizePx = (3.8 + spec * 1.6 + awaken * 1.8) * uDpr;
         glyphIdx = awaken > 0.45 ? 2.0 : 0.0;
       }
@@ -698,6 +741,7 @@
     uniform vec3 uSunDir;
     uniform float uTime;
     uniform float uCamDist;
+    uniform float uDay;
 
     void main() {
       // Exact perspective ray-sphere Earth occlusion (matches camera at (0, 0, uCamDist))
@@ -732,14 +776,8 @@
 
       // Thin-film iridescent color sweep driven by real 3D wing angle
       float iridPhase = (1.0 - ndv) * 2.4 + f * 1.15 + u * 0.75;
-      vec3 aqua = vec3(0.24, 0.84, 0.90);
-      vec3 opal = vec3(0.56, 0.60, 0.98);
-      vec3 gold = vec3(0.98, 0.78, 0.44);
-      vec3 pearl = vec3(0.99, 0.96, 0.90);
-
-      vec3 innerCol = mix(aqua, opal, 0.5 + 0.5 * sin(iridPhase * 2.2));
+      float iridMix = 0.5 + 0.5 * sin(iridPhase * 2.2);
       float tipGold = smoothstep(0.32, 0.98, u) * (0.58 + forewing * 0.42);
-      vec3 col = mix(innerCol, gold, clamp(tipGold + fresnel * 0.35, 0.0, 1.0));
 
       // Delicate procedural venation & stained-glass fenestration cells
       float veins = pow(0.5 + 0.5 * cos(f * 6.2831853 * 7.0), 14.0);
@@ -747,13 +785,26 @@
       float travel = pow(0.5 + 0.5 * cos(u * 5.0 - uTime * 2.0 - f * 2.2), 2.0);
       float rimGlow = smoothstep(0.82, 1.0, u);
 
-      // Luminous silk glow along veins, rim, and grazing Fresnel angles
-      col = mix(col, pearl, clamp(veins * 0.52 + travel * 0.24 * ndl + rimGlow * 0.35, 0.0, 0.82));
+      // Night gossamer palette (luminous aqua, opal, champagne gold, pearl veins)
+      vec3 innerNight = mix(vec3(0.24, 0.84, 0.90), vec3(0.56, 0.60, 0.98), iridMix);
+      vec3 colNight = mix(innerNight, vec3(0.98, 0.78, 0.44), clamp(tipGold + fresnel * 0.35, 0.0, 1.0));
+      colNight = mix(colNight, vec3(0.99, 0.96, 0.90), clamp(veins * 0.52 + travel * 0.24 * ndl + rimGlow * 0.35, 0.0, 0.82));
 
-      // Keep inner membrane delicately translucent so glowing Earth continents remain visible through it
+      // Day gossamer palette (stained-glass cerulean, royal indigo, antique ochre tips, crisp ink veins)
+      vec3 innerDay = mix(vec3(0.06, 0.48, 0.58), vec3(0.22, 0.28, 0.68), iridMix);
+      vec3 colDay = mix(innerDay, vec3(0.76, 0.45, 0.09), clamp(tipGold + fresnel * 0.32, 0.0, 1.0));
+      colDay = mix(colDay, vec3(0.88, 0.60, 0.16), clamp(travel * 0.36 * ndl, 0.0, 0.45));
+      colDay = mix(colDay, vec3(0.09, 0.15, 0.28), clamp(veins * 0.48 + rimGlow * 0.36, 0.0, 0.72));
+
+      vec3 col = mix(colNight, colDay, uDay);
+
+      // Keep inner membrane delicately translucent so continents remain visible through it
       float rootFade = smoothstep(0.02, 0.14, u);
-      float alpha = (0.065 + crossCell * 0.075 + fresnel * 0.13 + veins * 0.15 + rimGlow * 0.18 + travel * 0.06)
+      float alphaNight = (0.065 + crossCell * 0.075 + fresnel * 0.13 + veins * 0.15 + rimGlow * 0.18 + travel * 0.06)
         * (0.68 + ndl * 0.32) * rootFade * vis;
+      float alphaDay = (0.115 + crossCell * 0.105 + fresnel * 0.17 + veins * 0.20 + rimGlow * 0.24 + travel * 0.07)
+        * (0.72 + ndl * 0.28) * rootFade * vis;
+      float alpha = mix(alphaNight, alphaDay, uDay);
 
       fragColor = vec4(col * alpha, alpha);
     }
@@ -853,6 +904,7 @@
 
     uniform sampler2D uScene;
     uniform sampler2D uBloom;
+    uniform float uDay;
 
     float ign(vec2 p) {
       return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
@@ -865,7 +917,8 @@
     void main() {
       vec3 scene = texture(uScene, vUv).rgb;
       vec3 bloom = texture(uBloom, vUv).rgb;
-      vec3 col = filmicSoft(scene + bloom * 0.50);
+      vec3 nightCol = filmicSoft(scene + bloom * 0.50);
+      vec3 col = mix(nightCol, scene, uDay);
 
       float n = (ign(gl_FragCoord.xy) + ign(gl_FragCoord.xy + vec2(17.0, 31.0)) - 1.0) / 255.0;
       col = clamp(col + n, 0.0, 1.0);
@@ -956,16 +1009,16 @@
       return o;
     };
 
-    const uSky = U(skyProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime', 'uParallax']);
+    const uSky = U(skyProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime', 'uParallax', 'uDay']);
     const uEarth = U(earthProg, [
       'uEarthMat', 'uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uDpr', 'uSizeScale',
-      'uSunDir', 'uTime', 'uFlyLocal', 'uWake', 'uRipples', 'uHoverLocal', 'uAtlas', 'uGlyphCount',
+      'uSunDir', 'uTime', 'uDay', 'uFlyLocal', 'uWake', 'uRipples', 'uHoverLocal', 'uAtlas', 'uGlyphCount',
     ]);
-    const uWingMesh = U(wingMeshProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime']);
+    const uWingMesh = U(wingMeshProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime', 'uDay']);
     const uFly = U(flyProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uDpr', 'uAtlas', 'uGlyphCount']);
     const uExtract = U(extractProg, ['uScene']);
     const uBlur = U(blurProg, ['uTex', 'uDir']);
-    const uComp = U(compProg, ['uScene', 'uBloom']);
+    const uComp = U(compProg, ['uScene', 'uBloom', 'uDay']);
 
     // Glyph atlas texture
     const atlasCanvas = createGlyphAtlasCanvas();
@@ -1069,6 +1122,27 @@
       const bh = Math.max(2, Math.floor(ph / 4));
       bloomA = createRenderTarget(gl, bw, bh);
       bloomB = createRenderTarget(gl, bw, bh);
+    }
+
+    // Automatic Day / Night mode synchronized strictly with OS prefers-color-scheme
+    const lightSchemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let dayTarget = lightSchemeQuery && lightSchemeQuery.matches ? 1.0 : 0.0;
+    let dayFactor = dayTarget;
+    let themeFadeRaf = 0;
+    let themeFadeTs = 0;
+
+    function advanceDayFactor(dt) {
+      if (Math.abs(dayFactor - dayTarget) < 0.0005) {
+        dayFactor = dayTarget;
+        return false;
+      }
+      dayFactor += (dayTarget - dayFactor) * (1 - Math.exp(-dt * 7.5));
+      if (Math.abs(dayFactor - dayTarget) < 0.001) {
+        dayFactor = dayTarget;
+        return false;
+      }
+      return true;
     }
 
     // Viewport & DOM-synchronized framing across 320px phones to 5K ultrawides
@@ -1647,24 +1721,52 @@
 
       function wingColor(f, u, isForewing, irid, travel, veinBoost) {
         const span = clamp(f * 0.85 + irid * 0.25);
-        const coolR = mix(0.28, 0.60, span);
-        const coolG = mix(0.87, 0.66, span);
-        const coolB = mix(0.94, 0.99, span);
         const goldFactor = clamp(u * u * (0.68 + isForewing * 0.36) + veinBoost * 0.28 + travel * 0.15 - 0.08);
-        const warmR = mix(0.98, 1.0, irid);
-        const warmG = mix(0.79, 0.86, irid);
-        const warmB = mix(0.46, 0.64, irid);
 
-        let r = mix(coolR, warmR, goldFactor);
-        let g = mix(coolG, warmG, goldFactor);
-        let bl = mix(coolB, warmB, goldFactor);
-
+        // Night filigree (luminous aqua, opal, champagne gold, pearl)
+        const coolRN = mix(0.28, 0.60, span);
+        const coolGN = mix(0.87, 0.66, span);
+        const coolBN = mix(0.94, 0.99, span);
+        const warmRN = mix(0.98, 1.0, irid);
+        const warmGN = mix(0.79, 0.86, irid);
+        const warmBN = mix(0.46, 0.64, irid);
+        let rN = mix(coolRN, warmRN, goldFactor);
+        let gN = mix(coolGN, warmGN, goldFactor);
+        let bN = mix(coolBN, warmBN, goldFactor);
         const pearl = clamp(veinBoost * 0.45 + travel * 0.30 * irid, 0, 0.76);
-        r = mix(r, 0.99, pearl);
-        g = mix(g, 0.96, pearl);
-        bl = mix(bl, 0.92, pearl);
-        return [r, g, bl];
+        rN = mix(rN, 0.99, pearl);
+        gN = mix(gN, 0.96, pearl);
+        bN = mix(bN, 0.92, pearl);
+
+        if (dayFactor < 0.001) return [rN, gN, bN];
+
+        // Day filigree (cerulean teal, royal indigo, antique ochre tips, deep Prussian ink veins)
+        const coolRD = mix(0.05, 0.20, span);
+        const coolGD = mix(0.45, 0.26, span);
+        const coolBD = mix(0.56, 0.65, span);
+        const warmRD = mix(0.74, 0.85, irid);
+        const warmGD = mix(0.43, 0.56, irid);
+        const warmBD = mix(0.07, 0.14, irid);
+        let rD = mix(coolRD, warmRD, goldFactor);
+        let gD = mix(coolGD, warmGD, goldFactor);
+        let bD = mix(coolBD, warmBD, goldFactor);
+        const inkVein = clamp(veinBoost * 0.34, 0, 0.42);
+        rD = mix(rD, 0.10, inkVein);
+        gD = mix(gD, 0.15, inkVein);
+        bD = mix(bD, 0.28, inkVein);
+        const glint = clamp(travel * 0.34 * irid, 0, 0.42);
+        rD = mix(rD, 0.86, glint);
+        gD = mix(gD, 0.58, glint);
+        bD = mix(bD, 0.16, glint);
+
+        return [
+          mix(rN, rD, dayFactor),
+          mix(gN, gD, dayFactor),
+          mix(bN, bD, dayFactor),
+        ];
       }
+
+      const dayAlphaBoost = mix(1.0, 1.18, dayFactor);
 
       const emitMotesNow = dt > 0 && (moteEmitAccum += dt * mix(34, 7.0, settle)) >= 1;
       if (emitMotesNow) moteEmitAccum %= 1;
@@ -1708,14 +1810,14 @@
 
             const travel = 0.5 + 0.5 * Math.cos(u * 5.2 - simTime * 1.9 - rib.f * 2.4);
             const [r, g, bl] = wingColor(rib.f, u, rib.isForewing, wp.irid, travel, 0.0);
-            const alpha = (0.18 + lace * 0.26 + travel * 0.16) * (0.5 + wp.bell * 0.5) * vis;
+            const alpha = Math.min(0.96, (0.18 + lace * 0.26 + travel * 0.16) * (0.5 + wp.bell * 0.5) * dayAlphaBoost) * vis;
             const glyph = lace > 0.84 && travel > 0.58 ? 3 : lace > 0.66 ? 2 : 0;
             const pxSize = (isMobile ? 4.2 : 5.0) + travel * 1.4;
             pushGlyph(wx, wy, wz, r, g, bl, alpha, glyph, pxSize);
           }
         }
 
-        // 3. Luminous Architectural Wing Veins with Travelling Pearl Light
+        // 3. Luminous Architectural Wing Veins with Travelling Light
         for (let vi = 0; vi < MAJOR_VEINS.length; vi++) {
           const vn = MAJOR_VEINS[vi];
           const steps = 28;
@@ -1727,7 +1829,7 @@
 
             const travel = Math.pow(0.5 + 0.5 * Math.cos(u * 4.8 - simTime * 2.2 - vi * 0.65), 2.0);
             const [r, g, bl] = wingColor(vn.f, u, vn.isForewing, wp.irid, travel, 0.88);
-            const alpha = (0.50 + travel * 0.44) * (1 - u * 0.14) * vis;
+            const alpha = Math.min(0.98, (0.50 + travel * 0.44) * (1 - u * 0.14) * dayAlphaBoost) * vis;
             const glyph = travel > 0.62 ? 4 : u > 0.5 ? 3 : 2;
             const pxSize = (isMobile ? 5.0 : 6.2) + travel * 2.3;
             pushGlyph(wx, wy, wz, r, g, bl, alpha, glyph, pxSize);
@@ -1744,7 +1846,7 @@
           const shimmer = 0.5 + 0.5 * Math.sin(simTime * 2.5 + rm.f * 20.0 + side);
           const [r, g, bl] = wingColor(rm.f, 1.0, rm.isForewing, wp.irid, shimmer, 0.78);
           const isTip = rm.f > 0.16 && rm.f < 0.44 ? 1.0 : 0.45;
-          const alpha = (0.64 + shimmer * 0.34) * (0.80 + isTip * 0.20) * vis;
+          const alpha = Math.min(0.98, (0.64 + shimmer * 0.34) * (0.80 + isTip * 0.20) * dayAlphaBoost) * vis;
           const glyph = (i % 6 === 0) ? 5 : (i % 2 === 0) ? 4 : 3;
           const pxSize = (isMobile ? 5.2 : 6.4) + isTip * 1.9 + shimmer * 1.4;
           pushGlyph(wx, wy, wz, r, g, bl, alpha, glyph, pxSize);
@@ -1761,6 +1863,10 @@
       }
 
       // 5. Six Articulated Legs Gripping the Curved Earth When Settled
+      const legR = mix(0.90, 0.14, dayFactor);
+      const legG = mix(0.85, 0.19, dayFactor);
+      const legB = mix(0.76, 0.30, dayFactor);
+      const legAlpha = mix(0.44, 0.58, dayFactor);
       if (settle > 0.02) {
         for (let side = -1; side <= 1; side += 2) {
           for (let leg = 0; leg < 3; leg++) {
@@ -1774,13 +1880,18 @@
               const lz = mix(0.01, footZ, u) + Math.sin(u * Math.PI) * 0.028;
               const [wx, wy, wz, vis] = localToView(lx, ly, lz, true);
               if (vis < 0.02) continue;
-              pushGlyph(wx, wy, wz, 0.90, 0.85, 0.76, 0.44 * settle * vis, 0, isMobile ? 3.6 : 4.2);
+              pushGlyph(wx, wy, wz, legR, legG, legB, legAlpha * settle * vis, 0, isMobile ? 3.6 : 4.2);
             }
           }
         }
       }
 
       // 6. Slender Thorax, Abdomen & Gracefully Curved Antennae
+      const bodyR = mix(0.97, 0.09, dayFactor);
+      const bodyG = mix(0.94, 0.14, dayFactor);
+      const bodyB = mix(0.88, 0.25, dayFactor);
+      const bodyBaseA = mix(0.38, 0.54, dayFactor);
+      const bodyPeakA = mix(0.56, 0.44, dayFactor);
       for (let s = 0; s <= 24; s++) {
         const u = s / 24;
         const tail = (1 - u) * (1 - u);
@@ -1790,9 +1901,15 @@
         const [wx, wy, wz, vis] = localToView(lx, ly, lz);
         if (vis < 0.02) continue;
         const thorax = Math.sin(u * Math.PI);
-        pushGlyph(wx, wy, wz, 0.97, 0.94, 0.88, (0.38 + thorax * 0.56) * vis, 12, (isMobile ? 4.8 : 5.8) + thorax * 1.4);
+        pushGlyph(wx, wy, wz, bodyR, bodyG, bodyB, (bodyBaseA + thorax * bodyPeakA) * vis, 12, (isMobile ? 4.8 : 5.8) + thorax * 1.4);
       }
 
+      const antStemR = mix(0.86, 0.13, dayFactor);
+      const antStemG = mix(0.91, 0.19, dayFactor);
+      const antStemB = mix(0.97, 0.32, dayFactor);
+      const antTipR = mix(0.99, 0.74, dayFactor);
+      const antTipG = mix(0.84, 0.45, dayFactor);
+      const antTipB = mix(0.56, 0.08, dayFactor);
       for (let side = -1; side <= 1; side += 2) {
         for (let s = 0; s <= 12; s++) {
           const u = s / 12;
@@ -1806,17 +1923,18 @@
           const isTip = s === 12;
           pushGlyph(
             wx, wy, wz,
-            isTip ? 0.99 : 0.86,
-            isTip ? 0.84 : 0.91,
-            isTip ? 0.56 : 0.97,
-            (isTip ? 0.90 : 0.58 * (1 - u * 0.35)) * vis,
+            isTip ? antTipR : antStemR,
+            isTip ? antTipG : antStemG,
+            isTip ? antTipB : antStemB,
+            (isTip ? 0.90 : mix(0.58, 0.68, dayFactor) * (1 - u * 0.35)) * vis,
             isTip ? 0 : (side < 0 ? 10 : 11),
             isTip ? (isMobile ? 5.0 : 5.8) : (isMobile ? 4.2 : 4.8)
           );
         }
       }
 
-      // 7. Calligraphic Drifting Wingtip Stardust Motes
+      // 7. Calligraphic Drifting Wingtip Motes
+      const moteAlphaScale = mix(0.68, 0.56, dayFactor);
       for (let i = motes.length - 1; i >= 0; i--) {
         const m = motes[i];
         if (dt > 0) {
@@ -1834,10 +1952,10 @@
         }
         const tLife = m.age / m.life;
         const fade = Math.sin(tLife * Math.PI) * (1 - tLife * 0.42);
-        const r = mix(0.60, 0.99, m.warm);
-        const g = mix(0.88, 0.84, m.warm);
-        const bl = mix(0.96, 0.55, m.warm);
-        pushGlyph(m.pos[0], m.pos[1], m.pos[2], r, g, bl, fade * 0.68, m.glyph, m.size * (1 - tLife * 0.28));
+        const r = mix(mix(0.60, 0.99, m.warm), mix(0.10, 0.76, m.warm), dayFactor);
+        const g = mix(mix(0.88, 0.84, m.warm), mix(0.48, 0.47, m.warm), dayFactor);
+        const bl = mix(mix(0.96, 0.55, m.warm), mix(0.58, 0.10, m.warm), dayFactor);
+        pushGlyph(m.pos[0], m.pos[1], m.pos[2], r, g, bl, fade * moteAlphaScale, m.glyph, m.size * (1 - tLife * 0.28));
       }
 
       return glyphCount;
@@ -1855,6 +1973,7 @@
     function stepSimulation(dt) {
       simTime += dt;
       telemetryAccum += dt;
+      advanceDayFactor(dt);
 
       if (!isDragging) {
         baseYaw += (TAU / 195) * dt + velYaw * dt;
@@ -1971,7 +2090,7 @@
       gl.viewport(0, 0, pw, ph);
       gl.disable(gl.BLEND);
 
-      // 1a. Obsidian sky, stars & Fresnel atmosphere
+      // 1a. Sky, stars & Fresnel atmosphere (adapts smoothly between obsidian night and cotton-paper daylight)
       gl.useProgram(skyProg);
       gl.bindVertexArray(emptyVao);
       gl.uniform2f(uSky.uRes, pw, ph);
@@ -1981,6 +2100,7 @@
       gl.uniform3fv(uSky.uSunDir, SUN_DIR);
       gl.uniform1f(uSky.uTime, simTime);
       gl.uniform2f(uSky.uParallax, smoothParX, smoothParY);
+      gl.uniform1f(uSky.uDay, dayFactor);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.enable(gl.BLEND);
@@ -2005,6 +2125,7 @@
       gl.uniform1f(uEarth.uSizeScale, glyphScale);
       gl.uniform3fv(uEarth.uSunDir, SUN_DIR);
       gl.uniform1f(uEarth.uTime, simTime);
+      gl.uniform1f(uEarth.uDay, dayFactor);
       gl.uniform4f(
         uEarth.uFlyLocal,
         pose.localSubPoint[0],
@@ -2019,7 +2140,7 @@
       gl.uniform1f(uEarth.uGlyphCount, GLYPHS.length);
       gl.drawArrays(gl.POINTS, 0, earthPointCount);
 
-      // 1c-i. Translucent iridescent gossamer silk wing mesh (soft additive-premultiplied)
+      // 1c-i. Translucent iridescent gossamer silk wing mesh (soft premultiplied)
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(wingMeshProg);
       gl.bindVertexArray(wingMeshVao);
@@ -2029,6 +2150,7 @@
       gl.uniform1f(uWingMesh.uCamDist, CAM_DIST);
       gl.uniform3fv(uWingMesh.uSunDir, SUN_DIR);
       gl.uniform1f(uWingMesh.uTime, simTime);
+      gl.uniform1f(uWingMesh.uDay, dayFactor);
       gl.drawElements(gl.TRIANGLES, wingIndexArray.length, gl.UNSIGNED_SHORT, 0);
 
       // 1c-ii. Crisp typographic filigree veins, rim, body, legs, antennae & motes
@@ -2043,33 +2165,35 @@
       gl.uniform1f(uFly.uGlyphCount, GLYPHS.length);
       gl.drawArrays(gl.POINTS, 0, flyVertCount);
 
-      // ---- PASS 2 & 3: Optical Bloom ----
+      // ---- PASS 2 & 3: Optical Bloom (skipped in full daylight for crisp archival paper & lower GPU load) ----
       gl.disable(gl.BLEND);
       gl.bindVertexArray(emptyVao);
 
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fbo);
-      gl.viewport(0, 0, bloomA.w, bloomA.h);
-      gl.useProgram(extractProg);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, sceneRT.tex);
-      gl.uniform1i(uExtract.uScene, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      gl.useProgram(blurProg);
-      gl.uniform1i(uBlur.uTex, 0);
-      for (let pass = 0; pass < 2; pass++) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fbo);
-        gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
-        gl.uniform2f(uBlur.uDir, (1.4 + pass * 0.95) / bloomA.w, 0);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-
+      if (dayFactor < 0.999) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fbo);
-        gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
-        gl.uniform2f(uBlur.uDir, 0, (1.4 + pass * 0.95) / bloomA.h);
+        gl.viewport(0, 0, bloomA.w, bloomA.h);
+        gl.useProgram(extractProg);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, sceneRT.tex);
+        gl.uniform1i(uExtract.uScene, 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        gl.useProgram(blurProg);
+        gl.uniform1i(uBlur.uTex, 0);
+        for (let pass = 0; pass < 2; pass++) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fbo);
+          gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
+          gl.uniform2f(uBlur.uDir, (1.4 + pass * 0.95) / bloomA.w, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+          gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fbo);
+          gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
+          gl.uniform2f(uBlur.uDir, 0, (1.4 + pass * 0.95) / bloomA.h);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
       }
 
-      // ---- PASS 4: Filmic Composite + Blue-Noise Dither ----
+      // ---- PASS 4: Final Composite + Blue-Noise Dither ----
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, pw, ph);
       gl.useProgram(compProg);
@@ -2079,6 +2203,7 @@
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
       gl.uniform1i(uComp.uBloom, 1);
+      gl.uniform1f(uComp.uDay, dayFactor);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
@@ -2192,16 +2317,73 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         cancelAnimationFrame(rafId);
+        cancelAnimationFrame(themeFadeRaf);
         lastTs = 0;
-      } else if (!paused) {
-        lastTs = 0;
-        rafId = requestAnimationFrame(loop);
+        themeFadeTs = 0;
+      } else {
+        if (lightSchemeQuery) {
+          dayTarget = lightSchemeQuery.matches ? 1.0 : 0.0;
+          dayFactor = dayTarget;
+        }
+        if (!paused) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(loop);
+        } else {
+          renderFrame(0);
+        }
       }
     });
+
+    function runPausedThemeFade(ts) {
+      if (!paused) {
+        themeFadeRaf = 0;
+        themeFadeTs = 0;
+        return;
+      }
+      const fdt = themeFadeTs ? Math.min(0.05, Math.max(0.001, (ts - themeFadeTs) / 1000)) : 0.016;
+      themeFadeTs = ts;
+      const stillFading = advanceDayFactor(fdt);
+      renderFrame(0);
+      if (stillFading) {
+        themeFadeRaf = requestAnimationFrame(runPausedThemeFade);
+      } else {
+        themeFadeRaf = 0;
+        themeFadeTs = 0;
+      }
+    }
+
+    if (lightSchemeQuery) {
+      const onThemeChange = (e) => {
+        dayTarget = e.matches ? 1.0 : 0.0;
+        const prefersReduced = reducedMotionQuery && reducedMotionQuery.matches;
+        if (prefersReduced || document.hidden) {
+          cancelAnimationFrame(themeFadeRaf);
+          themeFadeRaf = 0;
+          themeFadeTs = 0;
+          dayFactor = dayTarget;
+          if (paused && !document.hidden) renderFrame(0);
+          return;
+        }
+        if (paused) {
+          cancelAnimationFrame(themeFadeRaf);
+          themeFadeTs = 0;
+          themeFadeRaf = requestAnimationFrame(runPausedThemeFade);
+        }
+      };
+      if (typeof lightSchemeQuery.addEventListener === 'function') {
+        lightSchemeQuery.addEventListener('change', onThemeChange);
+      } else if (typeof lightSchemeQuery.addListener === 'function') {
+        lightSchemeQuery.addListener(onThemeChange);
+      }
+    }
 
     return {
       start(reducedMotion = false) {
         updateLayout();
+        if (lightSchemeQuery) {
+          dayTarget = lightSchemeQuery.matches ? 1.0 : 0.0;
+          dayFactor = dayTarget;
+        }
         if (reducedMotion) {
           initReducedMotionPose();
           paused = true;
@@ -2223,6 +2405,9 @@
       resume() {
         if (!paused) return;
         paused = false;
+        cancelAnimationFrame(themeFadeRaf);
+        themeFadeRaf = 0;
+        themeFadeTs = 0;
         lastTs = 0;
         rafId = requestAnimationFrame(loop);
       },
@@ -2232,6 +2417,7 @@
       getStats() {
         return {
           renderer: 'webgl2-gossamer-filigree',
+          theme: dayFactor >= 0.5 ? 'day' : 'night',
           earthPoints: earthPointCount,
           wingTriangles: wingIndexArray.length / 3,
           flightState,
@@ -2244,32 +2430,47 @@
 
   function createCanvas2DFallback(canvas) {
     const ctx = canvas.getContext('2d');
+    const lightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
     function draw() {
+      const isLight = Boolean(lightQuery && lightQuery.matches);
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.max(2, Math.round(rect.width * dpr));
       canvas.height = Math.max(2, Math.round(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#050811';
+      ctx.fillStyle = isLight ? '#f4f1ea' : '#050811';
       ctx.fillRect(0, 0, rect.width, rect.height);
       const cx = rect.width > 960 ? rect.width * 0.725 : rect.width * 0.5;
       const cy = rect.width > 960 ? rect.height * 0.505 : rect.height * 0.74;
       const r = Math.min(rect.width * 0.27, rect.height * 0.42);
       const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r * 1.25);
-      grad.addColorStop(0, 'rgba(130, 175, 220, 0.22)');
-      grad.addColorStop(0.75, 'rgba(35, 62, 108, 0.14)');
-      grad.addColorStop(1, 'rgba(5, 8, 17, 0)');
+      if (isLight) {
+        grad.addColorStop(0, 'rgba(250, 249, 245, 0.92)');
+        grad.addColorStop(0.72, 'rgba(202, 212, 226, 0.42)');
+        grad.addColorStop(1, 'rgba(244, 241, 234, 0)');
+      } else {
+        grad.addColorStop(0, 'rgba(130, 175, 220, 0.22)');
+        grad.addColorStop(0.75, 'rgba(35, 62, 108, 0.14)');
+        grad.addColorStop(1, 'rgba(5, 8, 17, 0)');
+      }
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(cx, cy, r * 1.25, 0, TAU);
       ctx.fill();
+    }
+    if (lightQuery) {
+      if (typeof lightQuery.addEventListener === 'function') {
+        lightQuery.addEventListener('change', draw);
+      } else if (typeof lightQuery.addListener === 'function') {
+        lightQuery.addListener(draw);
+      }
     }
     return {
       start() { draw(); },
       pause() {},
       resume() {},
       isPaused() { return true; },
-      getStats() { return { renderer: 'canvas2d-fallback' }; },
+      getStats() { return { renderer: 'canvas2d-fallback', theme: lightQuery && lightQuery.matches ? 'day' : 'night' }; },
     };
   }
 })();
