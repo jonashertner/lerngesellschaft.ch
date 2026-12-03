@@ -538,29 +538,6 @@ body.society-home {
   min-width: 52px;
 }
 
-.inst-rule {
-  width: 1px;
-  height: 11px;
-  background: rgba(244, 240, 231, 0.14);
-}
-
-.motion-toggle {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 10px 0;
-  margin: -10px 0;
-  font: inherit;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: color 0.25s var(--ease-out);
-}
-.motion-toggle:hover,
-.motion-toggle:focus-visible {
-  color: var(--ink-bright);
-}
-
 @keyframes pulseDot {
   0%, 100% { opacity: 0.42; transform: scale(0.88); }
   50% { opacity: 1; transform: scale(1.15); }

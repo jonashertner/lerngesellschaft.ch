@@ -9,8 +9,8 @@
   let world = null;
 
   const LABELS = lang === 'en'
-    ? { pause: 'Pause', play: 'Play', inFlight: 'In flight' }
-    : { pause: 'Pausieren', play: 'Starten', inFlight: 'Im Flug' };
+    ? { inFlight: 'In flight' }
+    : { inFlight: 'Im Flug' };
 
   function applyWordReveal() {
     if (reducedMotionQuery.matches) {
@@ -130,27 +130,6 @@
     }
   }
 
-  // Motion toggle & Spacebar shortcut
-  const motionToggle = document.getElementById('motion-toggle');
-  const motionLabel = motionToggle ? motionToggle.querySelector('.motion-label') : null;
-
-  function updateMotionUI() {
-    if (!motionToggle || !motionLabel) return;
-    const paused = world ? world.isPaused() : false;
-    motionToggle.hidden = false;
-    motionToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    motionToggle.setAttribute('data-state', paused ? 'paused' : 'playing');
-    motionLabel.textContent = paused ? LABELS.play : LABELS.pause;
-    if (telemetryEl) telemetryEl.classList.toggle('is-paused', paused);
-  }
-
-  function toggleMotion() {
-    if (!world) return;
-    if (world.isPaused()) world.resume();
-    else world.pause();
-    updateMotionUI();
-  }
-
   function boot() {
     applyWordReveal();
 
@@ -161,28 +140,15 @@
       link.addEventListener('blur', hidePeek);
     });
 
-    if (motionToggle) {
-      motionToggle.addEventListener('click', toggleMotion);
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (tag !== 'A' && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          toggleMotion();
-        }
-      }
-    });
-
     const canvas = document.getElementById('world-canvas');
     const stage = document.getElementById('world-stage');
     if (canvas && stage && typeof window.createButterflyWorld === 'function') {
       world = window.createButterflyWorld(canvas, stage, {
         onTelemetry: renderTelemetry,
       });
-      world.start(reducedMotionQuery.matches);
-      updateMotionUI();
+      const reduced = reducedMotionQuery.matches;
+      world.start(reduced);
+      if (telemetryEl) telemetryEl.classList.toggle('is-paused', reduced);
     }
   }
 
