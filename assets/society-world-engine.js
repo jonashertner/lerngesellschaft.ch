@@ -1100,11 +1100,11 @@
       isStacked = Boolean(slotEl && slotStyle && slotStyle.display !== 'none');
 
       if (isStacked) {
-        // Scroll-locked framing centered smoothly inside the dedicated mobile/tablet flow slot
+        // Locked full-viewport mobile/tablet framing centered smoothly inside the open globe slot
         const sr = slotEl.getBoundingClientRect();
         globeCx = sr.left + sr.width * 0.50;
         globeCy = sr.top + sr.height * 0.50;
-        globeRadius = Math.max(96, Math.min(sr.width * 0.43, sr.height * 0.44, 215));
+        globeRadius = Math.max(82, Math.min(sr.width * 0.44, sr.height * 0.44, 225));
       } else {
         // Side-by-side framing synced directly to real editorial bounds (ultrawide, desktop, laptop, landscape phone)
         const textEl = document.querySelector('.editorial-inner');
@@ -2128,9 +2128,10 @@
     }
 
     function onPointerDown(e) {
-      if (e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       const hit = pickGlobePoint(e.clientX, e.clientY);
       if (!hit) return;
+      if (e.cancelable) e.preventDefault();
       isDragging = true;
       dragMoved = false;
       dragStartX = lastDragX = e.clientX;
@@ -2168,6 +2169,7 @@
     stageEl.addEventListener('pointermove', onPointerMove);
     stageEl.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     stageEl.addEventListener('pointerleave', onPointerLeave);
 
     const resizeObs = new ResizeObserver(() => {
