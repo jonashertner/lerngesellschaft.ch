@@ -9,12 +9,12 @@
 <html lang="de" class="society-home-html">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#080e20" />
-<title>Lerngesellschaft / Learning Society</title>
-<meta name="description" content="Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
-<meta property="og:title" content="Lerngesellschaft / Learning Society" />
-<meta property="og:description" content="Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050811" />
+<title>Lerngesellschaft</title>
+<meta name="description" content="Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
+<meta property="og:title" content="Lerngesellschaft" />
+<meta property="og:description" content="Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
 <meta property="og:locale" content="de_CH" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lerngesellschaft.ch/" />
@@ -24,19 +24,22 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Lerngesellschaft / Learning Society. Eine Welt, die lernt." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Lerngesellschaft / Learning Society" />
-<meta name="twitter:description" content="Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
+<meta name="twitter:title" content="Lerngesellschaft" />
+<meta name="twitter:description" content="Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch." />
 <meta name="twitter:image" content="https://lerngesellschaft.ch/assets/media/society-social-card.png?v=370dce72d2f7" />
 <meta name="twitter:image:alt" content="Lerngesellschaft / Learning Society. Eine Welt, die lernt." />
 <link rel="icon" href="/assets/society-favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/fonts/BradfordLLWeb-Book.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/BradfordLLWeb-BookItalic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/BradfordMonoLLWeb-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/society-site.css?v=839468a7e2ee" />
+<link rel="preload" href="/assets/fonts/hanken-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/society-home.css?v=8ce4f30eb032" />
 <link rel="preload" href="/assets/society-earth-data.js?v=180349dcc0b1" as="script" />
-<link rel="preload" href="/assets/society-ascii-renderer.js?v=bfbf63dbb73d" as="script" />
-<link rel="preload" href="/assets/society-ascii-world.js?v=b84b68df9fc1" as="script" />
+<link rel="preload" href="/assets/society-world-engine.js?v=5e892bc97cbc" as="script" />
+<link rel="preload" href="/assets/society-home.js?v=588074e2c76d" as="script" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NGO","name":"Lerngesellschaft / Learning Society","url":"https://lerngesellschaft.ch/","description":"Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.","email":"team@jonashertner.com","address":{"@type":"PostalAddress","streetAddress":"Münsterplatz 17","postalCode":"4051","addressLocality":"Basel","addressCountry":"CH"}}
+{"@context":"https://schema.org","@type":"NGO","name":"Lerngesellschaft / Learning Society","url":"https://lerngesellschaft.ch/","description":"Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.","email":"team@jonashertner.com","address":{"@type":"PostalAddress","streetAddress":"Münsterplatz 17","postalCode":"4051","addressLocality":"Basel","addressCountry":"CH"}}
 </script>
 <link rel="canonical" href="https://lerngesellschaft.ch/" />
 <link rel="alternate" hreflang="de" href="https://lerngesellschaft.ch/" />
@@ -45,62 +48,115 @@
 
 
 </head>
-<body class="society-home">
+<body class="society-home anim">
 <a href="#main" class="skip">Zum Inhalt springen</a>
-<header class="site-header site-header-home" id="top">
-  <div class="site-header-inner">
-    <a class="wordmark" href="/">Lerngesellschaft<span>Learning Society</span></a>
-    
-    <div class="header-controls">
-      <div class="languages" role="navigation" aria-label="Sprachwahl"><a href="/" lang="de" aria-label="DE: Auf Deutsch" aria-current="page">DE</a><span aria-hidden="true">/</span><a href="/en/" lang="en" aria-label="EN: In English">EN</a></div>
-      
-    </div>
-  </div>
-</header>
+<div class="world-stage" id="world-stage" aria-hidden="true">
+  <canvas id="world-canvas"></canvas>
+</div>
+<div class="grain" aria-hidden="true"></div>
 
-<main id="main" class="world-hero landing-stage" tabindex="-1" aria-labelledby="purpose-title">
-  <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="wege" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="worum" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="ziele" class="legacy-anchor" aria-hidden="true"></span>
-  <div class="hero-frame">
-    <div class="hero-editorial">
-      <p class="eyebrow">Gemeinnütziger Verein</p>
-      <h1 id="purpose-title">Eine Welt,<br>die lernt.</h1>
-      <p class="hero-subtitle">Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.</p>
-      <nav class="landing-projects" aria-label="Projekte">
+<div class="shell">
+  <header class="topbar" id="top">
+    <div class="brand">
+      <a class="wordmark" href="/" aria-current="page">Lerngesellschaft</a>
+      <span class="brand-place">Basel</span>
+    </div>
+    <nav class="lang-switch" aria-label="Sprachwahl">
+      <a class="lang-link" href="/" lang="de" aria-label="DE: Auf Deutsch" aria-current="page">DE</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a class="lang-link" href="/en/" lang="en" aria-label="EN: In English">EN</a>
+    </nav>
+  </header>
+
+  <main id="main" class="editorial" tabindex="-1" aria-labelledby="purpose-title">
+    <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="wege" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="worum" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="ziele" class="legacy-anchor" aria-hidden="true"></span>
+
+    <div class="editorial-inner">
+      <h1 id="purpose-title" class="headline" data-reveal><span class="hl-line">Eine Welt,</span><span class="hl-line">die <em>lernt.</em></span></h1>
+
+      <p class="statement" data-reveal>Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.</p>
+
+      <nav class="index-list" aria-label="Projekte und Ansatz" data-reveal-block>
         
-        <a class="landing-project" href="https://lernbus.ch">
-          <span class="landing-project-name"><span>lernbus.ch</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="landing-project-summary">Lernbegleitung für Kinder</span>
+        <a class="index-row" href="https://lernbus.ch" target="_blank" rel="noopener" data-row="lernbus" data-host="lernbus.ch" data-peek="Lernbegleitung für Kinder in Basel vom Jahr vor dem Kindergarten bis in die 3. Primar, in kleinen Gruppen, in Quartierzentren und am Münsterplatz.">
+          <span class="row-num" aria-hidden="true">01</span>
+          <span class="row-main">
+            <span class="row-title">Lernbus</span>
+            <span class="row-desc">Lernbegleitung für Kinder</span>
+          </span>
+          <span class="row-meta">
+            <span class="row-domain">lernbus.ch</span>
+            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          </span>
         </a>
         
-        <a class="landing-project" href="https://citizenlab.ch/?lang=de">
-          <span class="landing-project-name"><span>citizenlab.ch</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="landing-project-summary">Schweizer Demokratielabor</span>
+        <a class="index-row" href="https://citizenlab.ch/?lang=de" target="_blank" rel="noopener" data-row="citizenlab" data-host="citizenlab.ch" data-peek="Schweizer Demokratielabor für eigenständige Urteilsbildung, Dialog und politische Teilhabe.">
+          <span class="row-num" aria-hidden="true">02</span>
+          <span class="row-main">
+            <span class="row-title">CitizenLab</span>
+            <span class="row-desc">Schweizer Demokratielabor</span>
+          </span>
+          <span class="row-meta">
+            <span class="row-domain">citizenlab.ch</span>
+            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          </span>
+        </a>
+        
+        <a class="index-row" href="/ansatz/" data-row="approach" data-host="lerngesellschaft.ch/ansatz" data-peek="Wie Selbstwirksamkeit, passende Herausforderungen und verlässliche Begleitung nachhaltiges Lernen tragen.">
+          <span class="row-num" aria-hidden="true">03</span>
+          <span class="row-main">
+            <span class="row-title">Unser Ansatz</span>
+            <span class="row-desc">Grundlagen unserer Arbeit</span>
+          </span>
+          <span class="row-meta">
+            <span class="row-domain">/ansatz</span>
+            <span class="row-arrow" aria-hidden="true">&#8594;</span>
+          </span>
         </a>
         
       </nav>
     </div>
-  </div>
-  <div class="sculpture-stage" aria-hidden="true"><canvas id="world-canvas"></canvas></div>
-</main>
-<footer class="hero-bottom">
-  <div class="hero-bottom-inner">
-    <div class="hero-bottom-links">
+
+    <div class="mobile-globe-slot" id="mobile-globe-slot" aria-hidden="true"></div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="colophon">
+      <span class="colophon-org">Gemeinnütziger Verein</span>
+      <span class="sep" aria-hidden="true">&middot;</span>
       <a href="/impressum/">Impressum</a>
-      <span aria-hidden="true">·</span>
-      <a href="mailto:team@jonashertner.com">Kontakt</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="mailto:team@jonashertner.com">team@jonashertner.com</a>
     </div>
-    <button class="motion-btn" id="motion-toggle" type="button" data-pause="Bewegung pausieren" data-play="Bewegung starten" aria-pressed="false" hidden><span class="motion-label">Bewegung pausieren</span></button>
-  </div>
-</footer>
-<noscript><style>.sculpture-stage{display:none}.hero-editorial{width:100%}</style></noscript>
+
+    <div class="instrument">
+      <div class="telemetry" id="telemetry" aria-live="off">
+        <span class="telemetry-dot" aria-hidden="true"></span>
+        <span class="telemetry-coords" id="telemetry-coords">47.5&deg; N &middot; 7.6&deg; E</span>
+        <span class="telemetry-place" id="telemetry-place">Basel</span>
+      </div>
+      <span class="inst-rule" aria-hidden="true"></span>
+      <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false" data-state="playing" hidden>
+        <span class="motion-label">Pausieren</span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div class="peek" id="peek" role="tooltip" aria-hidden="true">
+  <div class="peek-host" id="peek-host"></div>
+  <div class="peek-text" id="peek-text"></div>
+</div>
+
+<noscript><style>.world-stage,.instrument{display:none}</style></noscript>
 <script src="/assets/society-earth-data.js?v=180349dcc0b1" defer></script>
-<script src="/assets/society-ascii-renderer.js?v=bfbf63dbb73d" defer></script>
-<script src="/assets/society-ascii-world.js?v=b84b68df9fc1" defer></script>
+<script src="/assets/society-world-engine.js?v=5e892bc97cbc" defer></script>
+<script src="/assets/society-home.js?v=588074e2c76d" defer></script>
 
 </body>
 </html>
