@@ -57,6 +57,7 @@
   const peekEl = document.getElementById('peek');
   const peekHostEl = document.getElementById('peek-host');
   const peekTextEl = document.getElementById('peek-text');
+  const coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)');
   let activePeekLink = null;
   let hideTimer = 0;
 
@@ -83,7 +84,7 @@
   }
 
   function showPeek(link) {
-    if (!peekEl) return;
+    if (!peekEl || coarsePointer.matches) return;
     clearTimeout(hideTimer);
     const host = link.getAttribute('data-host');
     const text = link.getAttribute('data-peek');

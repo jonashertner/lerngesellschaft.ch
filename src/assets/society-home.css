@@ -57,12 +57,12 @@
   --font-mono: "Bradford Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-sans: "Hanken", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
 
-  --gutter: clamp(24px, 6vw, 108px);
+  --gutter: clamp(24px, 5.8vw, 104px);
   --pad-y: clamp(22px, 4.2vh, 46px);
 
-  --fs-display: clamp(54px, min(6.2vw, 10.6vh), 104px);
-  --fs-statement: clamp(16.5px, min(1.24vw, 2.2vh), 19.5px);
-  --fs-row-title: clamp(18.5px, min(1.4vw, 2.35vh), 22px);
+  --fs-display: clamp(48px, min(5.9vw, 10.2vh), 102px);
+  --fs-statement: clamp(16px, min(1.22vw, 2.15vh), 19.5px);
+  --fs-row-title: clamp(18px, min(1.38vw, 2.3vh), 22px);
   --fs-row-desc: clamp(12.5px, min(0.92vw, 1.65vh), 14px);
   --fs-micro: clamp(11px, 0.78vw, 12.25px);
 
@@ -90,6 +90,7 @@ html, body {
 
 body.society-home {
   min-height: 100svh;
+  min-height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
   position: relative;
@@ -143,6 +144,7 @@ body.society-home {
 
 .world-stage.is-dragging {
   cursor: grabbing;
+  touch-action: none;
 }
 
 #world-canvas {
@@ -163,16 +165,23 @@ body.society-home {
   background-size: 180px 180px;
 }
 
-/* Foreground shell: lets pointer interact freely with the globe everywhere outside controls */
+/* Foreground shell: centered architectural container up to ultrawide 1680px */
 .shell {
   position: relative;
   z-index: 2;
   width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
   height: 100svh;
+  height: 100dvh;
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: var(--pad-y) var(--gutter);
+  padding:
+    max(var(--pad-y), env(safe-area-inset-top))
+    max(var(--gutter), env(safe-area-inset-right))
+    max(var(--pad-y), env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
   pointer-events: none;
 }
 
@@ -199,6 +208,8 @@ body.society-home {
   color: var(--ink-bright);
   text-decoration: none;
   opacity: 0.94;
+  padding: 6px 0;
+  margin: -6px 0;
   transition: opacity 0.28s var(--ease-out);
   text-shadow: 0 2px 18px rgba(5, 8, 17, 0.72);
 }
@@ -227,8 +238,8 @@ body.society-home {
 .lang-link {
   color: var(--ink-quiet);
   text-decoration: none;
-  padding: 6px 2px;
-  margin: -6px 0;
+  padding: 10px 4px;
+  margin: -10px -2px;
   position: relative;
   transition: color 0.25s var(--ease-out);
 }
@@ -241,9 +252,9 @@ body.society-home {
 .lang-link[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 1px;
+  left: 4px;
+  right: 4px;
+  bottom: 5px;
   height: 1px;
   background: var(--gold);
   opacity: 0.85;
@@ -269,9 +280,14 @@ body.society-home {
   text-shadow: 0 2px 28px rgba(5, 8, 17, 0.72);
 }
 
+/* Hidden on side-by-side desktop; becomes dedicated scroll-synced globe canvas slot on stacked layouts */
+.mobile-globe-slot {
+  display: none;
+}
+
 /* Monumental Bradford Roman + Bradford Book Italic display composition */
 .headline {
-  margin: 0 0 clamp(22px, 3vh, 34px);
+  margin: 0 0 clamp(20px, 2.8vh, 34px);
   font-family: var(--font-serif);
   font-size: var(--fs-display);
   font-weight: 400;
@@ -308,7 +324,7 @@ body.society-home {
 
 /* Swiss hairline editorial index (01 / 02 / 03) */
 .index-list {
-  margin-top: clamp(34px, 5vh, 56px);
+  margin-top: clamp(30px, 4.6vh, 54px);
   max-width: 448px;
   border-top: 1px solid var(--hairline);
 }
@@ -320,7 +336,7 @@ body.society-home {
   grid-template-columns: 26px 1fr auto;
   align-items: baseline;
   column-gap: 14px;
-  padding: clamp(13px, 1.75vh, 17px) 0;
+  padding: clamp(12px, 1.65vh, 17px) 0;
   text-decoration: none;
   border-bottom: 1px solid var(--hairline);
   transition: opacity 0.34s var(--ease-out);
@@ -439,7 +455,7 @@ body.society-home {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px 24px;
   font-size: var(--fs-micro);
   font-weight: 450;
   letter-spacing: 0.015em;
@@ -458,8 +474,8 @@ body.society-home {
 .colophon a {
   color: var(--ink-muted);
   text-decoration: none;
-  padding: 6px 0;
-  margin: -6px 0;
+  padding: 8px 0;
+  margin: -8px 0;
   transition: color 0.25s var(--ease-out);
 }
 .colophon a:hover,
@@ -478,6 +494,7 @@ body.society-home {
   align-items: center;
   gap: 14px;
   text-shadow: 0 2px 16px rgba(5, 8, 17, 0.72);
+  flex-shrink: 0;
 }
 
 .telemetry {
@@ -526,8 +543,8 @@ body.society-home {
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 6px 0;
-  margin: -6px 0;
+  padding: 10px 0;
+  margin: -10px 0;
   font: inherit;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -551,7 +568,7 @@ button:focus-visible {
   border-radius: 2px;
 }
 
-/* Frosted editorial preview card (inspired by jhertner.com) */
+/* Frosted editorial preview card (desktop fine pointers) */
 .peek {
   position: fixed;
   top: 0;
@@ -597,7 +614,7 @@ button:focus-visible {
   color: rgba(244, 240, 231, 0.88);
 }
 
-/* Subtle rapid typographic dissolve entrance */
+/* Rapid typographic dissolve entrance */
 body.anim .word {
   display: inline-block;
   opacity: 0;
@@ -635,7 +652,65 @@ body.anim [data-reveal-block] {
   }
 }
 
-/* Responsive tablet & mobile layout */
+/* =========================================================================
+   Screen-Size Regimes: Ultrawide -> Compact Laptop -> Short Height -> Tablet -> Mobile
+   ========================================================================= */
+
+/* Compact laptop / iPad landscape (961px - 1180px): keep generous globe corridor */
+@media (min-width: 961px) and (max-width: 1180px) {
+  :root {
+    --gutter: clamp(28px, 4.2vw, 56px);
+    --fs-display: clamp(46px, min(5.4vw, 9.6vh), 76px);
+  }
+
+  .editorial-inner {
+    width: min(44vw, 432px);
+  }
+
+  .index-list {
+    max-width: 410px;
+  }
+}
+
+/* Short-height desktop windows (620px - 740px tall) */
+@media (min-width: 961px) and (max-height: 740px) {
+  :root {
+    --pad-y: clamp(16px, 2.8vh, 26px);
+    --fs-display: clamp(42px, min(5.2vw, 9.2vh), 74px);
+  }
+
+  .headline {
+    margin-bottom: 16px;
+  }
+
+  .index-list {
+    margin-top: 22px;
+  }
+
+  .index-row {
+    padding: 10px 0;
+  }
+}
+
+/* Very short desktop / split-screen windows (<= 560px tall): unlock safe vertical scroll */
+@media (max-height: 560px) and (min-width: 961px) {
+  body.society-home {
+    overflow-y: auto;
+  }
+
+  .shell {
+    height: auto;
+    min-height: 100svh;
+    gap: 20px;
+  }
+
+  .editorial-inner {
+    transform: none;
+    padding: 12px 0;
+  }
+}
+
+/* Tablet Portrait & Mobile (<= 960px): scroll-synced dedicated globe slot */
 @media (max-width: 960px) {
   body.society-home {
     overflow-y: auto;
@@ -645,52 +720,62 @@ body.anim [data-reveal-block] {
   .shell {
     height: auto;
     min-height: 100svh;
+    min-height: 100dvh;
     grid-template-rows: auto 1fr auto;
-    gap: 10px;
-    padding: 20px 22px 22px;
+    gap: 12px;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(24px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left));
   }
 
   .editorial {
     flex-direction: column;
     align-items: flex-start;
-    padding-top: clamp(16px, 2.8vh, 28px);
+    justify-content: space-between;
+    padding-top: clamp(14px, 3vh, 36px);
+    gap: 8px;
   }
 
   .editorial-inner {
     width: 100%;
-    max-width: 520px;
+    max-width: 560px;
     transform: none;
   }
 
   .headline {
-    font-size: clamp(44px, 11.8vw, 64px);
-    margin-bottom: 14px;
+    font-size: clamp(46px, 10.5vw, 68px);
+    margin-bottom: 16px;
   }
 
   .statement {
-    font-size: clamp(15.5px, 4vw, 18px);
+    font-size: clamp(15.5px, 2.5vw, 18.5px);
+    max-width: 42ch;
   }
 
   .index-list {
-    margin-top: 22px;
+    margin-top: clamp(22px, 3.4vh, 34px);
     max-width: 100%;
   }
 
   .index-row {
-    padding: 12px 0;
+    padding: 13px 0;
+    min-height: 48px;
   }
 
-  .editorial::after {
-    content: "";
+  .mobile-globe-slot {
     display: block;
-    height: clamp(290px, 42vh, 400px);
-    width: 1px;
-    flex-shrink: 0;
+    width: 100%;
+    flex: 1 0 auto;
+    min-height: clamp(290px, 42svh, 440px);
+    pointer-events: none;
   }
 
   .bottombar {
     flex-wrap: wrap;
     row-gap: 10px;
+    padding-top: 4px;
   }
 
   .telemetry-coords {
@@ -698,17 +783,123 @@ body.anim [data-reveal-block] {
   }
 }
 
-@media (max-width: 480px) {
+/* Mobile landscape phones (e.g. 844x390, 667x375): switch cleanly back to compact side-by-side */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .shell {
-    padding: 18px 18px 20px;
+    gap: 10px;
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(24px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left));
+  }
+
+  .editorial {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .editorial-inner {
+    width: min(50vw, 410px);
+  }
+
+  .headline {
+    font-size: clamp(32px, 6.2vh, 44px);
+    margin-bottom: 8px;
+  }
+
+  .statement {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .index-list {
+    margin-top: 12px;
+  }
+
+  .index-row {
+    padding: 7px 0;
+    min-height: 36px;
+  }
+
+  .row-title {
+    font-size: 16px;
+  }
+
+  .row-desc {
+    font-size: 11.5px;
+  }
+
+  .mobile-globe-slot {
+    display: none;
+  }
+}
+
+/* Phones (<= 540px) */
+@media (max-width: 540px) {
+  .shell {
+    padding:
+      max(18px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+
+  .headline {
+    font-size: clamp(42px, 12.2vw, 56px);
+    margin-bottom: 14px;
+  }
+
+  .statement {
+    font-size: clamp(15px, 4.1vw, 17px);
   }
 
   .row-domain {
     display: none;
   }
 
-  .peek {
+  .mobile-globe-slot {
+    min-height: clamp(270px, 40svh, 360px);
+  }
+}
+
+/* Very narrow phones (<= 360px, e.g. 320px SE / folded displays) */
+@media (max-width: 360px) {
+  .shell {
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .brand-place {
     display: none;
+  }
+
+  .headline {
+    font-size: clamp(36px, 12vw, 44px);
+  }
+
+  .index-row {
+    grid-template-columns: 22px 1fr auto;
+    column-gap: 10px;
+  }
+
+  .mobile-globe-slot {
+    min-height: 245px;
+  }
+
+  .colophon-org {
+    display: none;
+  }
+}
+
+/* Disable hover preview cards on touchscreens */
+@media (hover: none), (pointer: coarse) {
+  .peek {
+    display: none !important;
   }
 }
 
@@ -736,7 +927,8 @@ body.anim [data-reveal-block] {
   .grain,
   .lang-switch,
   .instrument,
-  .peek {
+  .peek,
+  .mobile-globe-slot {
     display: none !important;
   }
   html, body.society-home {
@@ -747,6 +939,7 @@ body.anim [data-reveal-block] {
   }
   .shell {
     height: auto;
+    max-width: none;
     display: block;
     padding: 1.5cm;
   }

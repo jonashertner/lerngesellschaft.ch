@@ -505,6 +505,7 @@
     uniform float uGlobeRadius;
     uniform float uCamDist;
     uniform float uDpr;
+    uniform float uSizeScale;
     uniform vec3 uSunDir;
     uniform float uTime;
 
@@ -651,7 +652,7 @@
       }
 
       float depthScale = mix(0.84, 1.12, clamp(vp.z * 0.5 + 0.5, 0.0, 1.0));
-      gl_PointSize = clamp(sizePx * depthScale, 1.8 * uDpr, 20.0 * uDpr);
+      gl_PointSize = clamp(sizePx * uSizeScale * depthScale, 1.5 * uDpr, 22.0 * uDpr);
       vGlyph = glyphIdx;
       vColor = vec4(col, clamp(alpha, 0.0, 1.0));
     }
@@ -948,7 +949,7 @@
 
     const uSky = U(skyProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime', 'uParallax']);
     const uEarth = U(earthProg, [
-      'uEarthMat', 'uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uDpr',
+      'uEarthMat', 'uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uDpr', 'uSizeScale',
       'uSunDir', 'uTime', 'uFlyLocal', 'uWake', 'uRipples', 'uHoverLocal', 'uAtlas', 'uGlyphCount',
     ]);
     const uWingMesh = U(wingMeshProg, ['uRes', 'uGlobeCenter', 'uGlobeRadius', 'uCamDist', 'uSunDir', 'uTime']);
@@ -1061,9 +1062,9 @@
       bloomB = createRenderTarget(gl, bw, bh);
     }
 
-    // Viewport & dramatic architectural framing
-    let cssW = 1, cssH = 1, dpr = 1, isMobile = false;
-    let globeCx = 0, globeCy = 0, globeRadius = 240;
+    // Viewport & DOM-synchronized framing across 320px phones to 5K ultrawides
+    let cssW = 1, cssH = 1, dpr = 1, isMobile = false, isStacked = false;
+    let globeCx = 0, globeCy = 0, globeRadius = 240, glyphScale = 1.0;
     const CAM_DIST = 4.6;
     const SUN_DIR = norm3([-0.56, 0.48, 0.67]);
 
@@ -1072,27 +1073,50 @@
       cssW = Math.max(1, rect.width);
       cssH = Math.max(1, rect.height);
       isMobile = cssW <= 960;
-      dpr = Math.min(isMobile ? 1.75 : 2.0, window.devicePixelRatio || 1);
+      // Keep HiDPI crisp while capping total GPU fill pixels on 4K/5K displays
+      const rawDpr = Math.min(2.0, window.devicePixelRatio || 1);
+      const maxPixels = 3600000;
+      const areaDpr = Math.sqrt(maxPixels / Math.max(1, cssW * cssH));
+      dpr = Math.max(1.0, Math.min(rawDpr, areaDpr));
+
       const pw = Math.max(2, Math.round(cssW * dpr));
       const ph = Math.max(2, Math.round(cssH * dpr));
       if (canvas.width !== pw || canvas.height !== ph) {
         canvas.width = pw;
         canvas.height = ph;
       }
-      if (isMobile) {
-        const textEl = document.querySelector('.editorial-inner');
-        const footEl = document.querySelector('.bottombar');
-        const topBound = textEl ? textEl.getBoundingClientRect().bottom + 14 : cssH * 0.50;
-        const botBound = footEl ? footEl.getBoundingClientRect().top - 12 : cssH - 44;
-        const availH = Math.max(210, botBound - topBound);
-        globeCx = cssW * 0.50;
-        globeCy = Math.min(cssH - 120, topBound + availH * 0.50);
-        globeRadius = Math.min(cssW * 0.38, availH * 0.42, 195);
+
+      const slotEl = document.getElementById('mobile-globe-slot');
+      const slotStyle = slotEl ? window.getComputedStyle(slotEl) : null;
+      isStacked = Boolean(slotEl && slotStyle && slotStyle.display !== 'none');
+
+      if (isStacked) {
+        // Scroll-locked framing centered smoothly inside the dedicated mobile/tablet flow slot
+        const sr = slotEl.getBoundingClientRect();
+        globeCx = sr.left + sr.width * 0.50;
+        globeCy = sr.top + sr.height * 0.50;
+        globeRadius = Math.max(96, Math.min(sr.width * 0.43, sr.height * 0.44, 215));
       } else {
-        globeCx = cssW * 0.725;
+        // Side-by-side framing synced directly to real editorial bounds (ultrawide, desktop, laptop, landscape phone)
+        const textEl = document.querySelector('.editorial-inner');
+        const shellEl = document.querySelector('.shell');
+        const tr = textEl ? textEl.getBoundingClientRect() : null;
+        const shr = shellEl ? shellEl.getBoundingClientRect() : null;
+
+        const padGap = clamp(cssW * 0.038, 28, 84);
+        const zoneLeft = tr ? Math.min(cssW * 0.56, tr.right + padGap) : cssW * 0.48;
+        const zoneRight = shr ? Math.min(cssW - 14, shr.right + 56) : cssW - 18;
+        const zoneW = Math.max(180, zoneRight - zoneLeft);
+        const usableH = Math.max(200, cssH - 76);
+
+        globeRadius = Math.max(95, Math.min(zoneW * 0.485, usableH * 0.438, 455));
+        // Optically center in the open gallery zone with a gentle asymmetric lean
+        globeCx = Math.min(cssW - globeRadius * 0.88, zoneLeft + zoneW * 0.51);
         globeCy = cssH * 0.505;
-        globeRadius = Math.min(cssW * 0.272, cssH * 0.432, 435);
       }
+
+      // Smooth continuous typographic glyph scale across 320px phones to 5K monitors
+      glyphScale = clamp(Math.pow(globeRadius / 345, 0.45), 0.62, 1.18);
       ensureRenderTargets(pw, ph);
     }
 
@@ -1329,8 +1353,8 @@
           : 0.62 + 0.38 * smoothstep(0.54, 1.0, u);
         const settle = smoothstep(0.60, 1.0, u);
 
-        const p0 = isMobile ? [-0.50, 0.76, 1.25] : arrivalStartView;
-        const p1 = isMobile ? [0.46, 0.70, 1.42] : [0.40, 0.70, 1.44];
+        const p0 = isStacked ? [-0.46, 0.66, 1.22] : arrivalStartView;
+        const p1 = isStacked ? [0.42, 0.64, 1.38] : [0.38, 0.68, 1.42];
         const p2 = add3(targetPos, scale3(targetViewDir, 0.36));
         const p3 = targetPos;
 
@@ -1846,6 +1870,7 @@
       gl.uniform1f(uEarth.uGlobeRadius, radPx);
       gl.uniform1f(uEarth.uCamDist, CAM_DIST);
       gl.uniform1f(uEarth.uDpr, dpr);
+      gl.uniform1f(uEarth.uSizeScale, glyphScale);
       gl.uniform3fv(uEarth.uSunDir, SUN_DIR);
       gl.uniform1f(uEarth.uTime, simTime);
       gl.uniform4f(
@@ -1881,7 +1906,7 @@
       gl.uniform2f(uFly.uGlobeCenter, cxPx, cyPx);
       gl.uniform1f(uFly.uGlobeRadius, radPx);
       gl.uniform1f(uFly.uCamDist, CAM_DIST);
-      gl.uniform1f(uFly.uDpr, dpr);
+      gl.uniform1f(uFly.uDpr, dpr * glyphScale);
       gl.uniform1i(uFly.uAtlas, 0);
       gl.uniform1f(uFly.uGlyphCount, GLYPHS.length);
       gl.drawArrays(gl.POINTS, 0, flyVertCount);
@@ -2018,6 +2043,17 @@
       if (paused) renderFrame(0);
     });
     resizeObs.observe(stageEl);
+
+    window.addEventListener('scroll', () => {
+      if (isStacked && paused) renderFrame(0);
+    }, { passive: true });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        updateLayout();
+        if (paused) renderFrame(0);
+      }, 120);
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {

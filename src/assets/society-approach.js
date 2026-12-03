@@ -1,5 +1,5 @@
 /*
- * Lerngesellschaft: /ansatz/ & /en/approach/ reading progress, sticky marginalia & citation peeks
+ * Lerngesellschaft: /ansatz/ & /en/approach/ reading progress, sticky rail & mobile TOC sync, citation peeks
  */
 (() => {
   'use strict';
@@ -16,6 +16,9 @@
   window.addEventListener('resize', updateProgress, { passive: true });
 
   const railItems = Array.from(document.querySelectorAll('.rail-item'));
+  const mobileItems = Array.from(document.querySelectorAll('.mobile-toc a'));
+  const mobileToc = document.querySelector('.mobile-toc');
+
   const sections = railItems
     .map((item) => document.getElementById(item.getAttribute('data-section')))
     .filter(Boolean);
@@ -24,6 +27,18 @@
     railItems.forEach((item) => {
       item.classList.toggle('is-active', item.getAttribute('data-section') === id);
     });
+    mobileItems.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', active);
+      if (active && mobileToc && mobileToc.offsetParent !== null) {
+        const targetLeft = link.offsetLeft - (mobileToc.clientWidth - link.clientWidth) * 0.5;
+        mobileToc.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (mobileItems.length) {
+    mobileItems[0].classList.add('is-active');
   }
 
   if ('IntersectionObserver' in window && sections.length) {
@@ -45,10 +60,12 @@
   const peekAuthor = document.getElementById('cite-peek-author');
   const peekWork = document.getElementById('cite-peek-work');
   const peekMeta = document.getElementById('cite-peek-meta');
+  const coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)');
   let activeCiteRef = null;
   let hideTimer = 0;
 
   function showCitePeek(refEl) {
+    if (coarsePointer.matches) return;
     const num = refEl.getAttribute('data-cite');
     const src = document.getElementById(`src-${num}`);
     if (!src || !peekEl) return;
