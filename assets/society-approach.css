@@ -41,22 +41,36 @@
 }
 
 :root {
-  --night: #050811;
-  --night-ink: #f4f0e7;
-  --night-italic: #f8f1e2;
-  --night-body: #aeb9cc;
-  --night-muted: #6c7991;
-  --gold: #e5be7e;
-  --gold-ink: #9c7232;
+  color-scheme: light dark;
+
+  /* Daylight archival monograph palette (default for light preference) */
+  --folio-bg: #ede9df;
+  --folio-glow: radial-gradient(circle at 82% 18%, rgba(154, 105, 32, 0.08) 0%, rgba(237, 233, 223, 0) 60%);
+  --folio-ink: #141c2f;
+  --folio-body: #394358;
+  --folio-muted: #5c667b;
+  --folio-rule: rgba(20, 28, 47, 0.10);
+  --folio-sep: rgba(20, 28, 47, 0.16);
+  --folio-grain-blend: multiply;
+  --folio-grain-opacity: 0.030;
+
+  --gold: #966824;
+  --gold-ink: #966824;
+  --gold-bar: linear-gradient(90deg, #b38137 0%, #8e6528 100%);
 
   --paper: #f4f1ea;
   --paper-frost: rgba(244, 241, 234, 0.90);
   --paper-card: rgba(251, 249, 244, 0.94);
+  --card-border: rgba(22, 29, 47, 0.12);
+  --card-shadow: 0 18px 42px rgba(10, 16, 30, 0.16), 0 2px 6px rgba(10, 16, 30, 0.08);
   --ink: #161d2f;
   --ink-body: #2c3448;
   --ink-muted: #5d6679;
   --ink-quiet: #7d8596;
   --rule: rgba(22, 29, 47, 0.12);
+  --cite-bg: rgba(156, 114, 50, 0.11);
+  --highlight-bg: rgba(156, 114, 50, 0.09);
+  --quote-bar: linear-gradient(180deg, #9c7232 0%, rgba(156, 114, 50, 0.22) 100%);
   --select-paper: rgba(156, 114, 50, 0.16);
 
   --font-serif: "Bradford", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -72,13 +86,46 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --folio-bg: #050811;
+    --folio-glow: radial-gradient(circle at 82% 18%, rgba(44, 72, 128, 0.22) 0%, rgba(5, 8, 17, 0) 58%);
+    --folio-ink: #f4f0e7;
+    --folio-body: #aeb9cc;
+    --folio-muted: #6c7991;
+    --folio-rule: rgba(244, 240, 231, 0.08);
+    --folio-sep: rgba(244, 240, 231, 0.16);
+    --folio-grain-blend: screen;
+    --folio-grain-opacity: 0.036;
+
+    --gold: #e5be7e;
+    --gold-ink: #e5be7e;
+    --gold-bar: linear-gradient(90deg, #e5be7e 0%, #c69a55 100%);
+
+    --paper: #0a0f1d;
+    --paper-frost: rgba(10, 15, 29, 0.90);
+    --paper-card: rgba(13, 19, 36, 0.94);
+    --card-border: rgba(244, 240, 231, 0.12);
+    --card-shadow: 0 20px 48px rgba(2, 4, 12, 0.65), 0 2px 8px rgba(2, 4, 12, 0.42);
+    --ink: #f4f0e7;
+    --ink-body: #b8c2d4;
+    --ink-muted: #8490a6;
+    --ink-quiet: #647188;
+    --rule: rgba(244, 240, 231, 0.10);
+    --cite-bg: rgba(229, 190, 126, 0.14);
+    --highlight-bg: rgba(229, 190, 126, 0.12);
+    --quote-bar: linear-gradient(180deg, #e5be7e 0%, rgba(229, 190, 126, 0.20) 100%);
+    --select-paper: rgba(229, 190, 126, 0.20);
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--night);
+  background: var(--folio-bg);
   overflow-x: clip;
 }
 
@@ -107,8 +154,8 @@ body {
   left: 20px;
   z-index: 100;
   padding: 10px 14px;
-  background: var(--night-ink);
-  color: var(--night);
+  background: var(--folio-ink);
+  color: var(--folio-bg);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -136,17 +183,18 @@ body {
   z-index: 60;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, var(--gold) 0%, #c69a55 100%);
+  background: var(--gold-bar);
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
 }
 
-/* Obsidian Opening Folio */
+/* Opening Folio (adapts seamlessly to Day / Night) */
 .folio-hero {
   position: relative;
-  background: var(--night);
-  color: var(--night-ink);
+  background: var(--folio-bg);
+  color: var(--folio-ink);
+  border-bottom: 1px solid var(--folio-rule);
   overflow: hidden;
   padding:
     max(clamp(20px, 4vh, 46px), env(safe-area-inset-top))
@@ -159,15 +207,15 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 82% 18%, rgba(44, 72, 128, 0.22) 0%, rgba(5, 8, 17, 0) 58%);
+  background: var(--folio-glow);
   pointer-events: none;
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.036;
-  mix-blend-mode: screen;
+  opacity: var(--folio-grain-opacity);
+  mix-blend-mode: var(--folio-grain-blend);
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -200,7 +248,7 @@ body {
   font-size: clamp(22px, 1.85vw, 27px);
   font-weight: 400;
   letter-spacing: -0.03em;
-  color: var(--night-ink);
+  color: var(--folio-ink);
   text-decoration: none;
   opacity: 0.96;
   padding: 6px 0;
@@ -215,7 +263,7 @@ body {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: var(--night-muted);
+  color: var(--folio-muted);
 }
 
 .top-actions {
@@ -228,7 +276,7 @@ body {
 }
 
 .back-home {
-  color: var(--night-muted);
+  color: var(--folio-muted);
   text-decoration: none;
   letter-spacing: 0.015em;
   padding: 8px 0;
@@ -237,13 +285,13 @@ body {
 }
 .back-home:hover,
 .back-home:focus-visible {
-  color: var(--night-ink);
+  color: var(--folio-ink);
 }
 
 .top-sep {
   width: 1px;
   height: 11px;
-  background: rgba(244, 240, 231, 0.16);
+  background: var(--folio-sep);
 }
 
 .lang-switch {
@@ -256,7 +304,7 @@ body {
 }
 
 .lang-link {
-  color: var(--night-muted);
+  color: var(--folio-muted);
   text-decoration: none;
   padding: 10px 4px;
   margin: -10px -2px;
@@ -265,7 +313,7 @@ body {
 }
 .lang-link:hover,
 .lang-link[aria-current="page"] {
-  color: var(--night-ink);
+  color: var(--folio-ink);
 }
 .lang-link[aria-current="page"]::after {
   content: "";
@@ -279,7 +327,7 @@ body {
 }
 
 .lang-sep {
-  color: var(--night-muted);
+  color: var(--folio-muted);
   opacity: 0.36;
   user-select: none;
 }
@@ -311,7 +359,7 @@ body {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
-  color: var(--night-muted);
+  color: var(--folio-muted);
 }
 
 .hero-title {
@@ -321,14 +369,14 @@ body {
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.045em;
-  color: var(--night-ink);
+  color: var(--folio-ink);
 }
 
 .hero-title em {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.025em;
-  color: var(--night-italic);
+  color: var(--folio-ink);
 }
 
 .hero-lead {
@@ -337,7 +385,7 @@ body {
   font-weight: 420;
   line-height: 1.56;
   letter-spacing: -0.008em;
-  color: var(--night-body);
+  color: var(--folio-body);
   max-width: 54ch;
   text-wrap: pretty;
   hanging-punctuation: first;
@@ -570,7 +618,7 @@ body {
   padding: 0 3px;
   border-radius: 3px;
   color: var(--gold-ink);
-  background: rgba(156, 114, 50, 0.11);
+  background: var(--cite-bg);
   text-decoration: none;
   transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
 }
@@ -595,7 +643,7 @@ body {
   top: clamp(32px, 4.6vh, 52px);
   bottom: clamp(32px, 4.6vh, 52px);
   width: 2px;
-  background: linear-gradient(180deg, var(--gold-ink) 0%, rgba(156, 114, 50, 0.22) 100%);
+  background: var(--quote-bar);
 }
 
 .pullquote blockquote {
@@ -637,7 +685,7 @@ body {
 }
 
 .source-item.is-highlighted {
-  background: rgba(156, 114, 50, 0.09);
+  background: var(--highlight-bg);
   margin: 0 -12px;
   padding-left: 12px;
   padding-right: 12px;
@@ -697,11 +745,12 @@ body {
   text-underline-offset: 3px;
 }
 
-/* Quiet Obsidian Colophon Footer */
+/* Quiet Colophon Footer */
 .essay-footer {
   position: relative;
-  background: var(--night);
-  color: var(--night-muted);
+  background: var(--folio-bg);
+  color: var(--folio-muted);
+  border-top: 1px solid var(--folio-rule);
   padding:
     clamp(32px, 5vh, 48px)
     max(var(--gutter), env(safe-area-inset-right))
@@ -729,14 +778,14 @@ body {
 .footer-brand {
   font-family: var(--font-serif);
   font-size: 18px;
-  color: var(--night-ink);
+  color: var(--folio-ink);
   text-decoration: none;
   letter-spacing: -0.02em;
 }
 
 .footer-note {
   font-size: 12px;
-  color: var(--night-muted);
+  color: var(--folio-muted);
 }
 
 .footer-links {
@@ -748,7 +797,7 @@ body {
 }
 
 .footer-links a {
-  color: var(--night-muted);
+  color: var(--folio-muted);
   text-decoration: none;
   padding: 8px 0;
   margin: -8px 0;
@@ -756,7 +805,7 @@ body {
 }
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: var(--night-ink);
+  color: var(--folio-ink);
 }
 
 .footer-links .sep {
@@ -774,12 +823,10 @@ body {
   padding: 13px 15px 14px;
   border-radius: 10px;
   background: var(--paper-card);
-  border: 1px solid rgba(22, 29, 47, 0.12);
+  border: 1px solid var(--card-border);
   backdrop-filter: blur(18px) saturate(1.3);
   -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  box-shadow:
-    0 18px 42px rgba(10, 16, 30, 0.16),
-    0 2px 6px rgba(10, 16, 30, 0.08);
+  box-shadow: var(--card-shadow);
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, 6px, 0) scale(0.985);

@@ -49,7 +49,45 @@
   --line-dark: rgba(173, 188, 222, 0.22);
   --gutter: clamp(24px, 5vw, 108px);
   --max-width: 1360px;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --night: #050811;
+    --night-soft: #0c1326;
+    --paper: #0a0f1d;
+    --stone: #10172b;
+    --ink: #f4f0e7;
+    --ink-soft: #aeb9cc;
+    --accent: #e5be7e;
+    --line: rgba(244, 240, 231, 0.14);
+  }
+
+  .open-work-card {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .open-work-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .page-toc a,
+  .sources-section a {
+    text-decoration-color: rgba(244, 240, 231, 0.28);
+  }
+
+  .btn-primary-dark {
+    background: var(--cream);
+    color: var(--night);
+    border-color: var(--cream);
+  }
+
+  .btn-primary-dark:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--night);
+  }
 }
 
 *,
