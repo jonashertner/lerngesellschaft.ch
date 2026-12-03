@@ -44,7 +44,7 @@
           "url": "https://lernbus.ch",
           "external": true,
           "host": "lernbus.ch",
-          "peek": "Persönliche Lernbegleitung für Kinder in Basel: stärkt Selbstvertrauen, Freude am Verstehen und eigenständiges Lernen."
+          "peek": "Lernbegleitung für Kinder in Basel vom Jahr vor dem Kindergarten bis in die 3. Primar, in kleinen Gruppen, in Quartierzentren und am Münsterplatz."
         },
         {
           "num": "02",
@@ -154,11 +154,11 @@
           "key": "lernbus",
           "title": "Lernbus",
           "name": "lernbus.ch",
-          "summary": "Early learning support",
+          "summary": "Learning support for children",
           "url": "/lernbus/en/",
           "external": false,
           "host": "lernbus.ch",
-          "peek": "Personal learning support for children in Basel: building confidence, curiosity and independent understanding."
+          "peek": "Learning support for children in Basel from the year before kindergarten to the third year of primary school, in small groups, in neighbourhood centres and at Münsterplatz."
         },
         {
           "num": "02",
