@@ -700,12 +700,21 @@
     uniform float uCamDist;
 
     void main() {
-      // Exact per-fragment Earth sphere occlusion
-      float r2 = dot(vViewPos.xy, vViewPos.xy);
+      // Exact perspective ray-sphere Earth occlusion (matches camera at (0, 0, uCamDist))
+      vec3 ro = vec3(0.0, 0.0, uCamDist);
+      vec3 toP = vViewPos - ro;
+      float distToP = length(toP);
+      vec3 rd = toP / max(distToP, 0.0001);
+      float b = dot(ro, rd);
+      float occR = 0.992;
+      float c = uCamDist * uCamDist - occR * occR;
+      float disc = b * b - c;
       float vis = 1.0;
-      if (r2 < 1.0) {
-        float surfZ = sqrt(1.0 - r2);
-        vis = smoothstep(surfZ - 0.025, surfZ + 0.014, vViewPos.z);
+      if (disc > 0.0) {
+        float tHit = -b - sqrt(disc);
+        if (tHit > 0.0) {
+          vis = 1.0 - smoothstep(tHit - 0.015, tHit + 0.035, distToP);
+        }
       }
       if (vis < 0.005) discard;
 
@@ -1358,6 +1367,8 @@
 
     function commandFlyTo(targetUnit, earthMat, currentPosView) {
       const currLocal = norm3(mulMat3TransposeVec(earthMat, norm3(currentPosView)));
+      const arc = Math.acos(clamp(dot3(currLocal, targetUnit), -1, 1));
+      if (arc < 0.12) return;
       // Capture current actual horizontal heading so takeoff has zero snap
       fromHeadingLocal = perchHeadingLocal.slice();
       fromLocal = currLocal;
@@ -1367,7 +1378,6 @@
       currentDestMeta = findNearestPlaceName(targetUnit);
       flightState = 'FLYING';
       stateTime = 0;
-      const arc = Math.acos(clamp(dot3(fromLocal, toLocal), -1, 1));
       stateDuration = clamp(3.6 + arc * 2.3, 3.8, 6.4);
       flightCurveSide = Math.random() < 0.5 ? 1 : -1;
     }
@@ -1391,7 +1401,7 @@
 
     function evaluateButterflyPose(earthMat) {
       const flySize = isMobile ? 0.37 : 0.33;
-      const surfaceHeight = 1.0 + flySize * 0.058;
+      const surfaceHeight = 1.0 + flySize * 0.105;
 
       const targetViewDir = mulMat3Vec(earthMat, toLocal);
       const targetPos = scale3(targetViewDir, surfaceHeight);
@@ -1433,17 +1443,24 @@
 
         const evalBezier = (e) => {
           const inv = 1 - e;
-          return [
+          let pt = [
             inv * inv * inv * p0[0] + 3 * inv * inv * e * p1[0] + 3 * inv * e * e * p2[0] + e * e * e * p3[0],
             inv * inv * inv * p0[1] + 3 * inv * inv * e * p1[1] + 3 * inv * e * e * p2[1] + e * e * e * p3[1],
             inv * inv * inv * p0[2] + 3 * inv * inv * e * p1[2] + 3 * inv * e * e * p2[2] + e * e * e * p3[2],
           ];
+          // Guarantee flight path always clears Earth's surface even if user rotates the globe
+          const minR = surfaceHeight + Math.sin(clamp(e) * Math.PI) * 0.20;
+          const r = len3(pt);
+          if (r < minR) pt = scale3(norm3(pt), minR);
+          return pt;
         };
 
-        const pos = evalBezier(ease);
+        let pos = evalBezier(ease);
         const flutter = (1 - settle) * Math.sin(u * Math.PI);
         pos[0] += Math.sin(simTime * 1.1) * 0.018 * flutter;
         pos[1] += Math.cos(simTime * 0.95) * 0.016 * flutter;
+        const posR = len3(pos);
+        if (posR < surfaceHeight) pos = scale3(norm3(pos), surfaceHeight);
 
         // Dorsal-up surface-referenced tangent heading: strictly monotonic, NEVER reverses or tumbles
         const nextPos = evalBezier(Math.min(1, ease + 0.025));
@@ -1500,7 +1517,7 @@
         if (len3(sideAxis) > 0.5) {
           sub = norm3(add3(sub, scale3(sideAxis, bow)));
         }
-        const alt = Math.pow(Math.sin(e * Math.PI), 0.85) * (0.24 + Math.min(0.20, omega * 0.14));
+        const alt = Math.pow(Math.sin(e * Math.PI), 0.85) * (0.28 + Math.min(0.24, omega * 0.16));
         const vDir = mulMat3Vec(earthMat, sub);
         return { pos: scale3(vDir, surfaceHeight + alt), sub, vDir, alt, bow };
       }
@@ -1551,15 +1568,35 @@
       const bodyBob = Math.sin(wingPhase - 0.7) * 0.022 * (1 - settle);
       const breadth = 0.98 + noise1(12, simTime, 8.2) * 0.02;
 
-      function localToView(lx, ly, lz) {
-        const wx = bp[0] + (b[0][0] * lx + b[1][0] * ly + b[2][0] * lz) * size;
-        const wy = bp[1] + (b[0][1] * lx + b[1][1] * ly + b[2][1] * lz) * size;
-        const wz = bp[2] + (b[0][2] * lx + b[1][2] * ly + b[2][2] * lz) * size;
-        const r2 = wx * wx + wy * wy;
+      function localToView(lx, ly, lz, isLeg = false) {
+        let wx = bp[0] + (b[0][0] * lx + b[1][0] * ly + b[2][0] * lz) * size;
+        let wy = bp[1] + (b[0][1] * lx + b[1][1] * ly + b[2][1] * lz) * size;
+        let wz = bp[2] + (b[0][2] * lx + b[1][2] * ly + b[2][2] * lz) * size;
+
+        // Hard radial clearance outside Earth so wings and body can never dip into the planet
+        const minR = isLeg ? 1.001 : 1.012;
+        const rLen = Math.hypot(wx, wy, wz);
+        if (rLen < minR) {
+          const s = minR / Math.max(rLen, 1e-4);
+          wx *= s;
+          wy *= s;
+          wz *= s;
+        }
+
+        // Exact perspective ray-sphere occlusion from camera (0, 0, CAM_DIST)
+        const toZ = wz - CAM_DIST;
+        const distToP = Math.hypot(wx, wy, toZ);
+        const rdZ = toZ / Math.max(distToP, 1e-4);
+        const bDot = CAM_DIST * rdZ;
+        const occR = 0.992;
+        const cTerm = CAM_DIST * CAM_DIST - occR * occR;
+        const disc = bDot * bDot - cTerm;
         let vis = 1.0;
-        if (r2 < 1.0) {
-          const surfZ = Math.sqrt(1.0 - r2);
-          vis = smoothstep(surfZ - 0.025, surfZ + 0.014, wz);
+        if (disc > 0) {
+          const tHit = -bDot - Math.sqrt(disc);
+          if (tHit > 0) {
+            vis = 1.0 - smoothstep(tHit - 0.015, tHit + 0.035, distToP);
+          }
         }
         return [wx, wy, wz, vis];
       }
@@ -1729,13 +1766,13 @@
           for (let leg = 0; leg < 3; leg++) {
             const fx = side * (0.105 + leg * 0.018);
             const fy = 0.08 - leg * 0.13;
-            const footZ = (Math.sqrt(Math.max(0.01, 1 - size * size * (fx * fx + fy * fy))) - 1) / size - 0.058;
+            const footZ = (Math.sqrt(Math.max(0.01, 1 - size * size * (fx * fx + fy * fy))) - 1) / size - 0.105;
             for (let s = 0; s <= 6; s++) {
               const u = s / 6;
               const lx = fx * u;
               const ly = mix(0.05 - leg * 0.09, fy, u);
-              const lz = mix(0.02, footZ, u) + Math.sin(u * Math.PI) * 0.030;
-              const [wx, wy, wz, vis] = localToView(lx, ly, lz);
+              const lz = mix(0.01, footZ, u) + Math.sin(u * Math.PI) * 0.028;
+              const [wx, wy, wz, vis] = localToView(lx, ly, lz, true);
               if (vis < 0.02) continue;
               pushGlyph(wx, wy, wz, 0.90, 0.85, 0.76, 0.44 * settle * vis, 0, isMobile ? 3.6 : 4.2);
             }
@@ -1852,12 +1889,19 @@
       wingPhase += (TAU / beatPeriod) * dt * (1 + Math.sin(simTime * 0.7) * 0.08);
 
       let forceTelemetry = false;
-      if (flightState === 'ARRIVAL' && stateTime >= stateDuration) {
-        flightState = 'PERCHED';
-        stateTime = 0;
-        stateDuration = 11.5 + Math.random() * 3.5;
-        triggerRipple(toLocal);
-        forceTelemetry = true;
+      if (flightState === 'ARRIVAL') {
+        const arrivalTargetView = mulMat3Vec(earthMat, toLocal);
+        if (arrivalTargetView[2] < 0.22) {
+          toLocal = pickNextSunlitDestination(earthMat, toLocal);
+          perchHeadingLocal = defaultHeadingAt(toLocal);
+        }
+        if (stateTime >= stateDuration) {
+          flightState = 'PERCHED';
+          stateTime = 0;
+          stateDuration = 11.5 + Math.random() * 3.5;
+          triggerRipple(toLocal);
+          forceTelemetry = true;
+        }
       } else if (flightState === 'FLYING' && stateTime >= stateDuration) {
         flightState = 'PERCHED';
         stateTime = 0;
@@ -1866,7 +1910,7 @@
         forceTelemetry = true;
       } else if (flightState === 'PERCHED') {
         const perchedView = mulMat3Vec(earthMat, toLocal);
-        if (stateTime >= stateDuration || (stateTime > 4.5 && perchedView[2] < 0.34)) {
+        if (stateTime >= stateDuration || (stateTime > 0.35 && perchedView[2] < 0.28)) {
           const nextTarget = pickNextSunlitDestination(earthMat, toLocal);
           fromHeadingLocal = perchHeadingLocal.slice();
           fromLocal = toLocal.slice();
