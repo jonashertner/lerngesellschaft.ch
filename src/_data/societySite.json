@@ -6,6 +6,7 @@
     "alternate": "/en/",
     "brand": "Lerngesellschaft",
     "brandSub": "Learning Society",
+    "place": "Basel",
     "skip": "Zum Inhalt springen",
     "menuLabel": "Menü",
     "navLabel": "Hauptnavigation",
@@ -27,30 +28,54 @@
       }
     ],
     "home": {
-      "title": "Lerngesellschaft / Learning Society",
-      "description": "Gemeinnütziger Verein: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.",
+      "title": "Lerngesellschaft",
+      "description": "Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.",
       "heroEyebrow": "Gemeinnütziger Verein",
-      "heroTitle": "Eine Welt,<br>die lernt.",
-      "heroSubtitle": "Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
-      "projectsLabel": "Projekte",
+      "heroTitle": "<span class=\"hl-line\">Eine Welt,</span><span class=\"hl-line\">die <em>lernt.</em></span>",
+      "heroSubtitle": "Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
+      "projectsLabel": "Projekte und Ansatz",
       "projects": [
         {
+          "num": "01",
+          "key": "lernbus",
+          "title": "Lernbus",
           "name": "lernbus.ch",
           "summary": "Lernbegleitung für Kinder",
-          "url": "https://lernbus.ch"
+          "url": "https://lernbus.ch",
+          "external": true,
+          "host": "lernbus.ch",
+          "peek": "Persönliche Lernbegleitung für Kinder in Basel: stärkt Selbstvertrauen, Freude am Verstehen und eigenständiges Lernen."
         },
         {
+          "num": "02",
+          "key": "citizenlab",
+          "title": "CitizenLab",
           "name": "citizenlab.ch",
           "summary": "Schweizer Demokratielabor",
-          "url": "https://citizenlab.ch/?lang=de"
+          "url": "https://citizenlab.ch/?lang=de",
+          "external": true,
+          "host": "citizenlab.ch",
+          "peek": "Schweizer Demokratielabor für eigenständige Urteilsbildung, Dialog und politische Teilhabe."
+        },
+        {
+          "num": "03",
+          "key": "approach",
+          "title": "Unser Ansatz",
+          "name": "/ansatz",
+          "summary": "Grundlagen unserer Arbeit",
+          "url": "/ansatz/",
+          "external": false,
+          "host": "lerngesellschaft.ch/ansatz",
+          "peek": "Wie Selbstwirksamkeit, passende Herausforderungen und verlässliche Begleitung nachhaltiges Lernen tragen."
         }
       ],
+      "org": "Gemeinnütziger Verein",
       "imprintLabel": "Impressum",
       "imprintUrl": "/impressum/",
       "contactLabel": "Kontakt",
       "contactEmail": "team@jonashertner.com",
-      "pause": "Bewegung pausieren",
-      "play": "Bewegung starten"
+      "pause": "Pausieren",
+      "play": "Starten"
     },
     "footer": {
       "navLabel": "Navigation im Seitenfuss",
@@ -93,8 +118,9 @@
     "ogLocale": "en_GB",
     "root": "/en/",
     "alternate": "/",
-    "brand": "Lerngesellschaft",
-    "brandSub": "Learning Society",
+    "brand": "Learning Society",
+    "brandSub": "Lerngesellschaft",
+    "place": "Basel",
     "skip": "Skip to content",
     "menuLabel": "Menu",
     "navLabel": "Main navigation",
@@ -116,30 +142,54 @@
       }
     ],
     "home": {
-      "title": "Learning Society / Lerngesellschaft",
-      "description": "Non-profit association: Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age. Projects: lernbus.ch and citizenlab.ch.",
+      "title": "Learning Society",
+      "description": "Non-profit association based in Basel. We strengthen curiosity, genuine understanding and independent thinking at every age. Projects: lernbus.ch and citizenlab.ch.",
       "heroEyebrow": "Non-profit association",
-      "heroTitle": "A world<br>that learns.",
-      "heroSubtitle": "Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age.",
-      "projectsLabel": "Projects",
+      "heroTitle": "<span class=\"hl-line\">A world</span><span class=\"hl-line\">that <em>learns.</em></span>",
+      "heroSubtitle": "We strengthen curiosity, genuine understanding and independent thinking at every age.",
+      "projectsLabel": "Projects and approach",
       "projects": [
         {
+          "num": "01",
+          "key": "lernbus",
+          "title": "Lernbus",
           "name": "lernbus.ch",
           "summary": "Early learning support",
-          "url": "/lernbus/en/"
+          "url": "/lernbus/en/",
+          "external": false,
+          "host": "lernbus.ch",
+          "peek": "Personal learning support for children in Basel: building confidence, curiosity and independent understanding."
         },
         {
+          "num": "02",
+          "key": "citizenlab",
+          "title": "CitizenLab",
           "name": "citizenlab.ch",
           "summary": "Swiss Democracy Lab",
-          "url": "https://citizenlab.ch/"
+          "url": "https://citizenlab.ch/",
+          "external": true,
+          "host": "citizenlab.ch",
+          "peek": "Swiss Democracy Lab advancing independent judgement, public dialogue and civic participation."
+        },
+        {
+          "num": "03",
+          "key": "approach",
+          "title": "Our Approach",
+          "name": "/en/approach",
+          "summary": "Foundations of our work",
+          "url": "/en/approach/",
+          "external": false,
+          "host": "lerngesellschaft.ch/en/approach",
+          "peek": "How self-efficacy, well-matched challenge and reliable human guidance sustain deep learning."
         }
       ],
+      "org": "Non-profit association",
       "imprintLabel": "Imprint",
       "imprintUrl": "/imprint/",
       "contactLabel": "Contact",
       "contactEmail": "team@jonashertner.com",
-      "pause": "Pause motion",
-      "play": "Start motion"
+      "pause": "Pause",
+      "play": "Play"
     },
     "footer": {
       "navLabel": "Footer navigation",

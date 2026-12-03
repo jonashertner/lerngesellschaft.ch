@@ -1,39 +1,81 @@
-{% include "society-site-header.njk" %}
-<main id="main" class="world-hero landing-stage" tabindex="-1" aria-labelledby="purpose-title">
-  <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="wege" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="worum" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="ziele" class="legacy-anchor" aria-hidden="true"></span>
-  <div class="hero-frame">
-    <div class="hero-editorial">
-      <p class="eyebrow">{{ s.home.heroEyebrow }}</p>
-      <h1 id="purpose-title">{{ s.home.heroTitle | safe }}</h1>
-      <p class="hero-subtitle">{{ s.home.heroSubtitle }}</p>
-      <nav class="landing-projects" aria-label="{{ s.home.projectsLabel }}">
+<div class="world-stage" id="world-stage" aria-hidden="true">
+  <canvas id="world-canvas"></canvas>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+  <header class="topbar" id="top">
+    <div class="brand">
+      <a class="wordmark" href="{{ s.root }}" aria-current="page">{{ s.brand }}</a>
+      <span class="brand-place">{{ s.place }}</span>
+    </div>
+    <nav class="lang-switch" aria-label="{{ s.langLabel }}">
+      <a class="lang-link" href="{{ deUrl or '/' }}" lang="de" aria-label="{{ s.deLabel }}"{% if s.lang == 'de' %} aria-current="page"{% endif %}>DE</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a class="lang-link" href="{{ enUrl or '/en/' }}" lang="en" aria-label="{{ s.enLabel }}"{% if s.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+    </nav>
+  </header>
+
+  <main id="main" class="editorial" tabindex="-1" aria-labelledby="purpose-title">
+    <span id="angebote" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="verein" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="investieren" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="wege" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="worum" class="legacy-anchor" aria-hidden="true"></span>
+    <span id="ziele" class="legacy-anchor" aria-hidden="true"></span>
+
+    <div class="editorial-inner">
+      <h1 id="purpose-title" class="headline" data-reveal>{{ s.home.heroTitle | safe }}</h1>
+
+      <p class="statement" data-reveal>{{ s.home.heroSubtitle }}</p>
+
+      <nav class="index-list" aria-label="{{ s.home.projectsLabel }}" data-reveal-block>
         {% for project in s.home.projects %}
-        <a class="landing-project" href="{{ project.url }}">
-          <span class="landing-project-name"><span>{{ project.name }}</span><svg class="landing-project-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4.25 3H9V7.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="landing-project-summary">{{ project.summary }}</span>
+        <a class="index-row" href="{{ project.url }}"{% if project.external %} target="_blank" rel="noopener"{% endif %} data-row="{{ project.key }}" data-host="{{ project.host }}" data-peek="{{ project.peek | escape }}">
+          <span class="row-num" aria-hidden="true">{{ project.num }}</span>
+          <span class="row-main">
+            <span class="row-title">{{ project.title }}</span>
+            <span class="row-desc">{{ project.summary }}</span>
+          </span>
+          <span class="row-meta">
+            <span class="row-domain">{{ project.name }}</span>
+            <span class="row-arrow" aria-hidden="true">{% if project.key == 'approach' %}&#8594;{% else %}&#8599;{% endif %}</span>
+          </span>
         </a>
         {% endfor %}
       </nav>
     </div>
-  </div>
-  <div class="sculpture-stage" aria-hidden="true"><canvas id="world-canvas"></canvas></div>
-</main>
-<footer class="hero-bottom">
-  <div class="hero-bottom-inner">
-    <div class="hero-bottom-links">
+  </main>
+
+  <footer class="bottombar">
+    <div class="colophon">
+      <span class="colophon-org">{{ s.home.org }}</span>
+      <span class="sep" aria-hidden="true">&middot;</span>
       <a href="{{ s.home.imprintUrl }}">{{ s.home.imprintLabel }}</a>
-      <span aria-hidden="true">·</span>
-      <a href="mailto:{{ s.home.contactEmail }}">{{ s.home.contactLabel }}</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="mailto:{{ s.home.contactEmail }}">{{ s.home.contactEmail }}</a>
     </div>
-    <button class="motion-btn" id="motion-toggle" type="button" data-pause="{{ s.home.pause }}" data-play="{{ s.home.play }}" aria-pressed="false" hidden><span class="motion-label">{{ s.home.pause }}</span></button>
-  </div>
-</footer>
-<noscript><style>.sculpture-stage{display:none}.hero-editorial{width:100%}</style></noscript>
+
+    <div class="instrument">
+      <div class="telemetry" id="telemetry" aria-live="off">
+        <span class="telemetry-dot" aria-hidden="true"></span>
+        <span class="telemetry-coords" id="telemetry-coords">47.5&deg; N &middot; 7.6&deg; E</span>
+        <span class="telemetry-place" id="telemetry-place">Basel</span>
+      </div>
+      <span class="inst-rule" aria-hidden="true"></span>
+      <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false" data-state="playing" hidden>
+        <span class="motion-label">{{ s.home.pause }}</span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div class="peek" id="peek" role="tooltip" aria-hidden="true">
+  <div class="peek-host" id="peek-host"></div>
+  <div class="peek-text" id="peek-text"></div>
+</div>
+
+<noscript><style>.world-stage,.instrument{display:none}</style></noscript>
 <script src="/assets/society-earth-data.js?v={{ siteAssets.societyEarthData }}" defer></script>
-<script src="/assets/society-ascii-renderer.js?v={{ siteAssets.societyAsciiRenderer }}" defer></script>
-<script src="/assets/society-ascii-world.js?v={{ siteAssets.societyAsciiWorld }}" defer></script>
+<script src="/assets/society-world-engine.js?v={{ siteAssets.societyWorldEngine }}" defer></script>
+<script src="/assets/society-home.js?v={{ siteAssets.societyHomeJs }}" defer></script>

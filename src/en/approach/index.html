@@ -1,8 +1,8 @@
 {% set s = societySite.en %}
 {% set isHome = false %}
-{% set activeNav = "approach" %}
+{% set isApproach = true %}
 {% set pageTitle = "Our approach · Learning Society" %}
-{% set pageDescription = "How we understand learning: children learn deeply when they feel their effort moving them forward, and when someone who knows them stays alongside them." %}
+{% set pageDescription = "How we understand learning: lasting learning takes root when personal effort feels tangible and reliable human guidance stays alongside." %}
 {% set canonicalPath = "/en/approach/" %}
 {% set deUrl = "/ansatz/" %}
 {% set enUrl = "/en/approach/" %}
@@ -11,100 +11,253 @@
 <head>
 {% include "society-head.njk" %}
 </head>
-<body class="society-page">
+<body class="society-approach">
 <a href="#main" class="skip">{{ s.skip }}</a>
-{% include "society-site-header.njk" %}
-<main id="main">
-  <section class="interior-hero">
-    <div class="wrap-inner">
-      <a class="back-link" href="/en/"><span aria-hidden="true">←</span><span>{{ s.backHome }}</span></a>
-      <p class="eyebrow">Our approach</p>
-      <h1>How we work.</h1>
-      <p class="interior-lead">A child learns deeply when two things come together: they feel their own effort moving them forward, and they know someone who truly knows them stays alongside them and trusts what they can do.</p>
-    </div>
-  </section>
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
 
-  <section class="interior-body">
-    <div class="wrap-inner">
-      <nav class="page-toc" aria-label="On this page">
-        <a href="#dranbleiben">Self-efficacy</a>
-        <a href="#schwierigkeit">Just within reach</a>
-        <a href="#mensch">Relationship &amp; continuity</a>
-        <a href="#maschine">Human guidance &amp; AI</a>
-        <a href="#wege">From principle to practice</a>
-        <a href="#quellen">Sources</a>
+<header class="folio-hero" id="top">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <a class="wordmark" href="/en/">{{ s.brand }}</a>
+        <span class="brand-place">{{ s.place }}</span>
+      </div>
+      <nav class="top-actions" aria-label="{{ s.navLabel }}">
+        <a class="back-home" href="/en/">&larr; {{ s.backHome }}</a>
+        <span class="top-sep" aria-hidden="true"></span>
+        <div class="lang-switch" role="navigation" aria-label="{{ s.langLabel }}">
+          <a class="lang-link" href="{{ deUrl }}" lang="de" aria-label="{{ s.deLabel }}">DE</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a class="lang-link" href="{{ enUrl }}" lang="en" aria-label="{{ s.enLabel }}" aria-current="page">EN</a>
+        </div>
       </nav>
+    </div>
 
-      <div class="editorial-sections">
-        <section class="editorial-section" id="dranbleiben">
-          <h2>A child stays with it when progress feels real</h2>
-          <div class="editorial-copy">
-            <p>Learning asks for persistence. Confidence grows when a child experiences directly that their own thinking and practice make a difference. Informed by research on learning and engagement (including <a href="https://pure.eur.nl/ws/portalfiles/portal/214355874/1-s2.0-S1053811925000783-main.pdf">Lu et al., 2025</a>, where experienced learning progress during adult task sessions was associated with deeper absorption and lower distraction), we organise our work around making growth visible.</p>
+    <div class="hero-grid">
+      <div class="hero-meta">
+        <span class="hero-kicker">Our approach</span>
+        <span class="hero-reading-time">5 min read</span>
+      </div>
+      <div class="hero-main">
+        <h1 class="hero-title">How we <em>work.</em></h1>
+        <p class="hero-lead">Lasting learning takes root when two things come together: a person feels that their own effort moves understanding forward, and knows someone who truly knows them stays alongside them and trusts what they can do.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="paper-stage" tabindex="-1">
+  <div class="paper-inner">
+    <nav class="mobile-toc" aria-label="On this page">
+      <a href="#dranbleiben">Self-efficacy</a>
+      <a href="#schwierigkeit">Just within reach</a>
+      <a href="#mensch">Relationship</a>
+      <a href="#maschine">Human &amp; tools</a>
+      <a href="#wege">In practice</a>
+      <a href="#quellen">Sources</a>
+    </nav>
+
+    <div class="essay-grid">
+      <aside class="marginalia" aria-label="On this page">
+        <nav class="rail-nav" id="rail-nav">
+          <a class="rail-item is-active" href="#dranbleiben" data-section="dranbleiben">
+            <span class="rail-num">01</span>
+            <span class="rail-label">Self-efficacy</span>
+          </a>
+          <a class="rail-item" href="#schwierigkeit" data-section="schwierigkeit">
+            <span class="rail-num">02</span>
+            <span class="rail-label">Just within reach</span>
+          </a>
+          <a class="rail-item" href="#mensch" data-section="mensch">
+            <span class="rail-num">03</span>
+            <span class="rail-label">Relationship &amp; continuity</span>
+          </a>
+          <a class="rail-item" href="#maschine" data-section="maschine">
+            <span class="rail-num">04</span>
+            <span class="rail-label">Human guidance</span>
+          </a>
+          <a class="rail-item" href="#wege" data-section="wege">
+            <span class="rail-num">05</span>
+            <span class="rail-label">In practice</span>
+          </a>
+          <a class="rail-item" href="#quellen" data-section="quellen">
+            <span class="rail-num">06</span>
+            <span class="rail-label">Sources</span>
+          </a>
+        </nav>
+      </aside>
+
+      <article class="essay-column">
+        <section class="chapter" id="dranbleiben">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">01</span>
+            <h2 class="chapter-title">A child stays with it when progress feels real</h2>
+          </div>
+          <div class="chapter-body">
+            <p>Learning asks for persistence. Confidence grows when a child experiences directly that their own thinking and practice make a difference. Research on learning and motivation supports this observation: experienced learning progress during demanding tasks correlates with deeper absorption and lower distraction.<a class="cite-ref" href="#src-1" data-cite="1" aria-label="Source 1">1</a> We therefore organise our work around making growth visible.</p>
             <p>In practice, that means naming concrete steps honestly, looking back together at what felt difficult a few weeks earlier, and deciding with the child what to take on next.</p>
           </div>
         </section>
 
-        <section class="editorial-section" id="schwierigkeit">
-          <h2>Just within reach</h2>
-          <div class="editorial-copy">
+        <section class="chapter" id="schwierigkeit">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">02</span>
+            <h2 class="chapter-title">Just within reach</h2>
+          </div>
+          <div class="chapter-body">
             <p>Tasks that are too easy bore a child; tasks that are too hard discourage them. Together with each child, we look for the zone between the two: challenges that invite genuine thought without overwhelming them.</p>
-            <p>In one-to-one or small-group work, that calibration happens continuously. A mistake is not a verdict; it is a clear clue showing where understanding needs another bridge. Lasting comprehension comes through trying, explaining in one’s own words and revising.</p>
+            <p>In one-to-one or small-group work, that calibration happens continuously. A mistake is not a verdict; it is a clear clue showing where understanding needs another bridge. Lasting comprehension comes through trying, explaining in one&rsquo;s own words and revising.</p>
           </div>
         </section>
 
-        <section class="editorial-section" id="mensch">
-          <h2>Someone who stays</h2>
-          <div class="editorial-copy">
-            <p>Trust cannot be rushed. It grows through reliability. As <a href="https://dschool.stanford.edu/directory/isabelle-hau">Isabelle C.&nbsp;Hau</a> (Executive Director of the Stanford Accelerator for Learning) writes, caring relationships are the foundation of learning. Developmental psychologist Susan Engel likewise documents how strongly children’s curiosity in classrooms depends on whether adults notice and follow up on their questions.</p>
-            <p>Longitudinal studies point in the same direction from complementary angles: <a href="https://greatergood.berkeley.edu/images/uploads/Hamre__Pianta_2003.pdf#page=7">Hamre and Pianta (2001, pp.&nbsp;631–632)</a> followed 179 children through eighth grade and found substantial associations between early kindergarten teacher-child relationships and later academic outcomes. At the level of whole schools, <a href="https://www.shankerinstitute.org/sites/default/files/Organizing-schools-for-improvemnt-Bryk%20%281%29.pdf#page=3">Anthony S.&nbsp;Bryk (2010)</a> linked sustained gains in reading and mathematics in Chicago schools to relational trust among school leaders, teachers, parents and communities. Both studies document empirical associations rather than simple cause-and-effect mechanisms, and together they provide strong grounding for relationship-centred education.</p>
+        <section class="chapter" id="mensch">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">03</span>
+            <h2 class="chapter-title">Someone who stays</h2>
+          </div>
+          <div class="chapter-body">
+            <p>Trust cannot be rushed. It grows through reliability. As Isabelle C.&nbsp;Hau (Executive Director of the Stanford Accelerator for Learning) writes, caring relationships are the foundation of learning.<a class="cite-ref" href="#src-2" data-cite="2" aria-label="Source 2">2</a> Developmental psychologist Susan Engel likewise documents how strongly children&rsquo;s curiosity in classrooms depends on whether adults notice and follow up on their questions.<a class="cite-ref" href="#src-3" data-cite="3" aria-label="Source 3">3</a></p>
+            <p>Longitudinal studies point in the same direction from complementary angles: Hamre and Pianta followed 179 children through eighth grade and found substantial associations between early kindergarten teacher-child relationships and later academic outcomes.<a class="cite-ref" href="#src-4" data-cite="4" aria-label="Source 4">4</a> At the level of whole schools, Anthony S.&nbsp;Bryk linked sustained gains in reading and mathematics in Chicago schools to relational trust among school leaders, teachers, parents and communities.<a class="cite-ref" href="#src-5" data-cite="5" aria-label="Source 5">5</a> Both studies document empirical associations rather than simple cause-and-effect mechanisms, and together they provide strong grounding for relationship-centred education.</p>
             <p>That is why we commit to continuity: at Lernbus, the same child meets the same learning mentor every week across a full semester and often longer. That person remembers the open question from last week and counts on what the child can achieve next.</p>
           </div>
         </section>
 
-        <section class="editorial-section" id="maschine">
-          <h2>Human guidance in the age of AI</h2>
-          <div class="editorial-copy">
-            <p>Digital tools and artificial intelligence are part of the world children are growing up in. They can offer explanations, generate practice variations or spark ideas. An exploratory study by <a href="https://pure.ewha.ac.kr/en/publications/young-childrens-creative-storytelling-with-chatgpt-vs-parent-comp/">Chin et al. (2024)</a> with eight five- and six-year-olds noted, for instance, that a language model gave more frequent positive remarks during structured storytelling than parents in the same setting.</p>
-            <p>Yet encouragement from software does not constitute a relationship. A machine can generate fluent answers, but it cannot truly know a child, bear pedagogical responsibility or stay reliably alongside someone through difficulty. Those human capacities sit at the centre of our work.</p>
+        <figure class="pullquote">
+          <blockquote>Every child wants to understand the world and to be understood in their questions.</blockquote>
+        </figure>
+
+        <section class="chapter" id="maschine">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">04</span>
+            <h2 class="chapter-title">Human guidance and new tools</h2>
+          </div>
+          <div class="chapter-body">
+            <p>Digital tools and artificial intelligence are part of the world young people grow up in. They can offer explanations, generate practice variations or spark ideas. An exploratory study by Chin et al. with eight five- and six-year-olds noted, for instance, that a language model gave more frequent positive remarks during structured storytelling than parents in the same setting.<a class="cite-ref" href="#src-6" data-cite="6" aria-label="Source 6">6</a></p>
+            <p>Yet encouragement from software does not constitute a relationship. A tool cannot truly know a child, bear pedagogical responsibility or stay reliably alongside someone through difficulty. Those human capacities sit at the centre of our work.</p>
           </div>
         </section>
 
-        <section class="editorial-section" id="wege">
-          <h2>From principle to practice</h2>
-          <div class="editorial-copy">
-            <p>Our work draws on principles of the Reggio Emilia tradition: children are active shapers of their own learning, and their paths of discovery deserve visibility and respect. This shared foundation guides every initiative of the association.</p>
-            <p>Through <a href="/lernbus/en/">Lernbus</a> at Münsterplatz&nbsp;17, we accompany children weekly, individually or in small groups, over the long term and in close contact with families, kindergarten and school. With our planned <a href="/en/forscherbuehne/">Forscherbühne</a>, we draw on the tradition of public science demonstrations for young audiences pioneered by the Royal Institution’s Christmas Lectures in London since 1825. And with <a href="/en/brain-and-society/">Brain and Society</a>, we are developing interactive classroom lessons exploring how learning works, how groups live well together and where artificial intelligence fits.</p>
-            <p>Readers interested in a deeper philosophical account can explore Jonas Hertner’s standalone 2026 essay, <a href="/essays/relational-learning/en/"><em>A Manifesto for Relational Learning</em></a>.</p>
+        <section class="chapter" id="wege">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">05</span>
+            <h2 class="chapter-title">From principle to practice</h2>
+          </div>
+          <div class="chapter-body">
+            <p>Our work draws on principles of the Reggio Emilia tradition: learners are active shapers of their own understanding, and their questions deserve visibility and respect.<a class="cite-ref" href="#src-7" data-cite="7" aria-label="Source 7">7</a> That foundation anchors our two active flagship initiatives:</p>
+
+            <div class="flagship-list">
+              <a class="flagship-row" href="/lernbus/en/">
+                <span class="flagship-name">Lernbus</span>
+                <span class="flagship-domain">lernbus.ch &#8599;</span>
+                <span class="flagship-desc">At Münsterplatz&nbsp;17 in Basel, we accompany children weekly, individually or in small groups, over the long term and in close contact with families, kindergarten and school.</span>
+              </a>
+              <a class="flagship-row" href="https://citizenlab.ch/" target="_blank" rel="noopener">
+                <span class="flagship-name">CitizenLab</span>
+                <span class="flagship-domain">citizenlab.ch &#8599;</span>
+                <span class="flagship-desc">The Swiss Democracy Lab carries independent understanding into youth and adult civic life, opening spaces for reasoned judgement, public dialogue and democratic participation.</span>
+              </a>
+            </div>
           </div>
         </section>
-      </div>
 
-      <blockquote class="vignette-quote">
-        Every child wants to understand the world and to be understood in their questions.
-      </blockquote>
+        <section class="sources" id="quellen" aria-labelledby="sources-title">
+          <div class="chapter-head">
+            <span class="chapter-num" aria-hidden="true">06</span>
+            <h2 class="chapter-title" id="sources-title">Sources and reading</h2>
+          </div>
 
-      <section class="sources-section" id="quellen" aria-labelledby="sources-title">
-        <h2 id="sources-title">Sources and reading</h2>
-        <ul>
-          <li>Hairong Lu, Dimitri Van der Linden and Arnold B.&nbsp;Bakker, <a href="https://pure.eur.nl/ws/portalfiles/portal/214355874/1-s2.0-S1053811925000783-main.pdf">The neuroscientific basis of flow: Learning progress guides task engagement and cognitive control</a>, <em>NeuroImage</em> 308 (2025), 121076 (methods: sections 2.1–2.3; results: section 3.2).</li>
-          <li>Isabelle C.&nbsp;Hau, <em>Welcome to the Era of Relational Intelligence</em>, Stanford Social Innovation Review 24(2), Spring 2026; <em>Love to Learn: The Transformative Power of Care and Connection in Early Education</em>, PublicAffairs, 2025.</li>
-          <li>Susan Engel, <em>The Hungry Mind: The Origins of Curiosity in Childhood</em>, Harvard University Press, 2015; “Children’s Need to Know: Curiosity in Schools”, <em>Harvard Educational Review</em> 81(4), 2011, pp.&nbsp;625–645.</li>
-          <li>Bridget K.&nbsp;Hamre and Robert C.&nbsp;Pianta, <a href="https://greatergood.berkeley.edu/images/uploads/Hamre__Pianta_2003.pdf#page=7">Early Teacher–Child Relationships and the Trajectory of Children’s School Outcomes through Eighth Grade</a>, <em>Child Development</em> 72(2), 2001, pp.&nbsp;625–638 (in particular pp.&nbsp;631–632).</li>
-          <li>Anthony S.&nbsp;Bryk, <a href="https://www.shankerinstitute.org/sites/default/files/Organizing-schools-for-improvemnt-Bryk%20%281%29.pdf">Organizing Schools for Improvement</a>, <em>Phi Delta Kappan</em> 91(7), April 2010, pp.&nbsp;23–30 (in particular pp.&nbsp;25 and 27); <a href="https://consortium.uchicago.edu/sites/default/files/2018-10/EssentialSupports.pdf">underlying research report</a>, 2006, pp.&nbsp;26–29.</li>
-          <li>Jenna H.&nbsp;Chin et al., <a href="https://pure.ewha.ac.kr/en/publications/young-childrens-creative-storytelling-with-chatgpt-vs-parent-comp/">Young Children’s Creative Storytelling with ChatGPT vs. Parent: Comparing Interactive Styles</a>, CHI EA ’24 (2024), Article 379 (<a href="https://doi.org/10.1145/3613905.3650770">ACM publication</a>).</li>
-          <li>Carolyn Edwards, Lella Gandini and George Forman (eds.), <em>The Hundred Languages of Children: The Reggio Emilia Experience in Transformation</em>, 3rd edition, Praeger, 2012.</li>
-          <li>The Royal Institution, <a href="https://www.rigb.org/christmas-lectures/history-christmas-lectures">History of the Christmas Lectures</a>, rigb.org.</li>
-        </ul>
-      </section>
-
-      <div class="page-actions-bar">
-        <a href="/lernbus/en/" class="btn-primary-dark"><span>Explore Lernbus</span><span aria-hidden="true">→</span></a>
-        <a href="/essays/relational-learning/en/" class="btn-link-dark"><span>Essay: relational learning</span><span aria-hidden="true">→</span></a>
-        <a href="/en/#angebote" class="btn-link-dark"><span>All programmes &amp; initiatives</span></a>
-      </div>
+          <ol class="sources-list">
+            <li class="source-item" id="src-1">
+              <span class="src-num">01</span>
+              <div class="src-body">
+                <span class="src-author">Hairong Lu, Dimitri Van der Linden &amp; Arnold B.&nbsp;Bakker</span>
+                <span class="src-work">The neuroscientific basis of flow: Learning progress guides task engagement and cognitive control</span>
+                <span class="src-meta">NeuroImage 308 (2025), 121076 &middot; methods: sections 2.1&ndash;2.3; results: section 3.2 &middot; <a class="src-link" href="https://pure.eur.nl/ws/portalfiles/portal/214355874/1-s2.0-S1053811925000783-main.pdf" target="_blank" rel="noopener">PDF &#8599;</a></span>
+              </div>
+            </li>
+            <li class="source-item" id="src-2">
+              <span class="src-num">02</span>
+              <div class="src-body">
+                <span class="src-author">Isabelle C.&nbsp;Hau</span>
+                <span class="src-work">Welcome to the Era of Relational Intelligence; Love to Learn: The Transformative Power of Care and Connection in Early Education</span>
+                <span class="src-meta">Stanford Social Innovation Review 24(2), Spring 2026; PublicAffairs, 2025 &middot; <a class="src-link" href="https://dschool.stanford.edu/directory/isabelle-hau" target="_blank" rel="noopener">Profile &#8599;</a></span>
+              </div>
+            </li>
+            <li class="source-item" id="src-3">
+              <span class="src-num">03</span>
+              <div class="src-body">
+                <span class="src-author">Susan Engel</span>
+                <span class="src-work">The Hungry Mind: The Origins of Curiosity in Childhood</span>
+                <span class="src-meta">Harvard University Press, 2015; &ldquo;Children&rsquo;s Need to Know: Curiosity in Schools&rdquo;, Harvard Educational Review 81(4), 2011, pp.&nbsp;625&ndash;645</span>
+              </div>
+            </li>
+            <li class="source-item" id="src-4">
+              <span class="src-num">04</span>
+              <div class="src-body">
+                <span class="src-author">Bridget K.&nbsp;Hamre &amp; Robert C.&nbsp;Pianta</span>
+                <span class="src-work">Early Teacher&ndash;Child Relationships and the Trajectory of Children&rsquo;s School Outcomes through Eighth Grade</span>
+                <span class="src-meta">Child Development 72(2), 2001, pp.&nbsp;625&ndash;638 (in particular pp.&nbsp;631&ndash;632) &middot; <a class="src-link" href="https://greatergood.berkeley.edu/images/uploads/Hamre__Pianta_2003.pdf#page=7" target="_blank" rel="noopener">PDF &#8599;</a></span>
+              </div>
+            </li>
+            <li class="source-item" id="src-5">
+              <span class="src-num">05</span>
+              <div class="src-body">
+                <span class="src-author">Anthony S.&nbsp;Bryk</span>
+                <span class="src-work">Organizing Schools for Improvement</span>
+                <span class="src-meta">Phi Delta Kappan 91(7), April 2010, pp.&nbsp;23&ndash;30 (in particular pp.&nbsp;25 and 27) &middot; <a class="src-link" href="https://www.shankerinstitute.org/sites/default/files/Organizing-schools-for-improvemnt-Bryk%20%281%29.pdf" target="_blank" rel="noopener">Article &#8599;</a> &middot; <a class="src-link" href="https://consortium.uchicago.edu/sites/default/files/2018-10/EssentialSupports.pdf" target="_blank" rel="noopener">Report 2006 &#8599;</a></span>
+              </div>
+            </li>
+            <li class="source-item" id="src-6">
+              <span class="src-num">06</span>
+              <div class="src-body">
+                <span class="src-author">Jenna H.&nbsp;Chin et al.</span>
+                <span class="src-work">Young Children&rsquo;s Creative Storytelling with ChatGPT vs. Parent: Comparing Interactive Styles</span>
+                <span class="src-meta">CHI EA &rsquo;24 (2024), Article 379 &middot; <a class="src-link" href="https://pure.ewha.ac.kr/en/publications/young-childrens-creative-storytelling-with-chatgpt-vs-parent-comp/" target="_blank" rel="noopener">Ewha &#8599;</a> &middot; <a class="src-link" href="https://doi.org/10.1145/3613905.3650770" target="_blank" rel="noopener">DOI &#8599;</a></span>
+              </div>
+            </li>
+            <li class="source-item" id="src-7">
+              <span class="src-num">07</span>
+              <div class="src-body">
+                <span class="src-author">Carolyn Edwards, Lella Gandini &amp; George Forman (eds.)</span>
+                <span class="src-work">The Hundred Languages of Children: The Reggio Emilia Experience in Transformation</span>
+                <span class="src-meta">3rd edition, Praeger, 2012</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </article>
     </div>
-  </section>
+  </div>
 </main>
-{% include "society-site-footer.njk" %}
+
+<footer class="essay-footer">
+  <span class="legacy-anchor" id="investieren" aria-hidden="true"></span>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a class="footer-brand" href="/en/">{{ s.brand }}</a>
+      <span class="footer-note">Non-profit association &middot; Münsterplatz&nbsp;17, 4051 Basel</span>
+    </div>
+    <div class="footer-links">
+      <a href="/en/">Home</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="/imprint/">Imprint</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="/agb/">Terms (DE)</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="mailto:team@jonashertner.com">team@jonashertner.com</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cite-peek" id="cite-peek" role="tooltip" aria-hidden="true">
+  <div class="cite-peek-author" id="cite-peek-author"></div>
+  <div class="cite-peek-work" id="cite-peek-work"></div>
+  <div class="cite-peek-meta" id="cite-peek-meta"></div>
+</div>
+
+<script src="/assets/society-approach.js?v={{ siteAssets.societyApproachJs }}" defer></script>
 </body>
 </html>

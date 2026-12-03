@@ -1,0 +1,766 @@
+@font-face {
+  font-family: "Bradford";
+  src: url("/fonts/BradfordLLWeb-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bradford";
+  src: url("/fonts/BradfordLLWeb-BookItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bradford Mono";
+  src: url("/fonts/BradfordMonoLLWeb-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken";
+  src: url("/assets/fonts/hanken-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Hanken";
+  src: url("/assets/fonts/hanken-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #050811;
+  --ink-bright: #f4f0e7;
+  --ink-italic: #f8f1e2;
+  --ink: #aeb9cc;
+  --ink-muted: #78859c;
+  --ink-quiet: #5d6a82;
+  --gold: #e5be7e;
+  --hairline: rgba(244, 240, 231, 0.11);
+  --card: rgba(9, 14, 28, 0.86);
+  --card-edge: rgba(244, 240, 231, 0.11);
+  --select: rgba(229, 190, 126, 0.20);
+
+  --font-serif: "Bradford", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "Bradford Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Hanken", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+
+  --gutter: clamp(24px, 6vw, 108px);
+  --pad-y: clamp(22px, 4.2vh, 46px);
+
+  --fs-display: clamp(54px, min(6.2vw, 10.6vh), 104px);
+  --fs-statement: clamp(16.5px, min(1.24vw, 2.2vh), 19.5px);
+  --fs-row-title: clamp(18.5px, min(1.4vw, 2.35vh), 22px);
+  --fs-row-desc: clamp(12.5px, min(0.92vw, 1.65vh), 14px);
+  --fs-micro: clamp(11px, 0.78vw, 12.25px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+body.society-home {
+  min-height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: relative;
+}
+
+::selection {
+  background: var(--select);
+  color: var(--ink-bright);
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink-bright);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: top 0.2s var(--ease-out);
+}
+.skip:focus {
+  top: 16px;
+}
+
+.legacy-anchor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Full-bleed living butterfly & Earth stage */
+.world-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.world-stage.is-globe-hover {
+  cursor: grab;
+}
+
+.world-stage.is-dragging {
+  cursor: grabbing;
+}
+
+#world-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Archival film/paper micro-grain (eliminates 8-bit dark gradient banding) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.034;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Foreground shell: lets pointer interact freely with the globe everywhere outside controls */
+.shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--pad-y) var(--gutter);
+  pointer-events: none;
+}
+
+/* Top periphery: calm Swiss masthead, zero dividers */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.wordmark {
+  pointer-events: auto;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.3vw, 20.5px);
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  color: var(--ink-bright);
+  text-decoration: none;
+  opacity: 0.94;
+  transition: opacity 0.28s var(--ease-out);
+  text-shadow: 0 2px 18px rgba(5, 8, 17, 0.72);
+}
+.wordmark:hover {
+  opacity: 1;
+}
+
+.brand-place {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-quiet);
+  text-shadow: 0 2px 14px rgba(5, 8, 17, 0.72);
+}
+
+.lang-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.lang-link {
+  color: var(--ink-quiet);
+  text-decoration: none;
+  padding: 6px 2px;
+  margin: -6px 0;
+  position: relative;
+  transition: color 0.25s var(--ease-out);
+}
+.lang-link:hover {
+  color: var(--ink-bright);
+}
+.lang-link[aria-current="page"] {
+  color: var(--ink-bright);
+}
+.lang-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 1px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.85;
+}
+
+.lang-sep {
+  color: var(--ink-quiet);
+  opacity: 0.35;
+  user-select: none;
+}
+
+/* Main Swiss editorial column */
+.editorial {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.editorial-inner {
+  width: min(44vw, 496px);
+  max-width: 100%;
+  transform: translateY(-0.8vh);
+  text-shadow: 0 2px 28px rgba(5, 8, 17, 0.72);
+}
+
+/* Monumental Bradford Roman + Bradford Book Italic display composition */
+.headline {
+  margin: 0 0 clamp(22px, 3vh, 34px);
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.046em;
+  color: var(--ink-bright);
+  font-feature-settings: "kern" 1, "liga" 1, "swsh" 0;
+}
+
+.hl-line {
+  display: block;
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.026em;
+  color: var(--ink-italic);
+  padding-right: 0.04em;
+}
+
+/* Single timeless human thesis */
+.statement {
+  margin: 0;
+  font-size: var(--fs-statement);
+  font-weight: 420;
+  line-height: 1.56;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  max-width: 36ch;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+/* Swiss hairline editorial index (01 / 02 / 03) */
+.index-list {
+  margin-top: clamp(34px, 5vh, 56px);
+  max-width: 448px;
+  border-top: 1px solid var(--hairline);
+}
+
+.index-row {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: baseline;
+  column-gap: 14px;
+  padding: clamp(13px, 1.75vh, 17px) 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+  transition: opacity 0.34s var(--ease-out);
+}
+
+.index-list:has(.index-row:hover) .index-row:not(:hover),
+.index-list:has(.index-row:focus-visible) .index-row:not(:focus-visible) {
+  opacity: 0.48;
+}
+
+.index-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(244, 240, 231, 0.55) 100%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.48s var(--ease-out);
+}
+
+.index-row:hover::after,
+.index-row:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.row-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-quiet);
+  transition: color 0.3s var(--ease-out);
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-row-title);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  color: var(--ink-bright);
+  transition: color 0.3s var(--ease-out);
+}
+
+.row-desc {
+  font-size: var(--fs-row-desc);
+  font-weight: 420;
+  line-height: 1.38;
+  color: var(--ink-muted);
+  transition: color 0.3s var(--ease-out);
+}
+
+.row-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out);
+}
+
+.row-arrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--gold);
+  opacity: 0.65;
+  transition: transform 0.36s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.index-row:hover .row-num,
+.index-row:focus-visible .row-num {
+  color: var(--gold);
+}
+
+.index-row:hover .row-title,
+.index-row:focus-visible .row-title {
+  color: #ffffff;
+}
+
+.index-row:hover .row-desc,
+.index-row:focus-visible .row-desc {
+  color: var(--ink);
+}
+
+.index-row:hover .row-meta,
+.index-row:focus-visible .row-meta {
+  color: var(--ink-bright);
+}
+
+.index-row:hover .row-arrow,
+.index-row:focus-visible .row-arrow {
+  opacity: 1;
+  transform: translate(2.5px, -1.5px);
+}
+
+.index-row[data-row="approach"]:hover .row-arrow,
+.index-row[data-row="approach"]:focus-visible .row-arrow {
+  transform: translateX(3px);
+}
+
+/* Bottom periphery: colophon + live Bradford Mono astronomical instrument */
+.bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: var(--fs-micro);
+  font-weight: 450;
+  letter-spacing: 0.015em;
+  color: var(--ink-quiet);
+}
+
+.colophon {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  text-shadow: 0 2px 16px rgba(5, 8, 17, 0.72);
+}
+
+.colophon a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 0;
+  margin: -6px 0;
+  transition: color 0.25s var(--ease-out);
+}
+.colophon a:hover,
+.colophon a:focus-visible {
+  color: var(--ink-bright);
+}
+
+.colophon .sep {
+  opacity: 0.38;
+  user-select: none;
+}
+
+.instrument {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-shadow: 0 2px 16px rgba(5, 8, 17, 0.72);
+}
+
+.telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.telemetry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(229, 190, 126, 0.65);
+  animation: pulseDot 3.6s ease-in-out infinite;
+}
+
+.telemetry.is-paused .telemetry-dot {
+  background: var(--ink-quiet);
+  box-shadow: none;
+  opacity: 0.45;
+  animation: none;
+}
+
+.telemetry-coords {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-quiet);
+}
+
+.telemetry-place {
+  color: var(--ink);
+  min-width: 52px;
+}
+
+.inst-rule {
+  width: 1px;
+  height: 11px;
+  background: rgba(244, 240, 231, 0.14);
+}
+
+.motion-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  margin: -6px 0;
+  font: inherit;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease-out);
+}
+.motion-toggle:hover,
+.motion-toggle:focus-visible {
+  color: var(--ink-bright);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.42; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Frosted editorial preview card (inspired by jhertner.com) */
+.peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: min(300px, calc(100vw - 32px));
+  padding: 13px 15px 14px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    0 20px 48px rgba(2, 4, 12, 0.62),
+    0 2px 8px rgba(2, 4, 12, 0.4),
+    inset 0 1px 0 rgba(244, 240, 231, 0.06);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.985);
+  transition:
+    opacity 0.24s var(--ease-out),
+    transform 0.28s var(--ease-out);
+}
+
+.peek.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.peek-host {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 5px;
+  opacity: 0.92;
+}
+
+.peek-text {
+  font-size: 12.8px;
+  font-weight: 420;
+  line-height: 1.5;
+  color: rgba(244, 240, 231, 0.88);
+}
+
+/* Subtle rapid typographic dissolve entrance */
+body.anim .word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(4px);
+  animation: wordIn 0.62s var(--ease-out) var(--d, 0s) forwards, failsafe 0s 2.4s forwards;
+}
+
+body.anim [data-reveal-block] {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: blockIn 0.68s var(--ease-out) var(--bd, 0.42s) forwards, failsafe 0s 2.4s forwards;
+}
+
+@keyframes wordIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes blockIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes failsafe {
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Responsive tablet & mobile layout */
+@media (max-width: 960px) {
+  body.society-home {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .shell {
+    height: auto;
+    min-height: 100svh;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+    padding: 20px 22px 22px;
+  }
+
+  .editorial {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: clamp(16px, 2.8vh, 28px);
+  }
+
+  .editorial-inner {
+    width: 100%;
+    max-width: 520px;
+    transform: none;
+  }
+
+  .headline {
+    font-size: clamp(44px, 11.8vw, 64px);
+    margin-bottom: 14px;
+  }
+
+  .statement {
+    font-size: clamp(15.5px, 4vw, 18px);
+  }
+
+  .index-list {
+    margin-top: 22px;
+    max-width: 100%;
+  }
+
+  .index-row {
+    padding: 12px 0;
+  }
+
+  .editorial::after {
+    content: "";
+    display: block;
+    height: clamp(290px, 42vh, 400px);
+    width: 1px;
+    flex-shrink: 0;
+  }
+
+  .bottombar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .telemetry-coords {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 18px 18px 20px;
+  }
+
+  .row-domain {
+    display: none;
+  }
+
+  .peek {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.anim .word,
+  body.anim [data-reveal-block] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .telemetry-dot {
+    animation: none !important;
+  }
+  .index-row,
+  .index-row::after,
+  .row-arrow,
+  .peek {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .world-stage,
+  .grain,
+  .lang-switch,
+  .instrument,
+  .peek {
+    display: none !important;
+  }
+  html, body.society-home {
+    background: #fff;
+    color: #111;
+    height: auto;
+    overflow: visible;
+  }
+  .shell {
+    height: auto;
+    display: block;
+    padding: 1.5cm;
+  }
+  .headline,
+  .headline em,
+  .statement,
+  .row-title,
+  .wordmark,
+  .colophon a {
+    color: #111;
+    text-shadow: none;
+  }
+  .index-list,
+  .index-row {
+    border-color: #ccc;
+  }
+}
