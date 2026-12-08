@@ -1057,3 +1057,6 @@ button:focus-visible {
     color: #111;
   }
 }
+
+.ico-arrow { display: inline-block; vertical-align: -0.12em; flex-shrink: 0; }
+.back-home, .flagship-domain, .src-link { display: inline-flex; align-items: center; gap: 0.32em; }

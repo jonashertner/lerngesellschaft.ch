@@ -132,3 +132,4 @@
 .detail-page:not(.source-home):not(.concept-page) #team{padding-top:2.5rem}
 
 .detail-page .hero .eyebrow,.detail-page .hero h1,.detail-page .hero .lead,.detail-page .hero-cta{animation:none}
+.ico-arrow{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;flex-shrink:0}

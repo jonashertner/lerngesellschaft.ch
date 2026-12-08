@@ -31,7 +31,7 @@
 
       <nav class="index-list" aria-label="{{ s.home.projectsLabel }}" data-reveal-block>
         {% for project in s.home.projects %}
-        <a class="index-row" href="{{ project.url }}"{% if project.external %} target="_blank" rel="noopener"{% endif %} data-row="{{ project.key }}" data-host="{{ project.host }}" data-peek="{{ project.peek | escape }}">
+        <a class="index-row" href="{{ project.url }}"{% if project.external %} target="_blank" rel="noopener" data-external="true"{% endif %} data-row="{{ project.key }}" data-host="{{ project.host }}" data-peek="{{ project.peek | escape }}">
           <span class="row-num" aria-hidden="true">{{ project.num }}</span>
           <span class="row-main">
             <span class="row-title">{{ project.title }}</span>
@@ -39,7 +39,7 @@
           </span>
           <span class="row-meta">
             <span class="row-domain">{{ project.name }}</span>
-            <span class="row-arrow" aria-hidden="true">{% if project.external %}&#8599;{% else %}&#8594;{% endif %}</span>
+            <span class="row-arrow" aria-hidden="true">{% if project.external %}<svg class="ico-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3H9V8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>{% else %}<svg class="ico-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M6.75 2.75L10 6L6.75 9.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</span>
           </span>
         </a>
         {% endfor %}
@@ -54,6 +54,8 @@
       <span class="colophon-org">{{ s.home.org }}</span>
       <span class="sep" aria-hidden="true">&middot;</span>
       <a href="{{ s.home.imprintUrl }}">{{ s.home.imprintLabel }}</a>
+      <span class="sep colophon-terms" aria-hidden="true">&middot;</span>
+      <a class="colophon-terms" href="{{ s.home.termsUrl }}">{{ s.home.termsLabel }}</a>
       <span class="sep" aria-hidden="true">&middot;</span>
       <a href="mailto:{{ s.home.contactEmail }}">{{ s.home.contactEmail }}</a>
     </div>

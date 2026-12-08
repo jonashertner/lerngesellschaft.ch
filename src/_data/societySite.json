@@ -34,10 +34,10 @@
     ],
     "home": {
       "title": "Lerngesellschaft",
-      "description": "Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.",
+      "description": "Gemeinnütziger Verein mit Sitz in Basel: Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
       "heroEyebrow": "Gemeinnütziger Verein",
       "heroTitle": "<span class=\"hl-line\">Eine Welt, </span><span class=\"hl-line\">die lernt.</span>",
-      "heroSubtitle": "Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
+      "heroSubtitle": "Maschinen liefern Antworten. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
       "projectsLabel": "Projekte und Ansatz",
       "projects": [
         {
@@ -53,6 +53,17 @@
         },
         {
           "num": "02",
+          "key": "workshop",
+          "title": "Schreiben & Denken",
+          "name": "Workshop",
+          "summary": "Schulworkshop mit und ohne KI",
+          "url": "/ansatz/#wege",
+          "external": false,
+          "host": "Schreiben und Denken mit und ohne KI",
+          "peek": "Workshop für Schulen: ohne KI eine eigene Frage und einen ersten Text entwickeln, KI-Feedback kritisch prüfen und begründete Entscheidungen treffen."
+        },
+        {
+          "num": "03",
           "key": "citizenlab",
           "title": "CitizenLab",
           "name": "citizenlab.ch",
@@ -60,10 +71,10 @@
           "url": "https://citizenlab.ch/?lang=de",
           "external": true,
           "host": "citizenlab.ch",
-          "peek": "Schweizer Demokratielabor für eigenständige Urteilsbildung, Dialog und politische Teilhabe."
+          "peek": "Schweizer Demokratielabor für eigenständige Urteilsbildung, offenen Dialog und demokratische Teilhabe."
         },
         {
-          "num": "03",
+          "num": "04",
           "key": "approach",
           "title": "Unser Ansatz",
           "name": "/ansatz",
@@ -71,7 +82,7 @@
           "url": "/ansatz/",
           "external": false,
           "host": "lerngesellschaft.ch/ansatz",
-          "peek": "Wie Selbstwirksamkeit, passende Herausforderungen und verlässliche Begleitung nachhaltiges Lernen tragen."
+          "peek": "Wie Selbstwirksamkeit, wünschenswerte Schwierigkeiten, menschliche Begleitung und der bewusste Umgang mit KI nachhaltiges Lernen tragen."
         }
       ],
       "org": "Gemeinnütziger Verein",
@@ -80,7 +91,9 @@
       "contactLabel": "Kontakt",
       "contactEmail": "info@lerngesellschaft.ch",
       "pause": "Pausieren",
-      "play": "Starten"
+      "play": "Starten",
+      "termsLabel": "AGB",
+      "termsUrl": "/agb/"
     },
     "footer": {
       "navLabel": "Navigation im Seitenfuss",
@@ -154,10 +167,10 @@
     ],
     "home": {
       "title": "Learning Society",
-      "description": "Non-profit association based in Basel. We strengthen curiosity, genuine understanding and independent thinking at every age. Projects: lernbus.ch and citizenlab.ch.",
+      "description": "Non-profit association based in Basel: Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age.",
       "heroEyebrow": "Non-profit association",
       "heroTitle": "<span class=\"hl-line\">A world </span><span class=\"hl-line\">that learns.</span>",
-      "heroSubtitle": "We strengthen curiosity, genuine understanding and independent thinking at every age.",
+      "heroSubtitle": "Machines supply answers. We strengthen curiosity, genuine understanding and independent thinking at every age.",
       "projectsLabel": "Projects and approach",
       "projects": [
         {
@@ -173,6 +186,17 @@
         },
         {
           "num": "02",
+          "key": "workshop",
+          "title": "Writing & Thinking",
+          "name": "Workshop",
+          "summary": "School workshop with and without AI",
+          "url": "/en/approach/#wege",
+          "external": false,
+          "host": "Writing and Thinking with and without AI",
+          "peek": "Workshop for schools: sharpen a question and draft without AI, test AI feedback critically and decide consciously what you can stand behind."
+        },
+        {
+          "num": "03",
           "key": "citizenlab",
           "title": "CitizenLab",
           "name": "citizenlab.ch",
@@ -183,7 +207,7 @@
           "peek": "Swiss Democracy Lab advancing independent judgement, public dialogue and civic participation."
         },
         {
-          "num": "03",
+          "num": "04",
           "key": "approach",
           "title": "Our Approach",
           "name": "/en/approach",
@@ -191,7 +215,7 @@
           "url": "/en/approach/",
           "external": false,
           "host": "lerngesellschaft.ch/en/approach",
-          "peek": "How self-efficacy, well-matched challenge and reliable human guidance sustain deep learning."
+          "peek": "How self-efficacy, desirable difficulties, reliable human guidance and deliberate AI use sustain lasting learning."
         }
       ],
       "org": "Non-profit association",
@@ -200,7 +224,9 @@
       "contactLabel": "Contact",
       "contactEmail": "info@lerngesellschaft.ch",
       "pause": "Pause",
-      "play": "Play"
+      "play": "Play",
+      "termsLabel": "Terms (DE)",
+      "termsUrl": "/agb/"
     },
     "footer": {
       "navLabel": "Footer navigation",

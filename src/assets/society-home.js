@@ -18,7 +18,7 @@
       return;
     }
     let wordIndex = 0;
-    const step = 0.032;
+    const step = 0.016;
 
     function wrapTextNodes(el) {
       const nodes = Array.from(el.childNodes);
@@ -52,7 +52,7 @@
       wrapTextNodes(el);
       el.querySelectorAll('.word').forEach((w) => w.setAttribute('aria-hidden', 'true'));
     });
-    const blockBase = Math.min(0.56, wordIndex * step + 0.04);
+    const blockBase = Math.min(0.24, wordIndex * step + 0.03);
     document.querySelectorAll('[data-reveal-block]').forEach((el, idx) => {
       el.style.setProperty('--bd', `${(blockBase + idx * 0.08).toFixed(3)}s`);
     });

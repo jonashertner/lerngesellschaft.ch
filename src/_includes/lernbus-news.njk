@@ -5,7 +5,7 @@
       <h2 class="big" id="news-heading">{% if locale == "en" %}News / Dates{% else %}Aktuelles&nbsp;/ Termine{% endif %}</h2>
       <h3>{% if locale == "en" %}Get to know Lernbus, without obligation.{% else %}Den Lernbus unverbindlich kennenlernen.{% endif %}</h3>
       <p>{% if locale == "en" %}Drop by, get to know us and ask your questions. These are the next dates:{% else %}Kommen Sie vorbei, lernen Sie uns kennen und stellen Sie Ihre Fragen. Das sind die nächsten Termine:{% endif %}</p>
-      <a class="morelink" data-events-download href="{{ '/lernbus/en/open-doors-2026.ics' if locale == 'en' else '/lernbus/offene-tueren-2026.ics' }}" download>{% if locale == "en" %}Save dates to your calendar{% else %}Termine im Kalender speichern{% endif %} <span aria-hidden="true">↓</span></a>
+      <a class="morelink" data-events-download href="{{ '/lernbus/en/open-doors-2026.ics' if locale == 'en' else '/lernbus/offene-tueren-2026.ics' }}" download>{% if locale == "en" %}Save dates to your calendar{% else %}Termine im Kalender speichern{% endif %} <svg class="ico-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2V10M2.75 6.75L6 10L9.25 6.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <img class="news-maedchen" src="/lernbus/img/lernbus-maedchen.webp" srcset="/lernbus/img/lernbus-maedchen-small.webp 164w, /lernbus/img/lernbus-maedchen.webp 327w" sizes="(max-width: 48rem) 200px, 300px" width="327" height="214" alt="" aria-hidden="true" loading="lazy" decoding="async">
     </div>
     <div class="news-dates">

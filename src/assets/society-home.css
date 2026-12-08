@@ -369,7 +369,7 @@ body.society-home {
 
 /* Swiss hairline editorial index (01 / 02 / 03) */
 .index-list {
-  margin-top: clamp(30px, 4.6vh, 54px);
+  margin-top: clamp(22px, 3.6vh, 42px);
   max-width: 448px;
   border-top: 1px solid var(--hairline);
   transition: border-color 0.42s ease;
@@ -382,7 +382,7 @@ body.society-home {
   grid-template-columns: 26px 1fr auto;
   align-items: baseline;
   column-gap: 14px;
-  padding: clamp(12px, 1.65vh, 17px) 0;
+  padding: clamp(10px, 1.35vh, 15px) 0;
   text-decoration: none;
   border-bottom: 1px solid var(--hairline);
   transition: opacity 0.34s var(--ease-out), border-color 0.42s ease;
@@ -485,15 +485,25 @@ body.society-home {
   color: var(--ink-bright);
 }
 
+.row-arrow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ico-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
 .index-row:hover .row-arrow,
 .index-row:focus-visible .row-arrow {
   opacity: 1;
-  transform: translate(2.5px, -1.5px);
+  transform: translateX(3px);
 }
 
-.index-row[data-row="approach"]:hover .row-arrow,
-.index-row[data-row="approach"]:focus-visible .row-arrow {
-  transform: translateX(3px);
+.index-row[data-external="true"]:hover .row-arrow,
+.index-row[data-external="true"]:focus-visible .row-arrow {
+  transform: translate(2px, -1.5px);
 }
 
 /* Bottom periphery: colophon + live Bradford Mono astronomical instrument */
@@ -634,19 +644,18 @@ button:focus-visible {
   color: var(--card-text);
 }
 
-/* Rapid typographic dissolve entrance */
+/* Crisp typographic entrance (no blur delay) */
 body.anim .word {
   display: inline-block;
   opacity: 0;
-  filter: blur(7px);
-  transform: translateY(4px);
-  animation: wordIn 0.62s var(--ease-out) var(--d, 0s) forwards, failsafe 0s 2.4s forwards;
+  transform: translateY(3px);
+  animation: wordIn 0.36s var(--ease-out) var(--d, 0s) forwards, failsafe 0s 1.6s forwards;
 }
 
 body.anim [data-reveal-block] {
   opacity: 0;
-  transform: translateY(8px);
-  animation: blockIn 0.68s var(--ease-out) var(--bd, 0.42s) forwards, failsafe 0s 2.4s forwards;
+  transform: translateY(5px);
+  animation: blockIn 0.42s var(--ease-out) var(--bd, 0.22s) forwards, failsafe 0s 1.6s forwards;
 }
 
 @keyframes wordIn {
@@ -782,13 +791,13 @@ body.anim [data-reveal-block] {
   }
 
   .index-list {
-    margin-top: clamp(12px, 2.1dvh, 28px);
+    margin-top: clamp(10px, 1.6dvh, 22px);
     max-width: 100%;
   }
 
   .index-row {
-    padding: clamp(8px, 1.15dvh, 13px) 0;
-    min-height: 40px;
+    padding: clamp(6px, 0.9dvh, 10px) 0;
+    min-height: 38px;
   }
 
   .row-title {
@@ -892,7 +901,11 @@ body.anim [data-reveal-block] {
 
 /* Phones (<= 540px) */
 @media (max-width: 540px) {
-  .row-domain {
+  .row-domain,
+  .row-arrow {
+    display: none;
+  }
+  .colophon-terms {
     display: none;
   }
 }
