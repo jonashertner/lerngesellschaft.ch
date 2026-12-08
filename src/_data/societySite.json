@@ -99,27 +99,39 @@
       "navLabel": "Navigation im Seitenfuss",
       "line": "Neugier stärken.<br>Verstehen ermöglichen.",
       "status": "Gemeinnütziger Verein",
-      "exploreTitle": "Projekte",
-      "legalTitle": "Verein & Recht",
+      "exploreTitle": "Programme",
+      "legalTitle": "Verein",
       "addressTitle": "Sitz",
       "country": "Schweiz",
       "explore": [
         {
-          "label": "lernbus.ch",
+          "label": "Lernbus",
           "url": "/lernbus/"
         },
         {
-          "label": "citizenlab.ch",
+          "label": "Schreiben & Denken",
+          "url": "/ansatz/#wege"
+        },
+        {
+          "label": "CitizenLab",
           "url": "https://citizenlab.ch/?lang=de"
         }
       ],
       "legal": [
         {
+          "label": "Startseite",
+          "url": "/"
+        },
+        {
+          "label": "Unser Ansatz",
+          "url": "/ansatz/"
+        },
+        {
           "label": "Impressum & Datenschutz",
           "url": "/impressum/"
         },
         {
-          "label": "Allgemeine Geschäftsbedingungen",
+          "label": "AGB",
           "url": "/agb/"
         }
       ],
@@ -232,27 +244,39 @@
       "navLabel": "Footer navigation",
       "line": "Strengthening curiosity.<br>Enabling understanding.",
       "status": "Non-profit association",
-      "exploreTitle": "Projects",
-      "legalTitle": "Association & legal",
+      "exploreTitle": "Programmes",
+      "legalTitle": "Association",
       "addressTitle": "Registered seat",
       "country": "Switzerland",
       "explore": [
         {
-          "label": "lernbus.ch",
+          "label": "Lernbus",
           "url": "/lernbus/en/"
         },
         {
-          "label": "citizenlab.ch",
+          "label": "Writing & Thinking",
+          "url": "/en/approach/#wege"
+        },
+        {
+          "label": "CitizenLab",
           "url": "https://citizenlab.ch/"
         }
       ],
       "legal": [
         {
+          "label": "Home",
+          "url": "/en/"
+        },
+        {
+          "label": "Our approach",
+          "url": "/en/approach/"
+        },
+        {
           "label": "Imprint & privacy",
           "url": "/imprint/"
         },
         {
-          "label": "General terms (German)",
+          "label": "Terms (DE)",
           "url": "/agb/"
         }
       ],

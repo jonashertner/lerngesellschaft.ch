@@ -36,7 +36,9 @@
 {"@context":"https://schema.org","@type":"NGO","name":"{% if s.lang == 'en' %}Learning Society / Lerngesellschaft{% else %}Lerngesellschaft / Learning Society{% endif %}","url":"https://lerngesellschaft.ch{{ canonicalPath }}","description":{{ pageDescription | dump | safe }},"email":"info@lerngesellschaft.ch","address":{"@type":"PostalAddress","streetAddress":"Münsterplatz 17","postalCode":"4051","addressLocality":"Basel","addressCountry":"CH"}}
 </script>
 {% elif isApproach %}<link rel="stylesheet" href="/assets/society-approach.css?v={{ siteAssets.societyApproach }}" />
+<link rel="stylesheet" href="/assets/society-wonder-footer.css?v={{ siteAssets.societyWonderFooterCss }}" />
 {% else %}<link rel="stylesheet" href="/assets/society-site.css?v={{ siteAssets.societySite }}" />
+<link rel="stylesheet" href="/assets/society-wonder-footer.css?v={{ siteAssets.societyWonderFooterCss }}" />
 {% endif %}<link rel="canonical" href="https://lerngesellschaft.ch{{ canonicalPath }}" />
 {% if deUrl and enUrl %}<link rel="alternate" hreflang="de" href="https://lerngesellschaft.ch{{ deUrl }}" />
 <link rel="alternate" hreflang="en" href="https://lerngesellschaft.ch{{ enUrl }}" />

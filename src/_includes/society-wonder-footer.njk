@@ -1,0 +1,69 @@
+<footer class="wonder-footer" data-wonder-footer>
+  <span class="legacy-anchor" id="investieren" aria-hidden="true"></span>
+  <canvas class="wf-stars" aria-hidden="true"></canvas>
+
+  <div class="wf-content">
+    <div class="wf-top">
+      <div class="wf-brand-col">
+        <a class="wf-brand" href="{{ s.root }}">
+          <svg class="wf-brand-star" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.2L9.45 6.55L14.8 8L9.45 9.45L8 14.8L6.55 9.45L1.2 8L6.55 6.55L8 1.2Z" fill="currentColor"/>
+          </svg>
+          <span>{{ s.brand }}</span>
+        </a>
+        <p class="wf-tagline">{{ s.footer.line | safe }}</p>
+        <address class="wf-address">
+          <span>Münsterplatz&nbsp;17, 4051&nbsp;Basel</span>
+          <a href="mailto:info@lerngesellschaft.ch">info@lerngesellschaft.ch</a>
+        </address>
+      </div>
+
+      <div class="wf-columns">
+        <nav class="wf-col" aria-label="{{ s.footer.exploreTitle }}">
+          <h2 class="wf-col-title">{{ s.footer.exploreTitle }}</h2>
+          <ul>
+            {% for item in s.footer.explore %}
+            <li><a href="{{ item.url }}"{% if canonicalPath == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+        <nav class="wf-col" aria-label="{{ s.footer.legalTitle }}">
+          <h2 class="wf-col-title">{{ s.footer.legalTitle }}</h2>
+          <ul>
+            {% for item in s.footer.legal %}
+            <li><a href="{{ item.url }}"{% if canonicalPath == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wf-bar">
+      <p class="wf-meta"><span>{{ s.footer.copyright }}</span><span class="wf-dot" aria-hidden="true">&middot;</span><span>{{ s.footer.status }}</span></p>
+      <div class="wf-bar-right">
+        {% if not hideLanguageSwitch %}
+        <div class="wf-langs" role="navigation" aria-label="{{ s.langLabel }}">
+          <a href="{{ deUrl or '/' }}" lang="de" aria-label="{{ s.deLabel }}"{% if s.lang == 'de' %} aria-current="page"{% endif %}>Deutsch</a>
+          <span class="wf-slash" aria-hidden="true">/</span>
+          <a href="{{ enUrl or '/en/' }}" lang="en" aria-label="{{ s.enLabel }}"{% if s.lang == 'en' %} aria-current="page"{% endif %}>English</a>
+        </div>
+        <span class="wf-dot" aria-hidden="true">&middot;</span>
+        {% endif %}
+        <a class="wf-top-link" href="#top"><span>{{ s.footer.top }}</span><svg class="ico-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.75 5.25L6 2L9.25 5.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-stage" aria-hidden="true">
+    <div class="wf-art-frame">
+      <picture class="wf-art-picture">
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="/assets/media/society-wonder-night.avif?v={{ siteAssets.societyWonderNightAvif }}" />
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/media/society-wonder-night.webp?v={{ siteAssets.societyWonderNightWebp }}" />
+        <source type="image/avif" srcset="/assets/media/society-wonder-day.avif?v={{ siteAssets.societyWonderDayAvif }}" />
+        <img class="wf-art-img" src="/assets/media/society-wonder-day.webp?v={{ siteAssets.societyWonderDayWebp }}" alt="" width="1268" height="704" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  </div>
+</footer>
+<script src="/assets/society-wonder-footer.js?v={{ siteAssets.societyWonderFooterJs }}" defer></script>

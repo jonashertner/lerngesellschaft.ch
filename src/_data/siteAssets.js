@@ -20,7 +20,13 @@ export default () => Object.fromEntries(
     ['societyAsciiRenderer', 'society-ascii-renderer.js'],
     ['societyAsciiWorld', 'society-ascii-world.js'],
     ['societySocialCard', 'media/society-social-card.png'],
-    ['societySocialCardEn', 'media/society-social-card-en.png']
+    ['societySocialCardEn', 'media/society-social-card-en.png'],
+    ['societyWonderFooterCss', 'society-wonder-footer.css'],
+    ['societyWonderFooterJs', 'society-wonder-footer.js'],
+    ['societyWonderDayAvif', 'media/society-wonder-day.avif'],
+    ['societyWonderDayWebp', 'media/society-wonder-day.webp'],
+    ['societyWonderNightAvif', 'media/society-wonder-night.avif'],
+    ['societyWonderNightWebp', 'media/society-wonder-night.webp']
   ].map(([key, filename]) => [
     key,
     createHash('sha256')
