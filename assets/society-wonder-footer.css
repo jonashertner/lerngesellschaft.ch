@@ -1,0 +1,416 @@
+/* Bespoke editorial wonder footer for Lerngesellschaft interior pages. */
+
+.wonder-footer {
+  --wf-bg: var(--paper, #f4f1ea);
+  --wf-ink: #161d2f;
+  --wf-body: #303a4f;
+  --wf-muted: #4b556b;
+  --wf-quiet: #566075;
+  --wf-gold: #8a5e1d;
+  --wf-rule: rgba(22, 29, 47, 0.13);
+  --wf-serif: "Bradford", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --wf-sans: "Hanken", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --wf-gutter: var(--gutter, clamp(20px, 5.8vw, 108px));
+  --wf-max: 1240px;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--wf-bg);
+  color: var(--wf-ink);
+  font-family: var(--wf-sans);
+  border-top: 1px solid var(--wf-rule);
+}
+
+@media (prefers-color-scheme: dark) {
+  .wonder-footer {
+    --wf-bg: var(--paper, #0a0f1d);
+    --wf-ink: #f4f0e7;
+    --wf-body: #c4cde0;
+    --wf-muted: #98a6c0;
+    --wf-quiet: #8796b2;
+    --wf-gold: #e5be7e;
+    --wf-rule: rgba(244, 240, 231, 0.13);
+  }
+}
+
+.wonder-footer .legacy-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.wonder-footer :focus-visible {
+  outline: 2px solid var(--wf-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Subtle atmospheric starlight canvas spanning the open sky */
+.wf-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  display: block;
+}
+
+/* Upper editorial layer sitting cleanly in open sky */
+.wf-content {
+  position: relative;
+  z-index: 3;
+  max-width: var(--wf-max);
+  margin: 0 auto;
+  padding:
+    clamp(40px, 4.2vw, 62px)
+    max(var(--wf-gutter), env(safe-area-inset-right))
+    0
+    max(var(--wf-gutter), env(safe-area-inset-left));
+}
+
+.wf-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px 48px;
+}
+
+.wf-brand-col {
+  max-width: 300px;
+}
+
+.wf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--wf-serif);
+  font-size: clamp(20px, 1.7vw, 23px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--wf-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wf-brand:hover {
+  color: var(--wf-gold);
+}
+
+.wf-brand-star {
+  color: var(--wf-gold);
+  flex-shrink: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wf-brand:hover .wf-brand-star {
+  transform: rotate(45deg) scale(1.08);
+}
+
+.wf-tagline {
+  margin: 11px 0 0;
+  font-family: var(--wf-sans);
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--wf-body);
+  text-wrap: pretty;
+}
+
+.wf-address {
+  margin: 14px 0 0;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wf-quiet);
+}
+
+.wf-address a {
+  width: fit-content;
+  color: var(--wf-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.wf-address a:hover {
+  color: var(--wf-ink);
+  border-bottom-color: var(--wf-gold);
+}
+
+/* Right-aligned dual navigation columns leaving the central sky open */
+.wf-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(128px, auto));
+  gap: 24px clamp(36px, 4.4vw, 68px);
+}
+
+.wf-col-title {
+  margin: 0 0 12px;
+  font-family: var(--wf-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--wf-ink);
+}
+
+.wf-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wf-col a {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--wf-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.wf-col a:hover {
+  color: var(--wf-ink);
+  border-bottom-color: var(--wf-gold);
+}
+
+.wf-col a[aria-current="page"] {
+  color: var(--wf-ink);
+  border-bottom-color: var(--wf-rule);
+}
+
+/* Hairline colophon bar parting cleanly around the rising celestial arcs */
+.wf-bar {
+  position: relative;
+  margin-top: clamp(22px, 2.4vw, 32px);
+  padding: 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--wf-quiet);
+}
+
+.wf-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--wf-rule) 0%,
+    var(--wf-rule) 34%,
+    transparent 45%,
+    transparent 55%,
+    var(--wf-rule) 66%,
+    var(--wf-rule) 100%
+  );
+  pointer-events: none;
+}
+
+.wf-meta {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wf-bar-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.wf-dot,
+.wf-slash {
+  opacity: 0.45;
+  user-select: none;
+}
+
+.wf-langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wf-langs a,
+.wf-top-link {
+  color: var(--wf-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wf-langs a:hover,
+.wf-top-link:hover {
+  color: var(--wf-ink);
+}
+
+.wf-langs a[aria-current="page"] {
+  color: var(--wf-ink);
+  font-weight: 500;
+}
+
+.wf-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wf-top-link .ico-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.wf-top-link:hover .ico-arrow {
+  transform: translateY(-2px);
+}
+
+/* Full-bleed panoramic artwork stage */
+.wf-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: clamp(-142px, -11vw, -84px);
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+}
+
+.wf-art-frame {
+  width: 100%;
+  max-width: 1620px;
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.wf-art-picture {
+  display: block;
+  width: 100%;
+}
+
+.wf-art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wf-stage {
+    mix-blend-mode: normal;
+  }
+
+  .wf-art-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+  }
+}
+
+/* Gentle side fade only on very wide monitors above 1620px */
+@media (min-width: 1621px) {
+  .wf-art-frame {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+}
+
+/* Tablet layout: reduce overlap so columns never crowd side trees or arcs */
+@media (max-width: 960px) {
+  .wf-stage {
+    margin-top: -28px;
+  }
+
+  .wf-bar::before {
+    background: var(--wf-rule);
+  }
+}
+
+/* Mobile layout: stacked editorial links, generous centerpiece framing */
+@media (max-width: 680px) {
+  .wf-content {
+    padding-top: 44px;
+  }
+
+  .wf-top {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .wf-brand-col {
+    max-width: 100%;
+  }
+
+  .wf-columns {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  .wf-col a {
+    padding: 3px 0;
+  }
+
+  .wf-bar {
+    margin-top: 26px;
+    padding-top: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .wf-bar::before {
+    background: var(--wf-rule);
+  }
+
+  .wf-langs a,
+  .wf-top-link {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wf-stage {
+    margin-top: 8px;
+  }
+
+  .wf-art-img {
+    min-height: 270px;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-stars {
+    display: none;
+  }
+
+  .wf-brand-star,
+  .wf-top-link .ico-arrow {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .wonder-footer {
+    display: none !important;
+  }
+}

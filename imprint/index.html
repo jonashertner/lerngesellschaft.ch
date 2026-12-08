@@ -38,6 +38,7 @@
 <link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/hanken-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/society-site.css?v=b960cb25715c" />
+<link rel="stylesheet" href="/assets/society-wonder-footer.css?v=79a1846d1504" />
 <link rel="canonical" href="https://lerngesellschaft.ch/imprint/" />
 <link rel="alternate" hreflang="de" href="https://lerngesellschaft.ch/impressum/" />
 <link rel="alternate" hreflang="en" href="https://lerngesellschaft.ch/imprint/" />
@@ -147,40 +148,86 @@
     </div>
   </section>
 </main>
-<footer class="world-footer world-footer-compact">
+<footer class="wonder-footer" data-wonder-footer>
   <span class="legacy-anchor" id="investieren" aria-hidden="true"></span>
-  <div class="world-footer-inner">
-    <div class="footer-directory">
-      <div class="footer-principle">
-        <p>Strengthening curiosity.<br>Enabling understanding.</p>
-        <span>Non-profit association</span>
+  <canvas class="wf-stars" aria-hidden="true"></canvas>
+
+  <div class="wf-content">
+    <div class="wf-top">
+      <div class="wf-brand-col">
+        <a class="wf-brand" href="/en/">
+          <svg class="wf-brand-star" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.2L9.45 6.55L14.8 8L9.45 9.45L8 14.8L6.55 9.45L1.2 8L6.55 6.55L8 1.2Z" fill="currentColor"/>
+          </svg>
+          <span>Learning Society</span>
+        </a>
+        <p class="wf-tagline">Strengthening curiosity.<br>Enabling understanding.</p>
+        <address class="wf-address">
+          <span>Münsterplatz&nbsp;17, 4051&nbsp;Basel</span>
+          <a href="mailto:info@lerngesellschaft.ch">info@lerngesellschaft.ch</a>
+        </address>
       </div>
-      <nav aria-label="Projects">
-        <h3 class="eyebrow">Projects</h3>
-        <a href="/lernbus/en/">lernbus.ch</a><a href="https://citizenlab.ch/">citizenlab.ch</a>
-      </nav>
-      <nav aria-label="Association &amp; legal">
-        <h3 class="eyebrow">Association &amp; legal</h3>
-        <a href="/imprint/" aria-current="page">Imprint &amp; privacy</a><a href="/agb/">General terms (German)</a>
-        <div class="footer-languages"><a href="/impressum/" lang="de">Deutsch</a><a href="/imprint/" lang="en" aria-current="page">English</a></div>
-      </nav>
-      <div class="footer-address">
-        <h3 class="eyebrow">Registered seat</h3>
-        <address>Münsterplatz 17<br>4051 Basel<br>Switzerland</address>
-        <a href="mailto:info@lerngesellschaft.ch">info@lerngesellschaft.ch</a>
+
+      <div class="wf-columns">
+        <nav class="wf-col" aria-label="Programmes">
+          <h2 class="wf-col-title">Programmes</h2>
+          <ul>
+            
+            <li><a href="/lernbus/en/">Lernbus</a></li>
+            
+            <li><a href="/en/approach/#wege">Writing &amp; Thinking</a></li>
+            
+            <li><a href="https://citizenlab.ch/">CitizenLab</a></li>
+            
+          </ul>
+        </nav>
+
+        <nav class="wf-col" aria-label="Association">
+          <h2 class="wf-col-title">Association</h2>
+          <ul>
+            
+            <li><a href="/en/">Home</a></li>
+            
+            <li><a href="/en/approach/">Our approach</a></li>
+            
+            <li><a href="/imprint/" aria-current="page">Imprint &amp; privacy</a></li>
+            
+            <li><a href="/agb/">Terms (DE)</a></li>
+            
+          </ul>
+        </nav>
       </div>
     </div>
-    <a class="footer-signature" href="/en/"><span>Learning Society</span><span>Lerngesellschaft</span></a>
-    <div class="footer-bottom">
-      <span>© 2026 Lerngesellschaft</span>
-      <div class="footer-bottom-links">
-        <a href="/imprint/">Imprint &amp; privacy</a>
-        <a href="/agb/">Terms (DE)</a>
-        <a href="#top" class="back-top">Back to top</a>
+
+    <div class="wf-bar">
+      <p class="wf-meta"><span>© 2026 Lerngesellschaft</span><span class="wf-dot" aria-hidden="true">&middot;</span><span>Non-profit association</span></p>
+      <div class="wf-bar-right">
+        
+        <div class="wf-langs" role="navigation" aria-label="Language selection">
+          <a href="/impressum/" lang="de" aria-label="DE: In German">Deutsch</a>
+          <span class="wf-slash" aria-hidden="true">/</span>
+          <a href="/imprint/" lang="en" aria-label="EN: In English" aria-current="page">English</a>
+        </div>
+        <span class="wf-dot" aria-hidden="true">&middot;</span>
+        
+        <a class="wf-top-link" href="#top"><span>Back to top</span><svg class="ico-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.75 5.25L6 2L9.25 5.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </div>
+
+  <div class="wf-stage" aria-hidden="true">
+    <div class="wf-art-frame">
+      <picture class="wf-art-picture">
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="/assets/media/society-wonder-night.avif?v=4743a48c4f97" />
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/media/society-wonder-night.webp?v=ec1edf542719" />
+        <source type="image/avif" srcset="/assets/media/society-wonder-day.avif?v=c615eb7fad3e" />
+        <img class="wf-art-img" src="/assets/media/society-wonder-day.webp?v=9eddfa0ebbaf" alt="" width="1268" height="704" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  </div>
 </footer>
+<script src="/assets/society-wonder-footer.js?v=4be907431003" defer></script>
+
 <script src="/assets/society-discovery.js?v=c1b154554736" defer></script>
 
 </body>
