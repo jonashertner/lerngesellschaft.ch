@@ -5,30 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Lernbus – Get to know us 2026
 BEGIN:VEVENT
-UID:lernbus-offene-tueren-2026-11-25@lernbus.ch
-DTSTAMP:20261120T120000Z
-DTSTART:20261125T150000Z
-DTEND:20261125T170000Z
-SUMMARY:Lernbus – get to know us
-LOCATION:Münsterplatz 17\, 4051 Basel
-DESCRIPTION:Drop by\, get to know us and ask your questions.\nhttps://lerng
- esellschaft.ch/lernbus/en/#aktuelles
-URL:https://lerngesellschaft.ch/lernbus/en/#aktuelles
-END:VEVENT
-BEGIN:VEVENT
-UID:lernbus-offene-tueren-2026-11-30@lernbus.ch
-DTSTAMP:20261120T120000Z
-DTSTART:20261130T133000Z
-DTEND:20261130T143000Z
-SUMMARY:Lernbus – get to know us
-LOCATION:Quartierzentrum Iselin\, Basel
-DESCRIPTION:Drop by\, get to know us and ask your questions.\nhttps://lerng
- esellschaft.ch/lernbus/en/#aktuelles
-URL:https://lerngesellschaft.ch/lernbus/en/#aktuelles
-END:VEVENT
-BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-09@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261209T150000Z
 DTEND:20261209T170000Z
 SUMMARY:Lernbus – get to know us
@@ -39,7 +17,7 @@ URL:https://lerngesellschaft.ch/lernbus/en/#aktuelles
 END:VEVENT
 BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-11@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261211T080000Z
 DTEND:20261211T110000Z
 SUMMARY:Lernbus – get to know us
@@ -50,11 +28,11 @@ URL:https://lerngesellschaft.ch/lernbus/en/#aktuelles
 END:VEVENT
 BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-16@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261216T130000Z
 DTEND:20261216T150000Z
 SUMMARY:Lernbus – get to know us
-LOCATION:Quartiertreffpunkt Hirzbrunnen\, Basel
+LOCATION:Quartiertreffpunkt Hirzbrunnen\, Im Rheinacker 15\, 4058 Basel
 DESCRIPTION:Drop by\, get to know us and ask your questions.\nhttps://lerng
  esellschaft.ch/lernbus/en/#aktuelles
 URL:https://lerngesellschaft.ch/lernbus/en/#aktuelles

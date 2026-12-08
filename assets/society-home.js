@@ -18,7 +18,7 @@
       return;
     }
     let wordIndex = 0;
-    const step = 0.032;
+    const step = 0.016;
 
     function wrapTextNodes(el) {
       const nodes = Array.from(el.childNodes);
@@ -46,8 +46,13 @@
       }
     }
 
-    document.querySelectorAll('[data-reveal]').forEach((el) => wrapTextNodes(el));
-    const blockBase = Math.min(0.56, wordIndex * step + 0.04);
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      const cleanText = el.textContent.replace(/\s+/g, ' ').trim();
+      if (cleanText && !el.hasAttribute('aria-label')) el.setAttribute('aria-label', cleanText);
+      wrapTextNodes(el);
+      el.querySelectorAll('.word').forEach((w) => w.setAttribute('aria-hidden', 'true'));
+    });
+    const blockBase = Math.min(0.24, wordIndex * step + 0.03);
     document.querySelectorAll('[data-reveal-block]').forEach((el, idx) => {
       el.style.setProperty('--bd', `${(blockBase + idx * 0.08).toFixed(3)}s`);
     });
@@ -132,6 +137,14 @@
 
   function boot() {
     applyWordReveal();
+
+    if (peekEl) {
+      peekEl.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+      peekEl.addEventListener('pointerleave', hidePeek);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activePeekLink) hidePeek();
+    });
 
     document.querySelectorAll('a[data-peek]').forEach((link) => {
       link.addEventListener('pointerenter', () => showPeek(link));

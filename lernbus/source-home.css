@@ -2,12 +2,13 @@
 /* Warm paper carries the reading journey. Artwork and restrained colour accents
    keep the Lernbus character without turning whole sections into posters. */
 .source-home{overflow-x:visible;--section-space:clamp(3.5rem,6vw,6rem);--section-compact:clamp(2.5rem,4vw,4rem)}
-.source-home .hero-inner{padding-top:11rem;padding-bottom:4rem}
+.source-home .hero-inner{padding-top:clamp(6.75rem,8vw,7.75rem);padding-bottom:3rem}
 .source-hero-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:1.15rem clamp(2rem,5vw,5rem);align-items:start}
 .source-hero-grid .hero-context{grid-column:1;margin:0}
 .source-hero-copy{grid-column:1}
 .source-hero-grid .source-art{grid-column:2;grid-row:1/4;align-self:center}
 .source-hero-grid>*{min-width:0}
+.source-home .hero .eyebrow,.source-home .hero .lead,.source-home .hero-cta{animation:none}
 .source-home .hero h1{animation:none;grid-column:1;max-width:18ch;font-size:clamp(2.55rem,4.8vw,4.5rem);line-height:1.1;text-wrap:balance;letter-spacing:-.025em;overflow-wrap:anywhere;hyphens:auto}
 .source-home .hero .lead{font-size:clamp(1.0625rem,1.35vw,1.125rem);max-width:49ch;margin-top:.5rem}
 .source-home .hero-booking{margin-top:1.75rem;min-height:52px;justify-content:center}
