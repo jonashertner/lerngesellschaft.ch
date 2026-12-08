@@ -46,7 +46,12 @@
       }
     }
 
-    document.querySelectorAll('[data-reveal]').forEach((el) => wrapTextNodes(el));
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      const cleanText = el.textContent.replace(/\s+/g, ' ').trim();
+      if (cleanText && !el.hasAttribute('aria-label')) el.setAttribute('aria-label', cleanText);
+      wrapTextNodes(el);
+      el.querySelectorAll('.word').forEach((w) => w.setAttribute('aria-hidden', 'true'));
+    });
     const blockBase = Math.min(0.56, wordIndex * step + 0.04);
     document.querySelectorAll('[data-reveal-block]').forEach((el, idx) => {
       el.style.setProperty('--bd', `${(blockBase + idx * 0.08).toFixed(3)}s`);
@@ -132,6 +137,14 @@
 
   function boot() {
     applyWordReveal();
+
+    if (peekEl) {
+      peekEl.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+      peekEl.addEventListener('pointerleave', hidePeek);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activePeekLink) hidePeek();
+    });
 
     document.querySelectorAll('a[data-peek]').forEach((link) => {
       link.addEventListener('pointerenter', () => showPeek(link));

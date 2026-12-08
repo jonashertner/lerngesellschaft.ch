@@ -8,7 +8,7 @@
       {% if not hideLanguageSwitch %}<div class="languages" role="navigation" aria-label="{{ s.langLabel }}"><a href="{{ deUrl or '/' }}" lang="de" aria-label="{{ s.deLabel }}"{% if s.lang == 'de' %} aria-current="page"{% endif %}>DE</a><span aria-hidden="true">/</span><a href="{{ enUrl or '/en/' }}" lang="en" aria-label="{{ s.enLabel }}"{% if s.lang == 'en' %} aria-current="page"{% endif %}>EN</a></div>{% endif %}
       {% if not isHome %}<details class="site-mobile-menu">
         <summary>{{ s.menuLabel }}</summary>
-        <nav class="mobile-nav-panel" aria-label="{{ s.navLabel }}">
+        <nav class="mobile-nav-panel" aria-label="{{ s.mobileNavLabel }}">
           {% for item in s.nav %}<a href="{{ item.url }}"{% if activeNav == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
         </nav>
       </details>{% endif %}

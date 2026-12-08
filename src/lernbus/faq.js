@@ -24,3 +24,25 @@ function revealLinkedDisclosure() {
 }
 window.addEventListener('hashchange', revealLinkedDisclosure);
 revealLinkedDisclosure();
+
+// Hide introductory session dates once their local end time has passed.
+const eventList = document.querySelector('[data-event-list]');
+if (eventList) {
+  const now = Date.now();
+  const items = [...eventList.querySelectorAll('li[data-end-iso]')];
+  let remaining = 0;
+  for (const item of items) {
+    const endMs = Date.parse(item.dataset.endIso);
+    if (!Number.isNaN(endMs) && endMs < now) item.hidden = true;
+    else remaining++;
+  }
+  if (remaining === 0) {
+    eventList.hidden = true;
+    const empty = document.querySelector('[data-events-empty]');
+    const tz = document.querySelector('[data-events-timezone]');
+    const dl = document.querySelector('[data-events-download]');
+    if (empty) empty.hidden = false;
+    if (tz) tz.hidden = true;
+    if (dl) dl.hidden = true;
+  }
+}

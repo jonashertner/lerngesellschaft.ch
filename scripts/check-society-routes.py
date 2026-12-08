@@ -52,8 +52,6 @@ def resolve(route):
 
 pairs = [('/', '/en/'), ('/ansatz/', '/en/approach/'),
          ('/impressum/', '/imprint/'),
-         ('/forscherbuehne/', '/en/forscherbuehne/'),
-         ('/gehirn-und-gesellschaft/', '/en/brain-and-society/'),
          (archive + 'de/', archive + 'en/')]
 routes = {route for pair in pairs for route in pair}
 routes.update(['/lernbus/', '/lernbus/en/', '/lernbus/konzept/',
@@ -94,6 +92,12 @@ redirects = {'/vorschau/en/': '/en/',
              '/vorschau/en/unser-ansatz.html': '/en/approach/',
              '/vorschau/en/forscherbuehne.html': '/en/forscherbuehne/',
              '/vorschau/en/gehirn-und-gesellschaft.html': '/en/brain-and-society/',
+             '/forscherbuehne/': '/ansatz/',
+             '/en/forscherbuehne/': '/en/approach/',
+             '/gehirn-und-gesellschaft/': '/ansatz/',
+             '/en/brain-and-society/': '/en/approach/',
+             '/datenschutz/': '/impressum/#datenschutz',
+             '/privacy/': '/imprint/#datenschutz',
              '/de/': archive + 'de/'}
 for lang in ('de', 'en'):
     redirects[f'/{lang}/print/'] = archive + lang + '/print/'
@@ -120,6 +124,8 @@ for location in listed:
     assert 'noindex' not in page.robots and page.refresh is None, ('nonpublic sitemap entry', location)
     assert page.canonical == location, ('sitemap differs from canonical', location)
 
+resolve('/404.html')
+resolve('/favicon.ico')
 print(json.dumps({'pages': len(pages), 'local_references': checked,
                   'redirects': len(redirects), 'sitemap_entries': len(listed),
                   'result': 'passed'}))

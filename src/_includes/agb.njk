@@ -2,6 +2,7 @@
 <html lang="{{ lang or 'de' }}">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fafafa" />
 <title>{{ title }}</title>
@@ -31,6 +32,8 @@
 <meta name="twitter:description" content="{{ description | escape }}" />
 <meta name="twitter:image" content="{{ shareImage }}" />
 <meta name="twitter:image:alt" content="{{ shareImageAlt }}" />
+<link rel="icon" type="image/png" sizes="180x180" href="/lernbus/img/favicon.png" />
+<link rel="apple-touch-icon" href="/lernbus/img/apple-touch-icon.png" />
 <link rel="canonical" href="https://lerngesellschaft.ch{{ page.url }}" />
 {% if alternateUrl %}
 <link rel="alternate" hreflang="de-CH" href="https://lerngesellschaft.ch/lernbus/agb/" />

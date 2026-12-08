@@ -1,0 +1,44 @@
+---
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{% set s = societySite.de %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex" />
+<title>Seite nicht gefunden · Page not found · Lerngesellschaft</title>
+<link rel="icon" href="/assets/society-favicon.svg" type="image/svg+xml" />
+<style>
+  :root { --bg: #f4f1ea; --ink: #141c2f; --muted: #556075; --gold: #845817; --rule: rgba(20,28,47,.14); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #050811; --ink: #f4f0e7; --muted: #aeb9cc; --gold: #e5be7e; --rule: rgba(244,240,231,.14); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.5rem; background: var(--bg); color: var(--ink); font: 400 1rem/1.65 "Hanken", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 34rem; width: 100%; }
+  .kicker { font: 400 .78rem/1.4 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 .9rem; }
+  h1 { font: 400 clamp(2rem, 5vw, 2.75rem)/1.12 Georgia, "Iowan Old Style", serif; margin: 0 0 1rem; letter-spacing: -.015em; }
+  p { margin: 0 0 1rem; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem 1.4rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  a:hover, a:focus-visible { border-bottom-color: var(--gold); outline: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">404 · Lerngesellschaft / Learning Society</p>
+  <h1>Diese Seite gibt es nicht.</h1>
+  <p>Die aufgerufene Adresse wurde möglicherweise verschoben oder ist nicht mehr aktuell. / This page could not be found.</p>
+  <nav aria-label="Weiterführende Seiten">
+    <a href="/">Startseite</a>
+    <a href="/en/">English home</a>
+    <a href="/lernbus/">Lernbus</a>
+    <a href="/ansatz/">Unser Ansatz</a>
+    <a href="/impressum/">Impressum &amp; Datenschutz</a>
+  </nav>
+</main>
+</body>
+</html>

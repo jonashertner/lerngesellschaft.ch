@@ -4,77 +4,51 @@ title: Terms and conditions · Lernbus
 permalink: /lernbus/en/terms/
 lang: en
 legalProgramme: lernbus
-description: Terms and conditions for Lernbus. Enrolment by a parent or legal guardian, with lessons booked for one school semester at a time.
+description: "Terms and conditions for Lernbus: enrolment, programmes, fees, cancellations and ending the agreement."
 alternateUrl: /lernbus/agb/
 ---
 # Terms and conditions for Lernbus
 
-*Version dated 21 October 2026*
+*Version dated 8&nbsp;December&nbsp;2026*
 
-These terms apply exclusively to Lernbus. The [Lerngesellschaft terms and conditions (in German)](/agb/) apply to its other educational programmes.
+These terms apply to all Lernbus programmes. The [Lerngesellschaft terms and conditions (in German)](/agb/) apply to the association&rsquo;s other educational programmes.
 
 ## 1. Enrolment and agreement
 
-Lernbus is a programme of the association Lerngesellschaft / Learning Society, Münsterplatz 17, 4051 Basel. A parent or legal guardian enters into the agreement with us for the child. Schools and organisations cannot enrol children in Lernbus.
+Lernbus is a programme of Verein Lerngesellschaft / Learning Society, Münsterplatz&nbsp;17, 4051&nbsp;Basel. A parent or other authorised representative enters into the agreement for the child.
 
-We provide these terms before the agreement is concluded and agree them with you. Any individual agreement takes precedence. Your booking becomes binding when we confirm enrolment on the agreed terms. An enquiry through the contact form or an introductory meeting does not yet constitute binding enrolment in Lernbus.
+You receive these terms before booking. Individual agreements take priority. A booking becomes binding when we confirm it; an enquiry or introductory meeting is non-binding. Existing agreements change only by mutual agreement.
 
-Existing bookings remain subject to the terms already agreed. Changes apply only if we agree them with you.
+## 2. Programmes and booking period
 
-## 2. Lessons and booking period
+We set out the programme, location, session length, dates and booking period (one-to-one or paired lessons, Zwischenhalt groups or holiday project weeks) in the booking confirmation. Semester bookings run for one school semester and pause during Basel school holidays and public holidays. Continuation into the next semester is agreed separately.
 
-Each lesson lasts 60 minutes and takes place weekly, individually or in a small group. We record the agreed format in the booking confirmation.
-
-You book one school semester at a time. We set out the start and end of the agreed semester and the lesson dates in the booking confirmation. Continuing into the next semester is agreed separately.
-
-We work with care and respond to each child's needs. We cannot promise a particular learning outcome.
+We support your child with care and according to their needs, without guaranteeing a particular learning outcome.
 
 ## 3. Fees
 
-We agree the content, scope, dates and fee before lessons begin. Fees are per month and per child. There are six monthly payments from January to June and five from August to December. We discuss the appropriate rate with you at the introductory meeting.
+We agree the fee per child before the programme starts. For semester bookings, there are six monthly payments from January to June and five from August to December. You choose the rate that fits your family&rsquo;s circumstances.
 
-Prices are in Swiss francs and include any applicable taxes and agreed additional costs. Invoices are payable within 30 days of receipt.
+All prices are in Swiss francs and include any applicable taxes and agreed additional costs. Invoices are payable within 30&nbsp;days of receipt.
 
 ## 4. Cancellations and ending the agreement
 
-### 4.1 Cancellations by parents
+Please give notice of a cancellation at least 24&nbsp;hours before the session starts by emailing [info@lernbus.ch](mailto:info@lernbus.ch) or using the agreed contact method. If illness lasts for a longer period, we will work with you to find an individual solution.
 
-Please cancel a lesson at least 24 hours before it starts by emailing [info@lernbus.ch](mailto:info@lernbus.ch) or using the contact method agreed with us.
+**One-to-one and paired lessons.** Up to two lessons per child and semester cancelled at least 24&nbsp;hours in advance may be made up free of charge. The same allowance applies if the child or a parent caring for them unexpectedly becomes ill or has an accident, provided you let us know before the session starts. For other short-notice cancellations, missed sessions or further absences, the fee generally remains payable, less any costs saved or income from reallocating the slot. For paired lessons, the rate for the attending child remains unchanged. Make-up lessons of the same length are arranged during the same semester or the first school holidays afterwards; any change of format requires your express agreement. If we cannot offer a reasonable replacement, we credit or refund the session.
 
-For each child, up to two lessons cancelled with at least 24 hours’ notice may be made up per school semester, at no additional charge. The same applies if the child or a parent caring for them unexpectedly becomes ill or has an accident, provided you let us know before the lesson starts. These cases count towards the same allowance of two make-up lessons. The fee for the original lesson remains payable; there is no additional fee for the make-up lesson.
+**Zwischenhalt and other group programmes.** If a child is absent, the agreed fee remains due and there is no make-up session.
 
-For cancellations at shorter notice for other reasons, missed lessons without notice, and further absences once the allowance has been used, the originally booked lesson will generally be charged and there is no entitlement to a free make-up lesson. We deduct any costs saved and income from allocating the same time slot to someone else. If illness lasts for a longer period, we will work with you to find an individual solution. Mandatory statutory rights remain unaffected.
+**Cancellations by Lernbus.** If we cancel a session, we agree a replacement date or refund the corresponding fee (or waive any unpaid amount). Such replacements do not count towards the make-up allowance.
 
-### 4.2 Make-up lessons and school holidays
+**Ending the agreement.** Mandatory statutory rights to end the agreement early, in particular under Art.&nbsp;404 of the Swiss Code of Obligations, remain unaffected; notice by email is sufficient. We charge for services provided and absences payable up to that date and refund any unused advance payment. Ending at an inopportune time may give rise to statutory liability for resulting loss.
 
-We agree make-up dates with you. Make-up lessons take place during the booked semester or in the first school holidays after it ends. We agree the available make-up periods and the deadline for taking these lessons before the contract is concluded and record them in the booking confirmation. If we cannot offer a reasonable replacement date for a lesson that qualifies, we will credit the corresponding fee or refund any amount already paid.
+## 5. Supervision, liability and privacy
 
-A make-up lesson also lasts 60 minutes. Any change to the agreed format, particularly a holiday group instead of a one-to-one lesson, requires your express agreement.
+Please provide an emergency contact and inform us of anything important for your child&rsquo;s safety, such as allergies. We supervise your child from the agreed handover until collection by an authorised person.
 
-### 4.3 Absences from lessons in pairs
+Liability is governed by law. Our [privacy notice](/imprint/#datenschutz) explains how we handle data on the website and in enquiries. Before collecting additional personal data for learning support, we provide separate information.
 
-If one child is absent, the lesson goes ahead for the child who attends at the agreed rate for lessons in pairs, with no surcharge. The absent child is covered by the rules and their own make-up allowance in section 4.1. The other child does not have to attend the make-up lesson.
+## 6. Governing law and jurisdiction
 
-### 4.4 Cancellations by Lernbus
-
-If we cancel a lesson, we will agree a replacement date with you or refund the fee paid for that lesson. If no replacement date is agreed, any unpaid fee for that lesson is waived. These replacement lessons do not count towards the allowance in section 4.1.
-
-### 4.5 Ending the semester booking
-
-The booking covers the agreed school semester. Mandatory statutory rights to end the agreement early, particularly under Article 404 of the Swiss Code of Obligations, remain unaffected. You may give notice by email.
-
-When the agreement ends, we charge for services provided up to that point and any fees payable under section 4.1 for lessons missed before the agreement ended. We refund unused advance payments. If the agreement is ended at an especially unfavourable time, compensation for any resulting loss may be payable if the legal requirements are met.
-
-## 5. Supervision and working together
-
-Please tell us about anything relevant to your child's safety, such as allergies, and provide an emergency contact we can reach.
-
-We take responsibility for supervision from the agreed handover of your child to us until we hand them back to someone authorised to collect them. Please ensure your child is dropped off and collected on time.
-
-## 6. Liability and privacy
-
-Our liability for any loss or damage is governed by the applicable law. Our [privacy notice](/imprint/#datenschutz) explains how we handle information relating to the website, appointment booking and enquiries. Before we collect any additional personal data for learning support, we will separately explain how we process it.
-
-## 7. Governing law and jurisdiction
-
-Swiss law applies. The place of jurisdiction is Basel-Stadt. Mandatory legal provisions and rules on jurisdiction, particularly those protecting consumers, remain unaffected.
+Swiss law applies. The place of jurisdiction is Basel-Stadt. Mandatory statutory provisions and places of jurisdiction, in particular those protecting consumers, remain unaffected.

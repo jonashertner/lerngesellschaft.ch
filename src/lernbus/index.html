@@ -5,6 +5,7 @@ locale: de
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fafafa" />
 <title>Lernbus · Lernbegleitung in Basel</title>
@@ -44,6 +45,9 @@ locale: de
 <script src="./contact.js?v={{ lernbusAssets.contact }}" type="module"></script>
 <link rel="stylesheet" href="./navigation.css?v={{ lernbusAssets.navigation }}">
 <link rel="stylesheet" href="./footer.css?v={{ lernbusAssets.footer }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Lernbus","url":"https://lerngesellschaft.ch/lernbus/","areaServed":"Basel","description":"Lernbegleitung für Kinder vom Jahr vor dem Kindergarten bis zur 3. Primar. In kleinen Gruppen, in Quartierzentren und am Münsterplatz, mit früher Deutschförderung und enger Zusammenarbeit mit den Eltern. Ein Angebot der Lerngesellschaft.","address":{"@type":"PostalAddress","streetAddress":"Münsterplatz 17","postalCode":"4051","addressLocality":"Basel","addressCountry":"CH"},"email":"info@lernbus.ch","parentOrganization":{"@type":"NGO","name":"Lerngesellschaft / Learning Society","url":"https://lerngesellschaft.ch/"}}
+</script>
 </head>
 <body class="detail-page source-home locale-de">
 <a href="#main" class="skip">Zum Inhalt springen</a>
@@ -59,13 +63,14 @@ locale: de
         <summary class="menu-btn"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="vh">Menü</span></summary>
         <nav class="nav" aria-label="Hauptnavigation">
           <a href="#angebot" class="navlink">Angebot</a>
+          <a href="/lernbus/konzept/" class="navlink">Konzept</a>
           <a href="#kosten" class="navlink">Kosten</a>
           <a href="#team" class="navlink">Team</a>
-          <a href="#aktuelles" class="navlink">Aktuelles / Termine</a>
+          <a href="#aktuelles" class="navlink">Termine</a>
           <a href="#kontakt" class="navlink nav-booking">Platz anfragen</a>
         </nav>
       </details>
-      <a href="en/index.html" class="lang" aria-label="EN · English" lang="en">EN</a>
+      <a href="/lernbus/en/" class="lang" aria-label="EN · English" lang="en">EN</a>
     </div>
   </div>
 </header>
@@ -134,10 +139,10 @@ locale: de
           <tr><th scope="col">Wo</th><th scope="col">Angebot</th><th scope="col">Tag</th><th scope="col">Zeit</th><th scope="col">Für wen</th></tr>
         </thead>
         <tbody>
-          <tr><td data-label="Wo">Quartiertreffpunkt Hirzbrunnen</td><th scope="row" data-label="Angebot">Zwischenhalt Kindergarten</th><td data-label="Tag">Montag, ab 04.01.2027</td><td data-label="Zeit">9.30–12.00 Uhr</td><td data-label="Für wen">Kinder im Jahr vor dem Kindergarten</td></tr>
-          <tr><td data-label="Wo">Quartiertreffpunkt Hirzbrunnen</td><th scope="row" data-label="Angebot">Zwischenhalt Mittag</th><td data-label="Tag">Montag, ab 04.01.2027</td><td data-label="Zeit">12.15–14.00 Uhr</td><td data-label="Für wen">Kinder vom Kindergarten bis zur 3. Primar</td></tr>
-          <tr><td data-label="Wo">Quartierzentrum Iselin</td><th scope="row" data-label="Angebot">Zwischenhalt Kindergarten</th><td data-label="Tag">Donnerstag, ab 07.01.2027</td><td data-label="Zeit">9.00–11.30 Uhr</td><td data-label="Für wen">Kinder im Jahr vor dem Kindergarten</td></tr>
-          <tr><td data-label="Wo">Münsterplatz 17, Basel</td><th scope="row" data-label="Angebot">Lernbus-Lektionen</th><td data-label="Tag">Nach Absprache</td><td data-label="Zeit">60 Minuten</td><td data-label="Für wen">Kinder vom Kindergarten bis zur 3. Primar</td></tr>
+          <tr><td data-label="Wo">Quartiertreffpunkt Hirzbrunnen, Im Rheinacker 15, 4058 Basel</td><th scope="row" data-label="Angebot">Zwischenhalt Kindergarten</th><td data-label="Tag">Montag, ab 04.01.2027</td><td data-label="Zeit">9.30–12.00 Uhr</td><td data-label="Für wen">Kinder im Jahr vor dem Kindergarten</td></tr>
+          <tr><td data-label="Wo">Quartiertreffpunkt Hirzbrunnen, Im Rheinacker 15, 4058 Basel</td><th scope="row" data-label="Angebot">Zwischenhalt Mittag</th><td data-label="Tag">Montag, ab 04.01.2027</td><td data-label="Zeit">12.15–14.00 Uhr</td><td data-label="Für wen">Kinder vom Kindergarten bis zur 3. Primar</td></tr>
+          <tr><td data-label="Wo">Quartierzentrum Iselin, Im Westfeld 30, 4055 Basel</td><th scope="row" data-label="Angebot">Zwischenhalt Kindergarten</th><td data-label="Tag">Donnerstag, ab 07.01.2027</td><td data-label="Zeit">9.00–11.30 Uhr</td><td data-label="Für wen">Kinder im Jahr vor dem Kindergarten</td></tr>
+          <tr><td data-label="Wo">Münsterplatz 17, 4051 Basel</td><th scope="row" data-label="Angebot">Lernbus-Lektionen</th><td data-label="Tag">Nach Absprache</td><td data-label="Zeit">60 Minuten</td><td data-label="Für wen">Kinder vom Kindergarten bis zur 3. Primar</td></tr>
         </tbody>
       </table>
     </div>
@@ -155,10 +160,10 @@ locale: de
           <tr role="row"><th role="columnheader" scope="col">Tarif</th><th role="columnheader" scope="col">Einzel <span>monatlich</span></th><th role="columnheader" scope="col">Zweier <span>monatlich</span></th><th role="columnheader" scope="col">Zwischenhalt Kindergarten Iselin <span>monatlich</span></th><th role="columnheader" scope="col">Zwischenhalt Kindergarten Hirzbrunnen <span>monatlich</span></th><th role="columnheader" scope="col">Zwischenhalt Mittag Hirzbrunnen <span>monatlich</span></th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><th role="rowheader" scope="row"><span class="tname">Fördertarif</span><span class="tdesc">Für Familien, bei denen das Geld knapp ist. Ermöglicht durch Menschen, die in Kinder investieren.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 40</td><td role="cell" data-label="Zweier · monatlich">CHF 35</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 30</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 0</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 10</td></tr>
-          <tr role="row"><th role="rowheader" scope="row"><span class="tname">Reduziert</span><span class="tdesc">Für Familien, die den vollen Beitrag nicht tragen können.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 240</td><td role="cell" data-label="Zweier · monatlich">CHF 170</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 100</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 100</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 110</td></tr>
-          <tr role="row" class="ref"><th role="rowheader" scope="row"><span class="tname">Kostenwahrheit</span><span class="tdesc">Deckt die Vollkosten eines Platzes: Lektion, Vorbereitung, Elterngespräche und Qualitätssicherung.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 320</td><td role="cell" data-label="Zweier · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 200</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 200</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 210</td></tr>
-          <tr role="row"><th role="rowheader" scope="row"><span class="tname">Solidarisch</span><span class="tdesc">Mehr, als ein Platz kostet. Der Mehrbetrag fliesst vollständig in Förderplätze.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 400</td><td role="cell" data-label="Zweier · monatlich">CHF 300</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 260</td></tr>
+          <tr role="row"><th role="rowheader" scope="row"><span class="tname">A · Fördertarif</span><span class="tdesc">Für Familien, bei denen das Geld knapp ist. Ermöglicht durch Menschen, die in Kinder investieren.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 40</td><td role="cell" data-label="Zweier · monatlich">CHF 35</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 30</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 0</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 10</td></tr>
+          <tr role="row"><th role="rowheader" scope="row"><span class="tname">B · Reduziert</span><span class="tdesc">Für Familien, die den vollen Beitrag nicht tragen können.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 240</td><td role="cell" data-label="Zweier · monatlich">CHF 170</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 100</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 100</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 110</td></tr>
+          <tr role="row" class="ref"><th role="rowheader" scope="row"><span class="tname">C · Kostenwahrheit</span><span class="tdesc">Deckt die Vollkosten eines Platzes: Lektion, Vorbereitung, Elterngespräche und Qualitätssicherung.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 320</td><td role="cell" data-label="Zweier · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 200</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 200</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 210</td></tr>
+          <tr role="row"><th role="rowheader" scope="row"><span class="tname">D · Solidarisch</span><span class="tdesc">Mehr, als ein Platz kostet. Der Mehrbetrag fliesst vollständig in Förderplätze.</span></th><td role="cell" data-label="Einzel · monatlich">CHF 400</td><td role="cell" data-label="Zweier · monatlich">CHF 300</td><td role="cell" data-label="Zwischenhalt Kindergarten Iselin · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Kindergarten Hirzbrunnen · monatlich">CHF 250</td><td role="cell" data-label="Zwischenhalt Mittag Hirzbrunnen · monatlich">CHF 260</td></tr>
         </tbody>
       </table>
       <p class="tariffs-footnote reveal">Beim Zwischenhalt Mittag ist der Fördertarif von CHF 10 ein Unkostenbeitrag fürs Mittagessen.</p>
@@ -228,7 +233,7 @@ locale: de
           <h4>Rahmenbedingungen und Qualitätssicherung</h4>
           <p>Die Fachpersonen arbeiten reflektiert, empathisch und fachlich fundiert. Durch ihre pädagogische Ausbildung und Erfahrung können sie an die individuellen Interessen und Bedürfnisse der Kinder anknüpfen.</p>
           <p>Die Qualität des Angebots wird gesichert und laufend weiterentwickelt.</p>
-          <p style="margin-top:.8rem"><a class="morelink" href="team/index.html">Unser Team kennenlernen <span>&rarr;</span></a></p>
+          <p style="margin-top:.8rem"><a class="morelink" href="/lernbus/team/">Unser Team kennenlernen <span>&rarr;</span></a></p>
           </div>
         </details>
         <details class="faq-item">
@@ -252,7 +257,7 @@ locale: de
     <div class="wrap">
       <p class="eyebrow reveal" style="--dot:var(--pink-ink)">Wer dahintersteht</p>
       <h2 class="big reveal">Ein Angebot der Lerngesellschaft.</h2>
-      <p class="lead reveal" style="margin-top:1.4rem; max-width:56ch">Die Lerngesellschaft ist ein gemeinnütziger Verein. Sie fördert die natürliche Neugier und den Lernwillen von Kindern und Jugendlichen. Der Vorstand arbeitet ehrenamtlich.</p>
+      <p class="lead reveal" style="margin-top:1.4rem; max-width:56ch">Die Lerngesellschaft ist ein gemeinnütziger Verein. Sie stärkt Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Der Vorstand arbeitet ehrenamtlich.</p>
       <div class="reveal" style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:.9rem">
         <a href="/" class="btn btn-ghost">Zur Lerngesellschaft</a>
       </div>

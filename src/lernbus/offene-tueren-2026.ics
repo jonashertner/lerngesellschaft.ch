@@ -5,30 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Lernbus – Kennenlernen 2026
 BEGIN:VEVENT
-UID:lernbus-offene-tueren-2026-11-25@lernbus.ch
-DTSTAMP:20261120T120000Z
-DTSTART:20261125T150000Z
-DTEND:20261125T170000Z
-SUMMARY:Lernbus – unverbindlich kennenlernen
-LOCATION:Münsterplatz 17\, 4051 Basel
-DESCRIPTION:Kommen Sie vorbei\, lernen Sie uns kennen und stellen Sie Ihre 
- Fragen.\nhttps://lerngesellschaft.ch/lernbus/#aktuelles
-URL:https://lerngesellschaft.ch/lernbus/#aktuelles
-END:VEVENT
-BEGIN:VEVENT
-UID:lernbus-offene-tueren-2026-11-30@lernbus.ch
-DTSTAMP:20261120T120000Z
-DTSTART:20261130T133000Z
-DTEND:20261130T143000Z
-SUMMARY:Lernbus – unverbindlich kennenlernen
-LOCATION:Quartierzentrum Iselin\, Basel
-DESCRIPTION:Kommen Sie vorbei\, lernen Sie uns kennen und stellen Sie Ihre 
- Fragen.\nhttps://lerngesellschaft.ch/lernbus/#aktuelles
-URL:https://lerngesellschaft.ch/lernbus/#aktuelles
-END:VEVENT
-BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-09@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261209T150000Z
 DTEND:20261209T170000Z
 SUMMARY:Lernbus – unverbindlich kennenlernen
@@ -39,7 +17,7 @@ URL:https://lerngesellschaft.ch/lernbus/#aktuelles
 END:VEVENT
 BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-11@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261211T080000Z
 DTEND:20261211T110000Z
 SUMMARY:Lernbus – unverbindlich kennenlernen
@@ -50,11 +28,11 @@ URL:https://lerngesellschaft.ch/lernbus/#aktuelles
 END:VEVENT
 BEGIN:VEVENT
 UID:lernbus-offene-tueren-2026-12-16@lernbus.ch
-DTSTAMP:20261120T120000Z
+DTSTAMP:20261208T110000Z
 DTSTART:20261216T130000Z
 DTEND:20261216T150000Z
 SUMMARY:Lernbus – unverbindlich kennenlernen
-LOCATION:Quartiertreffpunkt Hirzbrunnen\, Basel
+LOCATION:Quartiertreffpunkt Hirzbrunnen\, Im Rheinacker 15\, 4058 Basel
 DESCRIPTION:Kommen Sie vorbei\, lernen Sie uns kennen und stellen Sie Ihre 
  Fragen.\nhttps://lerngesellschaft.ch/lernbus/#aktuelles
 URL:https://lerngesellschaft.ch/lernbus/#aktuelles

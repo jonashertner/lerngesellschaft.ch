@@ -1,114 +1,14 @@
-{% set s = societySite.en %}
-{% set isHome = false %}
-{% set activeNav = "programmes" %}
-{% set pageNoindex = true %}
-{% set pageTitle = "Brain and Society · Learning Society" %}
-{% set pageDescription = "Brain and Society: planned age-appropriate, interactive lessons in primary school about how learning works, what supports living well together and what role artificial intelligence plays." %}
-{% set canonicalPath = "/en/brain-and-society/" %}
-{% set deUrl = "/gehirn-und-gesellschaft/" %}
-{% set enUrl = "/en/brain-and-society/" %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-{% include "society-head.njk" %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Our approach · Learning Society</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://lerngesellschaft.ch/en/approach/">
+<meta http-equiv="refresh" content="0; url=/en/approach/">
+<script>location.replace('/en/approach/' + location.search + location.hash);</script>
 </head>
-<body class="society-page">
-<a href="#main" class="skip">{{ s.skip }}</a>
-{% include "society-site-header.njk" %}
-<main id="main">
-  <section class="interior-hero">
-    <div class="wrap-inner">
-      <a class="back-link" href="/en/#angebote"><span aria-hidden="true">←</span><span>All programmes &amp; initiatives</span></a>
-      <p class="eyebrow">Initiative · Brain and Society</p>
-      <h1>Brain and Society</h1>
-      <p class="interior-lead">Understanding how learning and living together work. We are developing visits to primary schools, working with whole classes. In age-appropriate, interactive lessons, children gain insight into current findings from research on learning, development and the brain.</p>
-      <div class="notice-box">
-        <strong>In development</strong>
-        <p>This page describes the planned programme. Dates and delivery are still being developed. Schools are welcome to register their interest.</p>
-      </div>
-      <dl class="meta-strip">
-        <div><dt>For</dt><dd>Primary school classes</dd></div>
-        <div><dt>Format</dt><dd>Interactive lessons</dd></div>
-        <div><dt>Location</dt><dd>At school</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="interior-body">
-    <div class="wrap-inner">
-      <nav class="page-toc" aria-label="On this page">
-        <a href="#worum">What it is about</a>
-        <a href="#lernen">How learning works</a>
-        <a href="#miteinander">Getting along well</a>
-        <a href="#maschine">Humans &amp; machines</a>
-        <a href="#zukunft">Capacities for the future</a>
-        <a href="#verstehen">Understanding, not adopting</a>
-        <a href="#buchen">For schools</a>
-      </nav>
-
-      <div class="editorial-sections">
-        <section class="editorial-section" id="worum">
-          <h2>What it is about</h2>
-          <div class="editorial-copy">
-            <p>Children explore how learning works, what matters for getting along well together and what part artificial intelligence plays in everyday life. Our aim is to help children understand their own learning better, build social competence and find their way safely and responsibly in an increasingly digital world.</p>
-          </div>
-        </section>
-
-        <section class="editorial-section" id="lernen">
-          <h2>How learning works</h2>
-          <div class="editorial-copy">
-            <p>Children often experience learning as something that either succeeds or fails. Research on learning shows, however, that development is a process: competence comes from practice, persistence and the readiness to meet new challenges. Together with the children, we look at how learning happens in the brain and why mistakes are an essential part of every learning process. They also discover that durable learning often feels slow and effortful, whereas what passes effortlessly tends to fade just as quickly.</p>
-          </div>
-        </section>
-
-        <section class="editorial-section" id="miteinander">
-          <h2>How getting along well works</h2>
-          <div class="editorial-copy">
-            <p>Learning and social relationships are closely bound together. Children spend a large part of their day in groups where they experience friendship, conflict, cooperation and belonging. Neuroscientist Matthew Lieberman describes the need to belong as a fundamental human need. Together, children work on practical questions: how do we speak to one another with respect, how do we meet disagreement constructively, and how do we understand others and be understood ourselves?</p>
-          </div>
-        </section>
-
-        <section class="editorial-section" id="maschine">
-          <h2>What a machine can do, and what it cannot</h2>
-          <div class="editorial-copy">
-            <p>Artificial intelligence will accompany children throughout their education and working lives, making an early, realistic understanding essential. Together we examine which tasks AI handles well, where its limits lie and why human capacities remain indispensable. Machines can process information and generate answers; taking responsibility and sustaining genuine relationships remain human.</p>
-          </div>
-        </section>
-
-        <section class="editorial-section" id="zukunft">
-          <h2>Capacities for the future</h2>
-          <div class="editorial-copy">
-            <p>Brain and Society builds more than factual knowledge about learning, community and technology. The lessons strengthen self-reflection, communication, empathy, critical thinking and responsible use of digital tools, inviting children to experience themselves as active shapers of their own learning.</p>
-          </div>
-        </section>
-      </div>
-
-      <blockquote class="vignette-quote">
-        <span class="vignette-label">An illustrative example</span>
-        A boy is working on a word problem and asks an artificial intelligence to explain a solution. The answer sounds convincing, yet contains a flaw in reasoning. Together with the class, the solution is examined step by step, and the children discover that not every answer is automatically right, even when it sounds completely sure of itself.
-      </blockquote>
-
-      <div class="editorial-sections">
-        <section class="editorial-section" id="verstehen">
-          <h2>Understanding rather than simply adopting</h2>
-          <div class="editorial-copy">
-            <p>Experiences like this one sit at the heart of Brain and Society. Children learn to question information critically, notice their own thinking and take responsibility for their learning. Artificial intelligence can support, yet the real educational work of understanding, judging and placing knowledge remains with people.</p>
-          </div>
-        </section>
-      </div>
-
-      <section class="interest-block" id="buchen" aria-labelledby="schools-title">
-        <p class="eyebrow">For schools</p>
-        <h2 id="schools-title">Interested for your class?</h2>
-        <p class="interest-intro">The programme is in development. Primary schools in Basel are welcome to express interest for a single class or a whole year group. Tell us which questions and topics are on your pupils’ minds.</p>
-        <div class="page-actions-bar" style="border-top:0; padding-top:0; margin-top:26px;">
-          <a href="mailto:info@lerngesellschaft.ch?subject=Brain%20and%20Society%20request" class="btn-primary-dark"><span>Request by email</span><span aria-hidden="true">→</span></a>
-          <a href="/en/approach/" class="btn-link-dark"><span>Read our approach</span></a>
-        </div>
-      </section>
-    </div>
-  </section>
-</main>
-{% include "society-site-footer.njk" %}
-</body>
+<body><p>Continue to our approach: <a href="/en/approach/">/en/approach/</a></p></body>
 </html>

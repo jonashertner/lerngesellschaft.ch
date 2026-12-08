@@ -2,44 +2,38 @@
 layout: society-agb.njk
 lang: de
 title: AGB · Lerngesellschaft
-description: Allgemeine Geschäftsbedingungen für die weiteren Bildungsangebote der Lerngesellschaft. Für Lernbus gelten eigene AGB.
+description: Allgemeine Geschäftsbedingungen für weitere Bildungsangebote der Lerngesellschaft. Für den Lernbus gelten eigene AGB.
 permalink: /agb/
 ---
 
 **Für den Lernbus gelten die [eigenen AGB für Eltern und Erziehungsberechtigte](/lernbus/agb/).** Sie sind auch [auf Englisch verfügbar](/lernbus/en/terms/).
 
-Die nachstehenden Bedingungen gelten für die weiteren Bildungsangebote der Lerngesellschaft (Fassung vom 15.&nbsp;September&nbsp;2026).
+Die nachstehenden Bedingungen gelten für die weiteren Bildungsangebote und Schulworkshops der Lerngesellschaft (Fassung vom 8.&nbsp;Dezember&nbsp;2026).
 
 ## 1. Anmeldung und Vereinbarung
 
-Diese AGB gelten für die Bildungsangebote des Vereins Lerngesellschaft / Learning Society, Münsterplatz 17, 4051 Basel, mit Ausnahme des Lernbusses. Individuelle Vereinbarungen gehen vor. Wir stellen Ihnen diese AGB vor Vertragsabschluss zur Verfügung und vereinbaren sie mit Ihnen.
+Diese AGB gelten für die Bildungsangebote des Vereins Lerngesellschaft / Learning Society, Münsterplatz&nbsp;17, 4051&nbsp;Basel, mit Ausnahme des Lernbus. Individuelle Vereinbarungen gehen vor. Sie erhalten diese AGB vor Vertragsabschluss.
 
-Für Kinder schliesst eine erziehungsberechtigte Person oder die buchende Schule oder Organisation den Vertrag mit uns. Die Buchung wird verbindlich, sobald wir die Anmeldung zu den vereinbarten Bedingungen bestätigen. Eine Anfrage oder ein Kennenlerngespräch ist noch keine Anmeldung zur Lernbegleitung.
+Für Kinder und Jugendliche schliesst eine erziehungsberechtigte Person oder die buchende Schule bzw. Organisation den Vertrag ab. Eine Buchung wird verbindlich, sobald wir sie zu den vereinbarten Bedingungen bestätigen; eine Anfrage oder ein Vorgespräch ist unverbindlich.
 
 ## 2. Angebot und Beiträge
 
-Inhalt, Umfang, Termine und Beitrag vereinbaren wir vor Beginn. Die Preise verstehen sich in Schweizer Franken einschliesslich allfälliger Steuern und vereinbarter Nebenkosten. Rechnungen sind innert 30 Tagen nach Erhalt zu bezahlen. Als kostenlos bezeichnete Angebote bleiben kostenlos.
+Inhalt, Umfang, Termine und allfällige Beiträge vereinbaren wir vor Beginn. Preise verstehen sich in Schweizer Franken einschliesslich allfälliger Steuern und vereinbarter Nebenkosten. Rechnungen sind innert 30&nbsp;Tagen nach Erhalt zu bezahlen; als kostenlos bezeichnete Angebote bleiben kostenlos.
 
-Wir begleiten die Kinder sorgfältig und entsprechend ihren Bedürfnissen. Einen bestimmten Lernerfolg können wir nicht versprechen.
+Wir führen unsere Angebote sorgfältig durch, können jedoch keinen bestimmten Lernerfolg garantieren.
 
 ## 3. Absagen und Beendigung
 
-Bitte teilen Sie uns Absagen möglichst 24 Stunden vorher mit. Sagen wir einen Termin ab, vereinbaren wir mit Ihnen einen Ersatztermin oder erstatten den dafür bezahlten Beitrag.
+Bitte teilen Sie uns Absagen möglichst 24&nbsp;Stunden vorher mit. Sagen wir einen Termin ab, vereinbaren wir einen Ersatztermin oder erstatten den dafür bezahlten Beitrag.
 
-Zwingende gesetzliche Rechte zur vorzeitigen Beendigung, insbesondere nach Art.&nbsp;404&nbsp;OR, bleiben vorbehalten. Eine Mitteilung zur Beendigung ist per E-Mail möglich.
+Zwingende gesetzliche Rechte zur vorzeitigen Beendigung, insbesondere nach Art.&nbsp;404&nbsp;OR, bleiben vorbehalten; eine Mitteilung per E-Mail genügt. Wir rechnen bereits erbrachte Leistungen ab und erstatten unverbrauchte Vorauszahlungen. Bei einer Kündigung zur Unzeit kann nach dem Gesetz Schadenersatz geschuldet sein.
 
-Bei einer Beendigung rechnen wir die bereits erbrachten Leistungen ab und erstatten nicht verbrauchte Vorauszahlungen. Erfolgt die Beendigung zu einem besonders ungünstigen Zeitpunkt, kann nach den gesetzlichen Voraussetzungen Ersatz des dadurch entstandenen Schadens geschuldet sein.
+## 4. Betreuung, Haftung und Datenschutz
 
-## 4. Betreuung und Zusammenarbeit
+Bei betreuten Angeboten nennen Sie uns bitte einen Notfallkontakt sowie sicherheitsrelevante Besonderheiten (etwa Allergien). Die Aufsicht dauert von der vereinbarten Übergabe bis zur Rückgabe an eine berechtigte Person. Bei Veranstaltungen mit Familie oder Schulklasse bleibt die Aufsicht bei den Begleitpersonen, sofern nichts anderes vereinbart ist.
 
-Bitte informieren Sie uns über Besonderheiten, die für eine sichere Begleitung wichtig sind, etwa Allergien, und geben Sie uns einen erreichbaren Notfallkontakt an.
+Für Schäden haften wir nach dem Gesetz. Informationen zu Website und Anfragen finden Sie in unserem [Datenschutzhinweis](/impressum/#datenschutz). Vor einer weitergehenden Bearbeitung von Personendaten informieren wir Sie gesondert.
 
-Bei betreuten Angeboten übernehmen wir die Aufsicht mit der vereinbarten Übergabe des Kindes an uns bis zur Rückgabe an eine abholberechtigte Person. Bitte sorgen Sie für pünktliches Bringen und Abholen. Bei Veranstaltungen, die Kinder mit ihrer Familie oder Schulklasse besuchen, bleibt die Aufsicht bei den Begleitpersonen, sofern wir nichts anderes vereinbaren.
-
-## 5. Haftung und Datenschutz
-
-Für Schäden haften wir nach den gesetzlichen Bestimmungen. Informationen zu Website, Terminbuchung und Anfragen finden Sie in unserem [Datenschutzhinweis](https://lerngesellschaft.ch/impressum/#datenschutz). Bevor wir zusätzliche Personendaten für die Lernbegleitung erheben, informieren wir Sie gesondert über deren Bearbeitung.
-
-## 6. Recht und Gerichtsstand
+## 5. Recht und Gerichtsstand
 
 Es gilt Schweizer Recht. Gerichtsstand ist Basel-Stadt. Zwingende gesetzliche Vorschriften und Gerichtsstände, insbesondere zum Schutz von Konsumentinnen und Konsumenten, bleiben vorbehalten.

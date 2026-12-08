@@ -4,77 +4,51 @@ title: AGB · Lernbus
 permalink: /lernbus/agb/
 lang: de
 legalProgramme: lernbus
-description: Die Allgemeinen Geschäftsbedingungen für Lernbus. Anmeldung durch Eltern oder Erziehungsberechtigte, Buchung pro Schulsemester.
+description: "Allgemeine Geschäftsbedingungen für den Lernbus: Anmeldung, Angebote, Beiträge, Absagen und Beendigung."
 alternateUrl: /lernbus/en/terms/
 ---
 # Allgemeine Geschäfts&shy;bedingungen für Lernbus
 
-*Fassung vom 21. Oktober 2026*
+*Fassung vom 8.&nbsp;Dezember&nbsp;2026*
 
-Diese Bedingungen gelten ausschliesslich für den Lernbus. Für die weiteren Bildungsangebote gelten die [AGB der Lerngesellschaft](/agb/).
+Diese Bedingungen gelten für alle Angebote des Lernbus. Für weitere Bildungsangebote des Vereins gelten die [AGB der Lerngesellschaft](/agb/).
 
 ## 1. Anmeldung und Vereinbarung
 
-Lernbus ist ein Angebot des Vereins Lerngesellschaft / Learning Society, Münsterplatz 17, 4051 Basel. Den Vertrag mit uns schliesst ein Elternteil oder eine andere erziehungsberechtigte Person für das Kind. Schulen und Organisationen können keine Kinder für den Lernbus anmelden.
+Lernbus ist ein Angebot des Vereins Lerngesellschaft / Learning Society, Münsterplatz&nbsp;17, 4051&nbsp;Basel. Den Vertrag schliesst eine vertretungsberechtigte Person für das Kind ab.
 
-Wir stellen Ihnen diese AGB vor Vertragsabschluss zur Verfügung und vereinbaren sie mit Ihnen. Individuelle Vereinbarungen gehen vor. Die Buchung wird verbindlich, sobald wir die Anmeldung zu den vereinbarten Bedingungen bestätigen. Eine Anfrage über das Kontaktformular oder ein Kennenlerngespräch ist noch keine verbindliche Anmeldung zum Lernbus.
+Sie erhalten diese Bedingungen vor Vertragsabschluss. Individuelle Vereinbarungen gehen vor. Die Buchung wird verbindlich, sobald wir sie bestätigen; eine Anfrage oder ein Kennenlerngespräch ist unverbindlich. Bestehende Verträge ändern wir nur gemeinsam.
 
-Für bereits abgeschlossene Buchungen bleiben die vereinbarten Bedingungen massgebend. Änderungen gelten nur, wenn wir sie mit Ihnen vereinbaren.
+## 2. Angebot und Buchungsdauer
 
-## 2. Lektionen und Buchungsdauer
+Angebot, Ort, Dauer, Termine und Buchungszeitraum (Einzel- oder Zweierlektionen, Zwischenhalt oder Projektwochen) halten wir in der Buchungsbestätigung fest. Semesterbuchungen gelten jeweils für ein Schulsemester und pausieren in den Basler Schulferien sowie an Feiertagen. Eine Fortsetzung vereinbaren wir gesondert.
 
-Die Lektionen dauern 60 Minuten und finden wöchentlich einzeln oder in einer Kleingruppe statt. Die vereinbarte Form halten wir in der Buchungsbestätigung fest.
-
-Die Buchung erfolgt jeweils für ein Schulsemester. Beginn und Ende des vereinbarten Semesters sowie die Lektionstermine halten wir in der Buchungsbestätigung fest. Die Fortsetzung im nächsten Semester wird gesondert vereinbart.
-
-Wir begleiten die Kinder sorgfältig und entsprechend ihren Bedürfnissen. Einen bestimmten Lernerfolg können wir nicht versprechen.
+Wir begleiten Ihr Kind sorgfältig nach seinen Bedürfnissen, können jedoch keinen bestimmten Lernerfolg garantieren.
 
 ## 3. Beiträge
 
-Inhalt, Umfang, Termine und Beitrag vereinbaren wir vor Beginn. Die Beiträge gelten pro Monat und Kind. Von Januar bis Juni sind sechs Monatsbeiträge zu bezahlen, von August bis Dezember fünf. Den passenden Tarif besprechen wir im Kennenlerngespräch.
+Den Beitrag pro Kind vereinbaren wir vor Beginn; bei Semesterbuchungen gelten sechs Monatsbeiträge von Januar bis Juni und fünf von August bis Dezember. Sie wählen den passenden Tarif nach den Möglichkeiten Ihrer Familie.
 
-Die Preise verstehen sich in Schweizer Franken einschliesslich allfälliger Steuern und vereinbarter Nebenkosten. Rechnungen sind innert 30 Tagen nach Erhalt zu bezahlen.
+Alle Beträge verstehen sich in Schweizer Franken einschliesslich allfälliger Steuern und vereinbarter Nebenkosten. Rechnungen sind innert 30&nbsp;Tagen nach Erhalt zu bezahlen.
 
 ## 4. Absagen und Beendigung
 
-### 4.1 Absagen durch Eltern
+Bitte melden Sie Absagen mindestens 24&nbsp;Stunden vor Beginn an [info@lernbus.ch](mailto:info@lernbus.ch) oder über den vereinbarten Kontaktweg. Bei längerer Krankheit suchen wir gemeinsam eine Lösung.
 
-Bitte sagen Sie eine Lektion mindestens 24 Stunden vor Beginn per E-Mail an [info@lernbus.ch](mailto:info@lernbus.ch) oder über den mit uns vereinbarten Kontaktweg ab.
+**Einzel- und Zweierlektionen.** Pro Kind und Semester können bis zu zwei rechtzeitig abgesagte Lektionen kostenlos nachgeholt werden. Dasselbe Kontingent gilt bei unerwarteter Krankheit oder einem Unfall des Kindes oder eines betreuenden Elternteils, sofern Sie uns vor Beginn informieren. Bei anderen kurzfristigen Absagen, Nichterscheinen oder weiteren Absenzen bleibt der Beitrag grundsätzlich geschuldet; ersparte Kosten und Einnahmen aus einer Ersatzbelegung rechnen wir an. Bei Zweierlektionen bleibt der Tarif für das anwesende Kind unverändert. Nachholtermine gleicher Dauer vereinbaren wir im selben Semester oder in den ersten Ferien danach; ein Wechsel der Form braucht Ihre ausdrückliche Zustimmung. Können wir keinen zumutbaren Ersatz anbieten, schreiben wir die Lektion gut oder erstatten sie.
 
-Pro Kind und Schulsemester können bis zu zwei rechtzeitig abgesagte Lektionen ohne zusätzlichen Beitrag nachgeholt werden. Dasselbe gilt bei unvorhersehbarer Krankheit oder einem Unfall des Kindes oder eines betreuenden Elternteils, wenn Sie uns vor Lektionsbeginn informieren. Diese Fälle zählen zum gleichen Kontingent von zwei Nachhollektionen. Der Beitrag für die ursprünglich gebuchte Lektion bleibt geschuldet; für den Nachholtermin wird kein zusätzlicher Beitrag erhoben.
+**Zwischenhalt und weitere Gruppenangebote.** Bei Abwesenheit bleibt der vereinbarte Beitrag fällig; ein Nachholtermin besteht nicht.
 
-Bei kurzfristigen Absagen aus anderen Gründen, bei Nichterscheinen und bei weiteren Absenzen nach Ausschöpfung des Kontingents wird der ursprünglich gebuchte Termin grundsätzlich verrechnet; ein Anspruch auf kostenloses Nachholen besteht dann nicht. Ersparte Aufwendungen und Einnahmen aus einer anderweitigen Vergabe desselben Termins rechnen wir an. Bei längerer Erkrankung suchen wir mit Ihnen eine individuelle Lösung. Zwingende gesetzliche Rechte bleiben vorbehalten.
+**Absagen durch Lernbus.** Sagen wir einen Termin ab, vereinbaren wir einen Ersatztermin oder erstatten den entsprechenden Betrag (bzw. verzichten auf eine offene Forderung). Solche Ersatztermine zählen nicht zum Nachholkontingent.
 
-### 4.2 Nachholtermine und Schulferien
+**Beendigung.** Zwingende gesetzliche Rechte zur vorzeitigen Beendigung, insbesondere nach Art.&nbsp;404&nbsp;OR, bleiben vorbehalten; eine Mitteilung per E-Mail genügt. Wir rechnen bisherige Leistungen und geschuldete Absenzen ab und erstatten unverbrauchte Vorauszahlungen. Bei einer Kündigung zur Unzeit kann nach dem Gesetz Schadenersatz geschuldet sein.
 
-Nachholtermine vereinbaren wir gemeinsam. Sie finden während des gebuchten Semesters oder in den ersten Schulferien nach dessen Ende statt. Die vorgesehenen Nachholfenster und die Frist zum Nachholen vereinbaren wir vor Vertragsabschluss und halten sie in der Buchungsbestätigung fest. Können wir für eine nachholberechtigte Lektion keinen zumutbaren Ersatztermin anbieten, schreiben wir den entsprechenden Beitrag gut oder erstatten bereits bezahlte Beiträge zurück.
+## 5. Betreuung, Haftung und Datenschutz
 
-Eine Nachhollektion dauert ebenfalls 60 Minuten. Eine Änderung des vereinbarten Rahmens, insbesondere eine Feriengruppe anstelle einer Einzellektion, erfolgt nur mit Ihrer ausdrücklichen Zustimmung.
+Bitte nennen Sie uns einen erreichbaren Notfallkontakt und Besonderheiten, die für die Sicherheit Ihres Kindes wichtig sind (etwa Allergien). Unsere Aufsicht dauert von der vereinbarten Übergabe bis zur Abholung durch eine berechtigte Person.
 
-### 4.3 Absagen bei Zweierlektionen
+Für Schäden haften wir nach dem Gesetz. Informationen zu Website und Anfragen finden Sie in unserem [Datenschutzhinweis](/impressum/#datenschutz). Vor der Erhebung zusätzlicher Personendaten für die Lernbegleitung informieren wir Sie gesondert.
 
-Fehlt eines der beiden Kinder, findet die Lektion für das anwesende Kind zum vereinbarten Zweiertarif ohne Aufpreis statt. Für das abwesende Kind gelten die Regeln und das persönliche Nachholkontingent nach Ziffer 4.1. Das andere Kind muss am Nachholtermin nicht nochmals teilnehmen.
-
-### 4.4 Absagen durch Lernbus
-
-Sagen wir eine Lektion ab, vereinbaren wir mit Ihnen einen Ersatztermin oder erstatten den dafür bezahlten Beitrag. Wird kein Ersatztermin vereinbart, entfällt ein noch nicht bezahlter Beitrag für diese Lektion. Solche Ersatzlektionen werden nicht auf das Nachholkontingent nach Ziffer 4.1 angerechnet.
-
-### 4.5 Beendigung der Semesterbuchung
-
-Die Buchung gilt für das vereinbarte Schulsemester. Zwingende gesetzliche Rechte zur vorzeitigen Beendigung, insbesondere nach Art. 404 OR, bleiben vorbehalten. Eine Mitteilung zur Beendigung ist per E-Mail möglich.
-
-Bei einer Beendigung rechnen wir die bis dahin erbrachten Leistungen sowie die nach Ziffer 4.1 geschuldeten Beiträge für bis dahin ausgefallene Lektionen ab und erstatten nicht verbrauchte Vorauszahlungen. Erfolgt die Beendigung zu einem besonders ungünstigen Zeitpunkt, kann nach den gesetzlichen Voraussetzungen Ersatz des dadurch entstandenen Schadens geschuldet sein.
-
-## 5. Betreuung und Zusammenarbeit
-
-Bitte informieren Sie uns über Besonderheiten, die für eine sichere Begleitung wichtig sind, etwa Allergien, und geben Sie uns einen erreichbaren Notfallkontakt an.
-
-Wir übernehmen die Aufsicht mit der vereinbarten Übergabe des Kindes an uns bis zur Rückgabe an eine abholberechtigte Person. Bitte sorgen Sie für pünktliches Bringen und Abholen.
-
-## 6. Haftung und Datenschutz
-
-Für Schäden haften wir nach den gesetzlichen Bestimmungen. Informationen zu Website, Terminbuchung und Anfragen finden Sie in unserem [Datenschutzhinweis](/impressum/#datenschutz). Bevor wir zusätzliche Personendaten für die Lernbegleitung erheben, informieren wir Sie gesondert über deren Bearbeitung.
-
-## 7. Recht und Gerichtsstand
+## 6. Recht und Gerichtsstand
 
 Es gilt Schweizer Recht. Gerichtsstand ist Basel-Stadt. Zwingende gesetzliche Vorschriften und Gerichtsstände, insbesondere zum Schutz von Konsumentinnen und Konsumenten, bleiben vorbehalten.

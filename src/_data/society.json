@@ -44,28 +44,16 @@
         "active": true
       },
       {
-        "id": "forscherbuehne",
+        "id": "schreiben-und-denken",
         "number": "02",
-        "name": "Forscherbühne",
-        "audience": "Für Kinder und Jugendliche in Basel",
-        "description": "Forschende zeigen echte Experimente und laden zum Staunen und Mitdenken ein. Geplant als kostenloses Angebot, offen für alle.",
-        "facts": "Wissenschaft live erleben",
-        "status": "In Vorbereitung",
-        "url": "/forscherbuehne/",
-        "action": "Die Idee entdecken",
-        "active": false
-      },
-      {
-        "id": "gehirn-und-gesellschaft",
-        "number": "03",
-        "name": "Gehirn und Gesellschaft",
-        "audience": "Für Primarschulklassen",
-        "description": "Wie lernen wir? Was macht ein gutes Miteinander aus? Und welche Rolle spielt künstliche Intelligenz? Interaktive Lektionen für die Schule.",
-        "facts": "Lernen · Zusammenleben · Technologie",
-        "status": "In Vorbereitung",
-        "url": "/gehirn-und-gesellschaft/",
-        "action": "Mehr zum Vorhaben",
-        "active": false
+        "name": "Schreiben und Denken mit und ohne KI",
+        "audience": "Workshop für Schulen",
+        "description": "Schülerinnen und Schüler entwickeln ohne KI eine eigene Frage und einen ersten begründeten Text, prüfen KI-Rückmeldungen kritisch und entscheiden bewusst, was sie selbst vertreten.",
+        "facts": "Fragen schärfen · Argumente prüfen · Eigenständig schreiben",
+        "status": "",
+        "url": "/ansatz/#wege",
+        "action": "Mehr im Ansatz",
+        "active": true
       }
     ],
     "practiceEyebrow": "Unser Ansatz",
@@ -155,28 +143,16 @@
         "active": true
       },
       {
-        "id": "forscherbuehne",
+        "id": "writing-and-thinking",
         "number": "02",
-        "name": "Forscherbühne",
-        "audience": "For children and young people in Basel",
-        "description": "Researchers share real experiments and invite children to wonder and think along. Planned as a free programme, open to all.",
-        "facts": "Experience science live",
-        "status": "In development",
-        "url": "/en/forscherbuehne/",
-        "action": "Explore the idea",
-        "active": false
-      },
-      {
-        "id": "gehirn-und-gesellschaft",
-        "number": "03",
-        "name": "Brain and Society",
-        "audience": "For primary school classes",
-        "description": "How do we learn? What helps us get along? And where does artificial intelligence fit in? Interactive lessons for the classroom.",
-        "facts": "Learning · relationships · technology",
-        "status": "In development",
-        "url": "/en/brain-and-society/",
-        "action": "About the programme",
-        "active": false
+        "name": "Writing and Thinking with and without AI",
+        "audience": "Workshop for schools",
+        "description": "Students first sharpen a question and reasoned draft without AI, test AI feedback critically and decide consciously what they can stand behind themselves.",
+        "facts": "Sharpen questions · Test arguments · Write independently",
+        "status": "",
+        "url": "/en/approach/#wege",
+        "action": "Read in our approach",
+        "active": true
       }
     ],
     "practiceEyebrow": "Our approach",

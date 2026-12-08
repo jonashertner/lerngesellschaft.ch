@@ -117,6 +117,14 @@
     setTimeout(() => target.classList.remove('is-highlighted'), 2200);
   }
 
+  if (peekEl) {
+    peekEl.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    peekEl.addEventListener('pointerleave', hideCitePeek);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeCiteRef) hideCitePeek();
+  });
+
   document.querySelectorAll('.cite-ref').forEach((ref) => {
     ref.addEventListener('pointerenter', () => showCitePeek(ref));
     ref.addEventListener('pointerleave', hideCitePeek);

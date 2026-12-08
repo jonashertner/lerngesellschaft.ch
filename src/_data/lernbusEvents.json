@@ -1,31 +1,11 @@
 [
   {
-    "date": "2026-11-25",
-    "start": "16.00",
-    "end": "18.00",
-    "de": "Mittwoch, 25. November",
-    "en": "Wednesday, 25 November",
-    "place": "Münsterplatz 17",
-    "startISO": "2026-11-25T16:00:00+01:00",
-    "endISO": "2026-11-25T18:00:00+01:00"
-  },
-  {
-    "date": "2026-11-30",
-    "start": "14.30",
-    "end": "15.30",
-    "de": "Montag, 30. November",
-    "en": "Monday, 30 November",
-    "place": "Quartierzentrum Iselin",
-    "startISO": "2026-11-30T14:30:00+01:00",
-    "endISO": "2026-11-30T15:30:00+01:00"
-  },
-  {
     "date": "2026-12-09",
     "start": "16.00",
     "end": "18.00",
-    "de": "Mittwoch, 9. Dezember",
-    "en": "Wednesday, 9 December",
-    "place": "Münsterplatz 17",
+    "de": "Mittwoch, 9. Dezember",
+    "en": "Wednesday, 9 December",
+    "place": "Münsterplatz 17, 4051 Basel",
     "startISO": "2026-12-09T16:00:00+01:00",
     "endISO": "2026-12-09T18:00:00+01:00"
   },
@@ -33,9 +13,9 @@
     "date": "2026-12-11",
     "start": "9.00",
     "end": "12.00",
-    "de": "Freitag, 11. Dezember",
-    "en": "Friday, 11 December",
-    "place": "Münsterplatz 17",
+    "de": "Freitag, 11. Dezember",
+    "en": "Friday, 11 December",
+    "place": "Münsterplatz 17, 4051 Basel",
     "startISO": "2026-12-11T09:00:00+01:00",
     "endISO": "2026-12-11T12:00:00+01:00"
   },
@@ -43,9 +23,9 @@
     "date": "2026-12-16",
     "start": "14.00",
     "end": "16.00",
-    "de": "Mittwoch, 16. Dezember",
-    "en": "Wednesday, 16 December",
-    "place": "Quartiertreffpunkt Hirzbrunnen",
+    "de": "Mittwoch, 16. Dezember",
+    "en": "Wednesday, 16 December",
+    "place": "Quartiertreffpunkt Hirzbrunnen, Im Rheinacker 15, 4058 Basel",
     "startISO": "2026-12-16T14:00:00+01:00",
     "endISO": "2026-12-16T16:00:00+01:00"
   }

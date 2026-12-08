@@ -19,19 +19,24 @@
       {
         "id": "lernbus",
         "label": "lernbus.ch",
-        "url": "https://lernbus.ch"
+        "url": "/lernbus/"
       },
       {
         "id": "citizenlab",
         "label": "citizenlab.ch",
         "url": "https://citizenlab.ch/?lang=de"
+      },
+      {
+        "id": "approach",
+        "label": "Unser Ansatz",
+        "url": "/ansatz/"
       }
     ],
     "home": {
       "title": "Lerngesellschaft",
       "description": "Gemeinnütziger Verein mit Sitz in Basel. Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter. Projekte: lernbus.ch und citizenlab.ch.",
       "heroEyebrow": "Gemeinnütziger Verein",
-      "heroTitle": "<span class=\"hl-line\">Eine Welt,</span><span class=\"hl-line\">die lernt.</span>",
+      "heroTitle": "<span class=\"hl-line\">Eine Welt, </span><span class=\"hl-line\">die lernt.</span>",
       "heroSubtitle": "Wir stärken Neugier, eigenes Verstehen und eigenständiges Denken in jedem Alter.",
       "projectsLabel": "Projekte und Ansatz",
       "projects": [
@@ -41,8 +46,8 @@
           "title": "Lernbus",
           "name": "lernbus.ch",
           "summary": "Lernbegleitung für Kinder",
-          "url": "https://lernbus.ch",
-          "external": true,
+          "url": "/lernbus/",
+          "external": false,
           "host": "lernbus.ch",
           "peek": "Lernbegleitung für Kinder in Basel vom Jahr vor dem Kindergarten bis in die 3. Primar, in kleinen Gruppen, in Quartierzentren und am Münsterplatz."
         },
@@ -88,7 +93,7 @@
       "explore": [
         {
           "label": "lernbus.ch",
-          "url": "https://lernbus.ch"
+          "url": "/lernbus/"
         },
         {
           "label": "citizenlab.ch",
@@ -111,7 +116,8 @@
       "termsLabel": "AGB",
       "termsUrl": "/agb/",
       "top": "Nach oben"
-    }
+    },
+    "mobileNavLabel": "Mobile Navigation"
   },
   "en": {
     "lang": "en",
@@ -139,13 +145,18 @@
         "id": "citizenlab",
         "label": "citizenlab.ch",
         "url": "https://citizenlab.ch/"
+      },
+      {
+        "id": "approach",
+        "label": "Our approach",
+        "url": "/en/approach/"
       }
     ],
     "home": {
       "title": "Learning Society",
       "description": "Non-profit association based in Basel. We strengthen curiosity, genuine understanding and independent thinking at every age. Projects: lernbus.ch and citizenlab.ch.",
       "heroEyebrow": "Non-profit association",
-      "heroTitle": "<span class=\"hl-line\">A world</span><span class=\"hl-line\">that learns.</span>",
+      "heroTitle": "<span class=\"hl-line\">A world </span><span class=\"hl-line\">that learns.</span>",
       "heroSubtitle": "We strengthen curiosity, genuine understanding and independent thinking at every age.",
       "projectsLabel": "Projects and approach",
       "projects": [
@@ -225,6 +236,7 @@
       "termsLabel": "Terms (DE)",
       "termsUrl": "/agb/",
       "top": "Back to top"
-    }
+    },
+    "mobileNavLabel": "Mobile navigation"
   }
 }

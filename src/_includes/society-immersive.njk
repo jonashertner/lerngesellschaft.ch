@@ -39,7 +39,7 @@
           </span>
           <span class="row-meta">
             <span class="row-domain">{{ project.name }}</span>
-            <span class="row-arrow" aria-hidden="true">{% if project.key == 'approach' %}&#8594;{% else %}&#8599;{% endif %}</span>
+            <span class="row-arrow" aria-hidden="true">{% if project.external %}&#8599;{% else %}&#8594;{% endif %}</span>
           </span>
         </a>
         {% endfor %}

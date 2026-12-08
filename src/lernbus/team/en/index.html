@@ -2,9 +2,10 @@
 locale: en
 ---
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fafafa" />
 <title>Team · Lernbus</title>
@@ -43,7 +44,7 @@ locale: en
 
 <header class="site-head">
   <div class="wrap">
-    <a href="../../en/index.html" class="brand">
+    <a href="/lernbus/en/" class="brand">
       <img class="brand-logo" src="../../img/logo.webp" srcset="../../img/logo-200.webp 200w, ../../img/logo-400.webp 400w, ../../img/logo.webp 800w" sizes="(max-width: 48rem) 104px, 127px" alt="Lernbus" width="800" height="344" />
       <span>A programme of Lerngesellschaft · Basel</span>
     </a>
@@ -51,13 +52,15 @@ locale: en
       <details class="menu">
         <summary class="menu-btn"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="vh">Menu</span></summary>
         <nav class="nav" aria-label="Main navigation">
-          <a href="/lernbus/en/" class="navlink">Our offer</a>
+          <a href="/lernbus/en/#angebot" class="navlink">Our offer</a>
           <a href="/lernbus/en/konzept/" class="navlink">Our approach</a>
           <a href="/lernbus/en/#kosten" class="navlink">Fees</a>
+          <a href="/lernbus/team/en/" class="navlink" aria-current="page">Team</a>
+          <a href="/lernbus/en/#aktuelles" class="navlink">Dates</a>
           <a href="/lernbus/en/#kontakt" class="navlink nav-booking">Request a place</a>
         </nav>
       </details>
-      <a href="../index.html" class="lang" aria-label="DE · Deutsch" lang="de">DE</a>
+      <a href="/lernbus/team/" class="lang" aria-label="DE · Deutsch" lang="de">DE</a>
     </div>
   </div>
 </header>
@@ -93,7 +96,7 @@ locale: en
       {% include "lernbus-testimonials.njk" %}
       <p class="lead reveal" style="margin-top:2.6rem; max-width:58ch">Regular team meetings, shared professional learning, evaluation and continuing professional development help us maintain quality.</p>
       <div class="reveal" style="margin-top:2rem">
-        <a class="morelink" href="../../en/index.html">Back to Lernbus <span>&rarr;</span></a>
+        <a class="morelink" href="/lernbus/en/">Back to Lernbus <span>&rarr;</span></a>
       </div>
     </div>
   </section>

@@ -5,6 +5,7 @@ locale: de
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fafafa" />
 <title>Team · Lernbus</title>
@@ -43,7 +44,7 @@ locale: de
 
 <header class="site-head">
   <div class="wrap">
-    <a href="../index.html" class="brand">
+    <a href="/lernbus/" class="brand">
       <img class="brand-logo" src="../img/logo.webp" srcset="../img/logo-200.webp 200w, ../img/logo-400.webp 400w, ../img/logo.webp 800w" sizes="(max-width: 48rem) 104px, 127px" alt="Lernbus" width="800" height="344" />
       <span>Ein Angebot der Lerngesellschaft · Basel</span>
     </a>
@@ -51,13 +52,15 @@ locale: de
       <details class="menu">
         <summary class="menu-btn"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="vh">Menü</span></summary>
         <nav class="nav" aria-label="Hauptnavigation">
-          <a href="/lernbus/" class="navlink">Angebot</a>
+          <a href="/lernbus/#angebot" class="navlink">Angebot</a>
           <a href="/lernbus/konzept/" class="navlink">Konzept</a>
           <a href="/lernbus/#kosten" class="navlink">Kosten</a>
+          <a href="/lernbus/team/" class="navlink" aria-current="page">Team</a>
+          <a href="/lernbus/#aktuelles" class="navlink">Termine</a>
           <a href="/lernbus/#kontakt" class="navlink nav-booking">Platz anfragen</a>
         </nav>
       </details>
-      <a href="en/index.html" class="lang" aria-label="EN · English" lang="en">EN</a>
+      <a href="/lernbus/team/en/" class="lang" aria-label="EN · English" lang="en">EN</a>
     </div>
   </div>
 </header>
@@ -93,7 +96,7 @@ locale: de
       {% include "lernbus-testimonials.njk" %}
       <p class="lead reveal" style="margin-top:2.6rem; max-width:58ch">Die Qualität wird laufend durch Teamsitzungen, fachlichen Austausch, Evaluation und Weiterbildung gesichert.</p>
       <div class="reveal" style="margin-top:2rem">
-        <a class="morelink" href="../index.html">Zur Lernbus-Startseite <span>&rarr;</span></a>
+        <a class="morelink" href="/lernbus/">Zur Lernbus-Startseite <span>&rarr;</span></a>
       </div>
     </div>
   </section>

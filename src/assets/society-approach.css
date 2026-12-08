@@ -55,7 +55,7 @@
   --folio-grain-opacity: 0.030;
 
   --gold: #966824;
-  --gold-ink: #966824;
+  --gold-ink: #7d5419;
   --gold-bar: linear-gradient(90deg, #b38137 0%, #8e6528 100%);
 
   --paper: #f4f1ea;
@@ -66,7 +66,7 @@
   --ink: #161d2f;
   --ink-body: #2c3448;
   --ink-muted: #5d6679;
-  --ink-quiet: #7d8596;
+  --ink-quiet: #576074;
   --rule: rgba(22, 29, 47, 0.12);
   --cite-bg: rgba(156, 114, 50, 0.11);
   --highlight-bg: rgba(156, 114, 50, 0.09);
@@ -110,7 +110,7 @@
     --ink: #f4f0e7;
     --ink-body: #b8c2d4;
     --ink-muted: #8490a6;
-    --ink-quiet: #647188;
+    --ink-quiet: #8794ab;
     --rule: rgba(244, 240, 231, 0.10);
     --cite-bg: rgba(229, 190, 126, 0.14);
     --highlight-bg: rgba(229, 190, 126, 0.12);
@@ -915,6 +915,11 @@ button:focus-visible {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-toc {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
   }
 
   .mobile-toc::-webkit-scrollbar {
