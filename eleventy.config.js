@@ -27,6 +27,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/vorschau");
   eleventyConfig.addPassthroughCopy("src/lernbus/**/*.{css,js,json,png,webp,avif,woff2,ics}");
   eleventyConfig.addPassthroughCopy("src/atlas");
+  eleventyConfig.addPassthroughCopy("src/praxis");
 
   eleventyConfig.addTransform("sidenotes", function (content) {
     if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) return content;

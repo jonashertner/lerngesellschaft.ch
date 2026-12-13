@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <title>Lerngesellschaft / Praxis</title>
+  <meta name="description" content="Konkrete Anleitungen für Lesen, Rechnen und ruhigen Unterricht in der Primarschule. Frei nutzbar von der Lerngesellschaft." />
+  <link rel="canonical" href="https://lerngesellschaft.ch/praxis/" />
+  <link rel="icon" href="/assets/society-favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/BradfordLLWeb-Book.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BradfordLLWeb-BookItalic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BradfordMonoLLWeb-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" id="brand-home">
+        <span class="brand-name">Lerngesellschaft</span>
+        <span class="brand-path">/praxis</span>
+      </a>
+      <nav class="header-right" aria-label="Hauptnavigation">
+        <button class="header-link" data-nav-tab="lehrpersonen">Lehrpersonen</button>
+        <button class="header-link" data-nav-tab="schulleitungen">Schulleitungen</button>
+        <button class="header-link" data-nav-tab="eltern">Eltern</button>
+        <button class="header-link" data-nav-tab="hintergrund">Hintergrund</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>Gemeinnütziger Verein · Basel · Frei nutzbar (CC BY-SA 4.0) · <a class="footer-mail" href="mailto:info@lerngesellschaft.ch">info@lerngesellschaft.ch</a></div>
+      <div><span class="footer-dot"></span>lerngesellschaft.ch/praxis</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" type="button">Schliessen</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
