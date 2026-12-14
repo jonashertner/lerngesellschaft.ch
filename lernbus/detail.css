@@ -133,3 +133,14 @@
 
 .detail-page .hero .eyebrow,.detail-page .hero h1,.detail-page .hero .lead,.detail-page .hero-cta{animation:none}
 .ico-arrow{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;flex-shrink:0}
+
+/* Datenschutzhinweise (schlichte Textseite) */
+.detail-page .privacy{padding-top:9.5rem;padding-bottom:var(--section-space)}
+.detail-page .privacy-body{max-width:44rem}
+.detail-page .privacy h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1;color:var(--violet);margin:0;text-wrap:balance}
+.detail-page .privacy p.privacy-stand{margin:.9rem 0 2.2rem;font-size:.9375rem;letter-spacing:.02em;color:var(--teal-soft, var(--ink))}
+.detail-page .privacy p.privacy-intro{font-size:1.125rem;line-height:1.6;margin:0 0 2.5rem}
+.detail-page .privacy h2{font-size:1.25rem;line-height:1.3;color:var(--violet);margin:2.1rem 0 .5rem;padding-top:1.6rem;border-top:1px solid var(--hairline)}
+.detail-page .privacy p{line-height:1.65;margin:0;max-width:62ch}
+.detail-page .privacy a{color:var(--violet);text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:48rem){.detail-page .privacy{padding-top:7.5rem}}
